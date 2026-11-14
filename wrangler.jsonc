@@ -5,10 +5,14 @@
 	"assets": {
 		"directory": "./public/"
 	},
-	// Serves the site at spokreate.com. The domain must already be a zone on this Cloudflare account.
+	// Serves the site at spokreate.com and www.spokreate.com (the flyer QR code opens the www address). The domain must already be a zone on this Cloudflare account.
 	"routes": [
 		{
 			"pattern": "spokreate.com",
+			"custom_domain": true
+		},
+		{
+			"pattern": "www.spokreate.com",
 			"custom_domain": true
 		}
 	]

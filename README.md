@@ -4,7 +4,7 @@ The site for SpoKreate, a bi-weekly meetup where Spokane's digital creatives bui
 
 - `public/index.html` is the whole site: one self-contained page with no build step.
 - `wrangler.jsonc` deploys `public/` as a static Cloudflare Worker named `spokreate-website`
-  and attaches the custom domain `spokreate.com`.
+  and attaches the custom domains `spokreate.com` and `www.spokreate.com`.
 - Deploy with `npx wrangler deploy`, or connect this repository to the Worker in Cloudflare (Workers Builds)
   so every push to `main` deploys.
 
