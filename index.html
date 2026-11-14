@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpoKreate</title>
+<meta name="description" content="SpoKreate is a bi-weekly meetup where Spokane's digital creatives build together. Every other Monday, 6–8 PM, starting December 7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: one narrow column on a quiet off-white sheet; a label gutter on the left, content on the right,
+     hairline rules between sections, and a single lime control as the only colour. */
+  --paper: #EFEEEA;
+  --surface: #F8F7F4;
+  --ink: #15111F;
+  --muted: #5B5766;
+  --rule: #CBC9C2;
+  --accent: #C9F23D;
+  --error: #A3261B;
+  --font: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px 0; }
+.wordmark { display: block; width: 196px; }
+.wordmark svg { display: block; width: 100%; height: auto; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 22px;
+  background: var(--accent); color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 999px;
+  font: 700 17px/1 var(--font); text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.small { min-height: 44px; padding: 0 18px; font-size: 16px; background: transparent; }
+.btn.small:hover { background: var(--ink); color: var(--paper); }
+.btn[disabled] { opacity: 0.55; cursor: default; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: end; padding: 56px 0 72px; }
+.hero h1 { margin: 0; font-size: clamp(46px, 9vw, 96px); line-height: 0.95; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+.hero .lede { margin: 24px 0 0; max-width: 30em; font-size: clamp(19px, 2.3vw, 23px); line-height: 1.4; }
+.closing { margin: 0; padding: 48px 0; border-top: 1px solid var(--rule); text-align: center; font-size: clamp(26px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; }
+.hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 32px; }
+.hero .next { color: var(--muted); font-size: 16px; }
+.mark { width: 240px; }
+.mark svg { display: block; width: 100%; height: auto; }
+
+/* Sections: label gutter + content */
+.section { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px 40px; padding: 40px 0; border-top: 1px solid var(--rule); }
+.section h2 { margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* Details */
+.facts { margin: 0; display: grid; gap: 0; }
+.facts > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.facts > div:first-child { border-top: 0; padding-top: 0; }
+.facts > div:last-child { padding-bottom: 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 500; }
+
+/* Steps */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.steps li { display: grid; grid-template-columns: 40px 120px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--rule); }
+.steps li:first-child { border-top: 0; padding-top: 0; }
+.steps li:last-child { padding-bottom: 0; }
+.steps .n { color: var(--muted); }
+.steps .word { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+.steps p { margin: 0; max-width: 34em; }
+
+/* Who */
+.who { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px 32px; }
+.who li { display: flex; align-items: baseline; gap: 10px; font-weight: 500; }
+.who li::before { content: ""; flex: 0 0 auto; width: 7px; height: 7px; background: var(--ink); transform: translateY(-2px); }
+.who .all { grid-column: 1 / -1; }
+
+/* Form */
+form { display: grid; gap: 20px; max-width: 520px; }
+.field { display: grid; gap: 6px; }
+label { font-weight: 500; }
+.hint { color: var(--muted); font-size: 15px; }
+input, textarea {
+  width: 100%; min-height: 48px; padding: 11px 14px;
+  background: var(--surface); color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 4px;
+  font: 400 18px/1.4 var(--font);
+}
+textarea { min-height: 96px; resize: vertical; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error); }
+.err { color: var(--error); font-size: 15px; font-weight: 500; }
+.err:empty { display: none; }
+.status { padding: 14px 16px; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--surface); font-weight: 500; }
+.status[hidden] { display: none; }
+.status.ok { background: var(--accent); }
+.fine { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* Footer */
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 28px 0 48px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 15px; }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px 0 48px; }
+  .mark { width: 148px; order: -1; }
+  .section { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 32px 0; }
+  .steps li { grid-template-columns: 28px minmax(0, 1fr); }
+  .steps p { grid-column: 2; }
+  .facts > div { grid-template-columns: 84px minmax(0, 1fr); }
+  .wordmark { width: 164px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background-color 120ms ease, color 120ms ease; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="wordmark" href="#top" aria-label="SpoKreate home"><svg role="img" aria-label="SpoKreate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 6" shape-rendering="crispEdges"><path d="M1 0h4v1h-4zM18 0h2v1h-2zM21 0h2v1h-2zM40 0h2v1h-2zM0 1h2v1h-2zM6 1h4v1h-4zM13 1h3v1h-3zM18 1h4v1h-4zM24 1h3v1h-3zM29 1h3v1h-3zM35 1h4v1h-4zM40 1h3v1h-3zM45 1h3v1h-3zM1 2h3v1h-3zM6 2h2v1h-2zM9 2h2v1h-2zM12 2h2v1h-2zM15 2h2v1h-2zM18 2h3v1h-3zM24 2h2v1h-2zM28 2h5v1h-5zM34 2h2v1h-2zM37 2h2v1h-2zM40 2h2v1h-2zM44 2h5v1h-5zM3 3h2v1h-2zM6 3h2v1h-2zM9 3h2v1h-2zM12 3h2v1h-2zM15 3h2v1h-2zM18 3h4v1h-4zM24 3h2v1h-2zM28 3h2v1h-2zM34 3h2v1h-2zM37 3h2v1h-2zM40 3h2v1h-2zM44 3h2v1h-2zM0 4h4v1h-4zM6 4h4v1h-4zM13 4h3v1h-3zM18 4h2v1h-2zM21 4h2v1h-2zM24 4h2v1h-2zM29 4h4v1h-4zM35 4h4v1h-4zM41 4h2v1h-2zM45 4h4v1h-4zM6 5h2v1h-2z" fill="#15111F"/></svg></a>
+    <a class="btn small" href="#register">Register</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <h1>Come, Work, Grow.</h1>
+        <p class="lede">A bi-weekly meetup where Spokane’s digital creatives build together.</p>
+        <div class="actions">
+          <a class="btn" href="#register">Register</a>
+          <span class="next">First meetup Monday, December 7, 6–8 PM</span>
+        </div>
+      </div>
+      <div class="mark"><svg role="img" aria-label="SpoKreate logo: a person at a laptop with a plant growing from their head" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55 55" shape-rendering="crispEdges"><path d="M0 0h55v1h-55zM0 1h55v1h-55zM0 2h55v1h-55zM0 3h55v1h-55zM0 4h11v1h-11zM12 4h11v1h-11zM24 4h31v1h-31zM0 5h9v1h-9zM13 5h9v1h-9zM26 5h29v1h-29zM0 6h9v1h-9zM15 6h5v1h-5zM26 6h29v1h-29zM0 7h9v1h-9zM15 7h5v1h-5zM26 7h29v1h-29zM0 8h11v1h-11zM16 8h3v1h-3zM24 8h31v1h-31zM0 9h12v1h-12zM23 9h32v1h-32zM0 10h12v1h-12zM23 10h32v1h-32zM0 11h15v1h-15zM20 11h35v1h-35zM0 12h15v1h-15zM20 12h35v1h-35zM0 13h13v1h-13zM22 13h33v1h-33zM0 14h12v1h-12zM23 14h32v1h-32zM0 15h10v1h-10zM25 15h30v1h-30zM0 16h8v1h-8zM27 16h28v1h-28zM0 17h8v1h-8zM27 17h28v1h-28zM0 18h8v1h-8zM27 18h28v1h-28zM0 19h8v1h-8zM24 19h1v1h-1zM27 19h28v1h-28zM0 20h8v1h-8zM23 20h2v1h-2zM27 20h28v1h-28zM0 21h8v1h-8zM20 21h1v1h-1zM23 21h2v1h-2zM27 21h28v1h-28zM0 22h8v1h-8zM19 22h2v1h-2zM23 22h2v1h-2zM27 22h28v1h-28zM0 23h8v1h-8zM19 23h2v1h-2zM23 23h1v1h-1zM27 23h28v1h-28zM0 24h8v1h-8zM19 24h2v1h-2zM27 24h28v1h-28zM0 25h10v1h-10zM19 25h1v1h-1zM26 25h29v1h-29zM0 26h10v1h-10zM26 26h29v1h-29zM0 27h10v1h-10zM26 27h29v1h-29zM0 28h10v1h-10zM28 28h27v1h-27zM0 29h10v1h-10zM30 29h10v1h-10zM42 29h13v1h-13zM0 30h10v1h-10zM32 30h6v1h-6zM42 30h13v1h-13zM0 31h10v1h-10zM33 31h2v1h-2zM42 31h13v1h-13zM0 32h10v1h-10zM42 32h13v1h-13zM0 33h10v1h-10zM42 33h13v1h-13zM0 34h8v1h-8zM42 34h13v1h-13zM0 35h8v1h-8zM42 35h13v1h-13zM0 36h8v1h-8zM44 36h11v1h-11zM0 37h10v1h-10zM46 37h9v1h-9zM0 38h12v1h-12zM46 38h9v1h-9zM0 39h14v1h-14zM46 39h9v1h-9zM0 40h16v1h-16zM46 40h9v1h-9zM0 41h16v1h-16zM46 41h9v1h-9zM0 42h16v1h-16zM46 42h9v1h-9zM0 43h18v1h-18zM46 43h9v1h-9zM0 44h20v1h-20zM44 44h11v1h-11zM0 45h22v1h-22zM42 45h13v1h-13zM0 46h24v1h-24zM40 46h15v1h-15zM0 47h25v1h-25zM38 47h17v1h-17zM0 48h27v1h-27zM36 48h19v1h-19zM0 49h29v1h-29zM34 49h21v1h-21zM0 50h31v1h-31zM32 50h23v1h-23zM0 51h55v1h-55zM0 52h55v1h-55zM0 53h55v1h-55zM0 54h55v1h-55z" fill="#15111F"/><path d="M11 4h1v1h-1zM23 4h1v1h-1zM9 5h4v1h-4zM22 5h4v1h-4zM11 6h4v1h-4zM20 6h4v1h-4zM12 7h1v1h-1zM14 7h1v1h-1zM22 7h1v1h-1zM12 8h4v1h-4zM19 8h1v1h-1zM14 9h7v1h-7zM15 10h1v1h-1zM19 10h1v1h-1zM15 11h4v1h-4z" fill="#DDF86A"/><path d="M9 6h2v1h-2zM9 7h3v1h-3zM20 7h2v1h-2zM11 8h1v1h-1zM20 8h2v1h-2zM12 9h2v1h-2zM12 10h3v1h-3zM17 10h2v1h-2zM15 12h2v1h-2zM15 13h2v1h-2zM15 14h2v1h-2zM15 15h2v1h-2zM15 16h2v1h-2zM37 34h1v1h-1zM35 35h3v1h-3zM35 36h3v1h-3zM35 37h1v1h-1z" fill="#C9F23D"/><path d="M24 6h2v1h-2zM13 7h1v1h-1zM23 7h3v1h-3zM22 8h2v1h-2zM21 9h2v1h-2zM16 10h1v1h-1zM20 10h3v1h-3zM19 11h1v1h-1zM17 12h3v1h-3zM17 13h3v1h-3zM17 14h3v1h-3zM17 15h3v1h-3zM17 16h3v1h-3zM17 17h1v1h-1z" fill="#A3CC1F"/><path d="M13 13h2v1h-2zM20 13h2v1h-2zM12 14h3v1h-3zM20 14h3v1h-3zM10 15h5v1h-5zM20 15h5v1h-5zM8 16h7v1h-7zM20 16h7v1h-7zM10 17h7v1h-7zM18 17h7v1h-7zM13 18h9v1h-9zM15 19h5v1h-5zM17 20h1v1h-1zM40 29h2v1h-2zM38 30h2v1h-2zM30 31h1v1h-1zM35 31h3v1h-3zM28 32h2v1h-2zM31 32h5v1h-5zM26 33h2v1h-2zM30 33h4v1h-4zM24 34h2v1h-2zM31 34h1v1h-1zM22 35h2v1h-2zM20 36h2v1h-2zM22 37h2v1h-2zM24 38h2v1h-2zM26 39h2v1h-2zM29 39h1v1h-1zM28 40h2v1h-2z" fill="#FFFFFF"/><path d="M8 17h2v1h-2zM8 18h5v1h-5zM8 19h7v1h-7zM8 20h9v1h-9zM8 21h9v1h-9zM8 22h9v1h-9zM8 23h9v1h-9zM8 24h9v1h-9zM10 25h7v1h-7zM13 26h4v1h-4zM15 27h2v1h-2zM30 34h1v1h-1zM30 35h1v1h-1zM30 36h1v1h-1zM20 37h2v1h-2zM30 37h1v1h-1zM22 38h2v1h-2zM30 38h1v1h-1zM24 39h2v1h-2zM30 39h1v1h-1zM26 40h2v1h-2zM30 40h1v1h-1zM28 41h3v1h-3zM30 42h1v1h-1z" fill="#F4F3F8"/><path d="M25 17h2v1h-2zM22 18h5v1h-5zM20 19h4v1h-4zM25 19h2v1h-2zM18 20h5v1h-5zM25 20h2v1h-2zM17 21h3v1h-3zM21 21h2v1h-2zM25 21h2v1h-2zM17 22h2v1h-2zM21 22h2v1h-2zM25 22h2v1h-2zM17 23h2v1h-2zM21 23h2v1h-2zM24 23h3v1h-3zM17 24h2v1h-2zM21 24h6v1h-6zM17 25h2v1h-2zM20 25h5v1h-5zM17 26h5v1h-5zM17 27h3v1h-3zM17 28h1v1h-1zM40 30h2v1h-2zM38 31h4v1h-4zM30 32h1v1h-1zM36 32h6v1h-6zM28 33h2v1h-2zM34 33h8v1h-8zM26 34h4v1h-4zM32 34h5v1h-5zM38 34h4v1h-4zM24 35h6v1h-6zM31 35h4v1h-4zM38 35h4v1h-4zM22 36h8v1h-8zM31 36h4v1h-4zM38 36h4v1h-4zM24 37h6v1h-6zM31 37h4v1h-4zM36 37h6v1h-6zM26 38h4v1h-4zM31 38h11v1h-11zM28 39h1v1h-1zM31 39h8v1h-8zM31 40h6v1h-6zM31 41h3v1h-3zM31 42h1v1h-1z" fill="#CFCADF"/><path d="M25 25h1v1h-1zM22 26h4v1h-4zM20 27h5v1h-5zM18 28h5v1h-5zM17 29h6v1h-6zM17 30h1v1h-1zM19 30h4v1h-4zM21 31h4v1h-4zM31 31h1v1h-1zM23 32h3v1h-3zM25 33h1v1h-1zM17 34h1v1h-1zM23 34h1v1h-1zM17 35h3v1h-3zM17 36h3v1h-3zM17 37h1v1h-1z" fill="#9478EE"/><path d="M10 26h2v1h-2zM10 27h5v1h-5zM10 28h7v1h-7zM10 29h7v1h-7zM23 29h2v1h-2zM10 30h7v1h-7zM23 30h4v1h-4zM10 31h6v1h-6zM25 31h4v1h-4zM10 32h8v1h-8zM27 32h1v1h-1zM10 33h10v1h-10zM10 34h7v1h-7zM18 34h4v1h-4zM12 35h5v1h-5zM20 35h2v1h-2zM15 36h2v1h-2z" fill="#B79DFF"/><path d="M12 26h1v1h-1zM25 27h1v1h-1zM23 28h5v1h-5zM25 29h5v1h-5zM18 30h1v1h-1zM27 30h5v1h-5zM16 31h5v1h-5zM29 31h1v1h-1zM18 32h5v1h-5zM20 33h5v1h-5zM22 34h1v1h-1z" fill="#C9B5FF"/><path d="M32 31h1v1h-1zM26 32h1v1h-1zM42 36h2v1h-2zM16 37h1v1h-1zM18 37h2v1h-2zM42 37h4v1h-4zM18 38h4v1h-4zM42 38h2v1h-2zM20 39h4v1h-4zM39 39h3v1h-3zM22 40h4v1h-4zM37 40h3v1h-3zM25 41h3v1h-3zM34 41h4v1h-4zM27 42h3v1h-3zM32 42h4v1h-4zM29 43h5v1h-5zM31 44h1v1h-1z" fill="#3A3150"/><path d="M8 34h2v1h-2zM10 35h2v1h-2zM12 36h3v1h-3zM14 37h2v1h-2z" fill="#7B63EA"/><path d="M8 35h2v1h-2zM8 36h4v1h-4zM10 37h4v1h-4zM12 38h4v1h-4zM14 39h2v1h-2z" fill="#5B42D6"/><path d="M16 38h2v1h-2zM16 39h4v1h-4zM16 40h6v1h-6zM16 41h9v1h-9zM16 42h11v1h-11zM18 43h11v1h-11zM20 44h11v1h-11zM22 45h9v1h-9zM24 46h7v1h-7zM25 47h6v1h-6zM27 48h4v1h-4zM29 49h2v1h-2z" fill="#2A2338"/><path d="M44 38h2v1h-2zM42 39h4v1h-4zM40 40h6v1h-6zM38 41h8v1h-8zM36 42h10v1h-10zM34 43h12v1h-12zM32 44h12v1h-12zM31 45h11v1h-11zM31 46h9v1h-9zM31 47h7v1h-7zM31 48h5v1h-5zM31 49h3v1h-3zM31 50h1v1h-1z" fill="#221B33"/></svg></div>
+    </section>
+
+    <section class="section" aria-labelledby="h-details">
+      <h2 id="h-details">Details</h2>
+      <dl class="facts">
+        <div><dt>When</dt><dd>Every other Monday, 6–8 PM</dd></div>
+        <div><dt>Starts</dt><dd>Monday, December 7, 2026</dd></div>
+        <div><dt>Where</dt><dd>Spokane. The location is announced via email or text message.</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="h-how">
+      <h2 id="h-how">How it works</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><span class="word">Come</span><p>Bring a goal you’re working toward.</p></li>
+        <li><span class="n">2</span><span class="word">Work</span><p>Make progress on it alongside other digital creatives.</p></li>
+        <li><span class="n">3</span><span class="word">Grow</span><p>Share your progress at the end, then plan your milestones and set deadlines with the group.</p></li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="h-who">
+      <h2 id="h-who">Who it’s for</h2>
+      <ul class="who">
+        <li>Artists</li>
+        <li>Writers</li>
+        <li>Designers</li>
+        <li>Game designers</li>
+        <li>Software developers</li>
+        <li>Entrepreneurs</li>
+        <li class="all">Anyone building anything</li>
+      </ul>
+    </section>
+
+    <p class="closing">Work is where the magic happens.</p>
+
+    <section class="section" id="register" aria-labelledby="h-register">
+      <h2 id="h-register">Register</h2>
+      <form id="register-form" novalidate>
+        <div class="field">
+          <label for="reg-name">Name</label>
+          <input id="reg-name" name="name" type="text" autocomplete="name" required aria-describedby="reg-name-err">
+          <span class="err" id="reg-name-err"></span>
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="reg-email-err">
+          <span class="err" id="reg-email-err"></span>
+        </div>
+        <div class="field">
+          <label for="reg-phone">Mobile number <span class="hint">(optional)</span></label>
+          <input id="reg-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="reg-phone-hint">
+          <span class="hint" id="reg-phone-hint">Add it if you want the location by text message.</span>
+        </div>
+        <div class="field">
+          <label for="reg-goal">What are you working toward? <span class="hint">(optional)</span></label>
+          <textarea id="reg-goal" name="goal" rows="3" aria-describedby="reg-goal-hint"></textarea>
+          <span class="hint" id="reg-goal-hint">One line is enough.</span>
+        </div>
+        <div><button class="btn" type="submit" id="reg-submit">Register</button></div>
+        <div class="status" id="reg-status" role="status" aria-live="polite" hidden></div>
+        <p class="fine">We send the location by email or text message before each meetup.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>SpoKreate, Spokane, Washington</span>
+    <span>© 2026 SpoKreate</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Where registrations are sent. Leave empty until a sign-up list is connected:
+  // the form then tells the visitor plainly that nothing was sent.
+  var REGISTRATION_ENDPOINT = '';
+
+  var form = document.getElementById('register-form');
+  var status = document.getElementById('reg-status');
+  var submit = document.getElementById('reg-submit');
+  var fields = {
+    name: { el: document.getElementById('reg-name'), err: document.getElementById('reg-name-err') },
+    email: { el: document.getElementById('reg-email'), err: document.getElementById('reg-email-err') }
+  };
+
+  function setError(f, msg) {
+    f.err.textContent = msg;
+    if (msg) { f.el.setAttribute('aria-invalid', 'true'); } else { f.el.removeAttribute('aria-invalid'); }
+  }
+  function show(msg, ok) {
+    status.textContent = msg;
+    status.className = 'status' + (ok ? ' ok' : '');
+    status.hidden = false;
+  }
+  function validate() {
+    var first = null;
+    var name = fields.name.el.value.trim();
+    var email = fields.email.el.value.trim();
+    setError(fields.name, name ? '' : 'Enter your name.');
+    if (!name) { first = first || fields.name.el; }
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    setError(fields.email, emailOk ? '' : (email ? 'Enter a full email address, like name@example.com.' : 'Enter your email address.'));
+    if (!emailOk) { first = first || fields.email.el; }
+    if (first) { first.focus(); }
+    return !first;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.hidden = true;
+    if (!validate()) { return; }
+    var data = {
+      name: fields.name.el.value.trim(),
+      email: fields.email.el.value.trim(),
+      phone: document.getElementById('reg-phone').value.trim(),
+      goal: document.getElementById('reg-goal').value.trim()
+    };
+    if (!REGISTRATION_ENDPOINT) {
+      show('Registration isn’t connected yet, so nothing was sent. Please check back soon.', false);
+      return;
+    }
+    submit.disabled = true;
+    fetch(REGISTRATION_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      if (!res.ok) { throw new Error('bad status'); }
+      form.reset();
+      show('You’re registered. We’ll send the location before the first meetup.', true);
+    }).catch(function () {
+      show('That didn’t go through. Check your connection and try again.', false);
+    }).then(function () { submit.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
