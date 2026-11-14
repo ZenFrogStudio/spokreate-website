@@ -1,0 +1,15 @@
+{
+	"name": "spokreate-website",
+	"compatibility_date": "2026-11-14",
+	// Static site only: everything in ./public is served as-is, no Worker code.
+	"assets": {
+		"directory": "./public/"
+	},
+	// Serves the site at spokreate.com. The domain must already be a zone on this Cloudflare account.
+	"routes": [
+		{
+			"pattern": "spokreate.com",
+			"custom_domain": true
+		}
+	]
+}
