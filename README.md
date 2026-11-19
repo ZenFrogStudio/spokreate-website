@@ -2,7 +2,7 @@
 
 The site for SpoKreate, a bi-weekly meetup where Spokane's digital creatives build together.
 
-- `public/index.html` is the whole site: one self-contained page with no build step.
+- `public/index.html` is the whole site: one page with no build step. `public/spokreate-qr.png` is the QR code logo it shows.
 - `wrangler.jsonc` deploys `public/` as a static Cloudflare Worker named `spokreate-website`
   and attaches the custom domains `spokreate.com` and `www.spokreate.com`.
 - Deploy with `npx wrangler deploy`, or connect this repository to the Worker in Cloudflare (Workers Builds)
