@@ -112,6 +112,8 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .status[hidden] { display: none; }
 .status.ok { background: var(--accent); }
 .fine { margin: 0; color: var(--muted); font-size: 15px; }
+.by-email { margin: 0; }
+.by-email a { font-weight: 700; }
 
 /* Footer */
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 28px 0 48px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 15px; }
@@ -142,7 +144,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
   <main id="top">
     <section class="hero">
       <div>
-        <h1>Come, Work, Grow.</h1>
+        <h1>Come, Build, Grow.</h1>
         <p class="lede">A bi-weekly meetup where Spokane’s digital creatives build together.</p>
         <div class="actions">
           <a class="btn" href="#register">Register</a>
@@ -165,7 +167,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
       <h2 id="h-how">How it works</h2>
       <ol class="steps">
         <li><span class="n">1</span><span class="word">Come</span><p>Bring a goal you’re working toward.</p></li>
-        <li><span class="n">2</span><span class="word">Work</span><p>Make progress on it alongside other digital creatives.</p></li>
+        <li><span class="n">2</span><span class="word">Build</span><p>Work on it alongside other digital creatives.</p></li>
         <li><span class="n">3</span><span class="word">Grow</span><p>Share your progress at the end, then plan your milestones and set deadlines with the group.</p></li>
       </ol>
     </section>
@@ -188,6 +190,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
     <section class="section" id="register" aria-labelledby="h-register">
       <h2 id="h-register">Register</h2>
       <form id="register-form" novalidate>
+        <p class="by-email">Fill in the form, or email <a href="mailto:dan@zenfrogstudio.com?subject=SpoKreate%20registration">dan@zenfrogstudio.com</a> to register.</p>
         <div class="field">
           <label for="reg-name">Name</label>
           <input id="reg-name" name="name" type="text" autocomplete="name" required aria-describedby="reg-name-err">
@@ -223,9 +226,10 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 
 <script>
 (function () {
-  // Where registrations are sent. Leave empty until a sign-up list is connected:
-  // the form then tells the visitor plainly that nothing was sent.
+  // Where registrations are sent. While REGISTRATION_ENDPOINT is empty, the form opens the visitor's
+  // email app with their details addressed to REGISTRATION_EMAIL, and says so plainly.
   var REGISTRATION_ENDPOINT = '';
+  var REGISTRATION_EMAIL = 'dan@zenfrogstudio.com';
 
   var form = document.getElementById('register-form');
   var status = document.getElementById('reg-status');
@@ -268,7 +272,14 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
       goal: document.getElementById('reg-goal').value.trim()
     };
     if (!REGISTRATION_ENDPOINT) {
-      show('Registration isn’t connected yet, so nothing was sent. Please check back soon.', false);
+      var lines = ['Name: ' + data.name, 'Email: ' + data.email];
+      if (data.phone) { lines.push('Mobile: ' + data.phone); }
+      if (data.goal) { lines.push('Working toward: ' + data.goal); }
+      var href = 'mailto:' + REGISTRATION_EMAIL + '?subject=' + encodeURIComponent('SpoKreate registration') +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      show('Your email app should open with your details filled in. Send that email to finish registering. ' +
+        'If nothing opened, email ' + REGISTRATION_EMAIL + '.', false);
+      window.location.href = href;
       return;
     }
     submit.disabled = true;

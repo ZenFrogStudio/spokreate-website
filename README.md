@@ -10,6 +10,7 @@ The site for SpoKreate, a bi-weekly meetup where Spokane's digital creatives bui
 
 ## Registration form
 
-The form validates the name and email but does not send sign-ups anywhere yet.
-Set `REGISTRATION_ENDPOINT` near the bottom of `public/index.html` to a URL that accepts a JSON `POST`
-with `name`, `email`, `phone` and `goal`. While it is empty, the form tells visitors that registration isn't connected.
+There is no sign-up backend yet. The Register section links to `dan@zenfrogstudio.com`, and submitting the form
+opens the visitor's email app with their details addressed to that address (`REGISTRATION_EMAIL` near the bottom
+of `public/index.html`). To collect sign-ups directly instead, set `REGISTRATION_ENDPOINT` to a URL that accepts
+a JSON `POST` with `name`, `email`, `phone` and `goal`.
