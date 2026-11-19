@@ -52,7 +52,7 @@ a:hover { text-decoration-thickness: 2px; }
   font: 700 17px/1 var(--font); text-decoration: none; cursor: pointer;
 }
 .btn:hover { background: var(--ink); color: var(--paper); }
-.btn.small { min-height: 44px; padding: 0 18px; font-size: 16px; background: transparent; }
+.btn.small { min-height: 44px; padding: 0 18px; font-size: 16px; }
 .btn.small:hover { background: var(--ink); color: var(--paper); }
 .btn[disabled] { opacity: 0.55; cursor: default; }
 
@@ -61,8 +61,8 @@ a:hover { text-decoration-thickness: 2px; }
 .hero h1 { margin: 0; font-size: clamp(40px, 7.4vw, 80px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
 .hero .lede { margin: 24px 0 0; max-width: 30em; font-size: clamp(19px, 2.3vw, 23px); line-height: 1.4; }
 .closing { margin: 0; padding: 48px 0; border-top: 1px solid var(--rule); text-align: center; font-size: clamp(26px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; }
-.hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 32px; }
-.hero .next { color: var(--muted); font-size: 16px; }
+.hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 28px; }
+.hero .next { font-size: clamp(18px, 2.1vw, 21px); font-weight: 700; }
 .mark { width: 240px; }
 .mark img { display: block; width: 100%; height: auto; background: #FFFFFF; }
 
@@ -146,7 +146,6 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
         <h1>Work is where the magic happens.</h1>
         <p class="lede">A bi-weekly meetup where Spokane’s digital creatives build together.</p>
         <div class="actions">
-          <a class="btn" href="#register">Register</a>
           <span class="next">First meetup Monday, December 7, 6–8 PM</span>
         </div>
       </div>
