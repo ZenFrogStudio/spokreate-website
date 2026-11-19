@@ -112,6 +112,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .status[hidden] { display: none; }
 .status.ok { background: var(--accent); }
 .fine { margin: 0; color: var(--muted); font-size: 15px; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .by-email { margin: 0; }
 .by-email a { font-weight: 700; }
 
@@ -211,6 +212,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
           <textarea id="reg-goal" name="goal" rows="3" aria-describedby="reg-goal-hint"></textarea>
           <span class="hint" id="reg-goal-hint">One line is enough.</span>
         </div>
+        <div class="trap" aria-hidden="true"><label for="reg-website">Leave this field empty</label><input id="reg-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div><button class="btn" type="submit" id="reg-submit">Register</button></div>
         <div class="status" id="reg-status" role="status" aria-live="polite" hidden></div>
         <p class="fine">We send the location by email or text message before each meetup.</p>
@@ -226,9 +228,9 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 
 <script>
 (function () {
-  // Where registrations are sent. While REGISTRATION_ENDPOINT is empty, the form opens the visitor's
-  // email app with their details addressed to REGISTRATION_EMAIL, and says so plainly.
-  var REGISTRATION_ENDPOINT = '';
+  // Registrations are saved by the site's own /api/register endpoint (src/index.js).
+  // If REGISTRATION_ENDPOINT is ever emptied, the form falls back to opening a pre-filled email to REGISTRATION_EMAIL.
+  var REGISTRATION_ENDPOINT = '/api/register';
   var REGISTRATION_EMAIL = 'dan@zenfrogstudio.com';
 
   var form = document.getElementById('register-form');
@@ -269,7 +271,8 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
       name: fields.name.el.value.trim(),
       email: fields.email.el.value.trim(),
       phone: document.getElementById('reg-phone').value.trim(),
-      goal: document.getElementById('reg-goal').value.trim()
+      goal: document.getElementById('reg-goal').value.trim(),
+      website: document.getElementById('reg-website').value
     };
     if (!REGISTRATION_ENDPOINT) {
       var lines = ['Name: ' + data.name, 'Email: ' + data.email];
@@ -290,9 +293,9 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
     }).then(function (res) {
       if (!res.ok) { throw new Error('bad status'); }
       form.reset();
-      show('You’re registered. We’ll send the location before the first meetup.', true);
+      show('You’re registered. We’ll send the location by email or text message before the meetup.', true);
     }).catch(function () {
-      show('That didn’t go through. Check your connection and try again.', false);
+      show('That didn’t go through. Try again, or email ' + REGISTRATION_EMAIL + ' to register.', false);
     }).then(function () { submit.disabled = false; });
   });
 })();

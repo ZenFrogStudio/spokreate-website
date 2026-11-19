@@ -1,10 +1,20 @@
 {
 	"name": "spokreate-website",
+	"main": "src/index.js",
 	"compatibility_date": "2026-11-14",
-	// Static site only: everything in ./public is served as-is, no Worker code.
+	// Everything in ./public is served as-is. Requests that match no file (such as /api/register) run src/index.js.
 	"assets": {
-		"directory": "./public/"
+		"directory": "./public/",
+		"binding": "ASSETS"
 	},
+	// Sign-ups from the registration form are saved here.
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "spokreate-registrations",
+			"database_id": "d9ee29ed-392a-447f-a230-702abd04c1a3"
+		}
+	],
 	// Serves the site at spokreate.com and www.spokreate.com (the flyer QR code opens the www address). The domain must already be a zone on this Cloudflare account.
 	"routes": [
 		{
