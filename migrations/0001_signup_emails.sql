@@ -3,6 +3,7 @@ ALTER TABLE registrations ADD COLUMN confirmation_status TEXT;
 ALTER TABLE registrations ADD COLUMN alert_status TEXT;
 ALTER TABLE registrations ADD COLUMN email_attempts INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE registrations ADD COLUMN email_tried_at TEXT;
+ALTER TABLE registrations ADD COLUMN organizer_warned INTEGER NOT NULL DEFAULT 0;
 
 -- One row per address, enforced here so two submissions at once can't both be saved and emailed.
 DROP INDEX IF EXISTS idx_registrations_email;

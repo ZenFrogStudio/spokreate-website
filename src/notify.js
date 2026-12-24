@@ -5,7 +5,7 @@
 import { alertEmail, confirmationEmail, undeliveredEmail } from './emails.js';
 
 const MAX_ATTEMPTS = 12;
-const WARN_ON_ATTEMPT = 3;
+const WARN_FROM_ATTEMPT = 3;
 const MAX_PER_HOUR = 40;
 
 // Ready to send: never tried, or tried long enough ago. The wait doubles from 10 minutes up to 12 hours, which spreads
@@ -46,9 +46,10 @@ async function sendConfirmation(env, row) {
 		await env.DB.prepare("UPDATE registrations SET confirmation_status = 'sent' WHERE id = ?").bind(row.id).run();
 	} catch (e) {
 		logFailure('Confirmation', row, e);
-		if (row.email_attempts !== WARN_ON_ATTEMPT) return;
+		if (row.email_attempts < WARN_FROM_ATTEMPT || row.organizer_warned) return;
 		try {
 			await env.EMAIL.send({ from: sender(env), to: env.ORGANIZER_EMAIL, ...undeliveredEmail(row) });
+			await env.DB.prepare('UPDATE registrations SET organizer_warned = 1 WHERE id = ?').bind(row.id).run();
 		} catch (e2) {
 			logFailure('Undelivered notice', row, e2);
 		}

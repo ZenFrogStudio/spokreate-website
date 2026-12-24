@@ -94,6 +94,19 @@ test('retries back off, stop after twelve attempts, and warn the organizer once'
 	assert.equal(sent.filter((m) => m.subject.includes('not delivered')).length, 1);
 });
 
+test('the organizer is still warned after an outage blocks the first warning', async () => {
+	let down = true;
+	const { db, env, sent, post } = setup({ fail: (m) => down || m.to === 'ana@example.com' });
+	await post({ name: 'Ana', email: 'ana@example.com' });
+	for (let i = 0; i < 8; i++) {
+		if (i === 4) down = false;
+		db.exec("UPDATE registrations SET email_tried_at = datetime('now', '-13 hours')");
+		await worker.scheduled({}, env);
+	}
+	assert.equal(sent.filter((m) => m.subject.includes('not delivered')).length, 1);
+	assert.equal(sent.length, 2);
+});
+
 test('an address refused as the reply address does not lose the alert', async () => {
 	const { sent, post } = setup({ fail: (m) => m.replyTo === 'ana@example.com' || m.to === 'ana@example.com' });
 	await post({ name: 'Ana', email: 'ana@example.com' });

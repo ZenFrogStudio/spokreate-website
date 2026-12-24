@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS registrations (
 	confirmation_status TEXT,
 	alert_status TEXT,
 	email_attempts INTEGER NOT NULL DEFAULT 0,
-	email_tried_at TEXT
+	email_tried_at TEXT,
+	organizer_warned INTEGER NOT NULL DEFAULT 0
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_registrations_email ON registrations(lower(email));

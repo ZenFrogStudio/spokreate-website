@@ -30,11 +30,13 @@ Each new sign-up sends two emails through Cloudflare Email Service: a confirmati
 alert to `ORGANIZER_EMAIL` (set in `wrangler.jsonc`). Registering again with the same address updates the row and sends nothing.
 
 - The wording is in `src/emails.js`. The meetup date comes from `src/schedule.js`, which follows the same rule as the page.
-- A failed email is retried for about three days, waiting longer each time. If a confirmation is still failing on the
-  third try, the organizer gets an email about it. To see any emails not yet sent:
+- A failed email is retried for about three days, waiting longer each time. If a confirmation is still failing from
+  the third try on, the organizer gets one email about it. To see any emails not yet sent:
   `SELECT * FROM registrations WHERE confirmation_status = 'pending' OR alert_status = 'pending'`.
-- At most 40 sign-ups are emailed per hour, so a script abusing the form can't burn the domain's reputation. The rest
-  wait their turn.
+- At most 40 sign-ups are emailed per hour, to limit the harm a script abusing the form can do. The rest wait their turn,
+  and so do their alerts. If abuse ever happens, add Cloudflare Turnstile to the form.
+- `sent` means Cloudflare accepted the email. A valid-looking address that doesn't exist bounces later, which shows only in
+  the Email Service logs in the Cloudflare dashboard.
 - Before the first deploy with emails: onboard `spokreate.com` under Email Service > Email Sending, be on the Workers Paid
   plan, and run `npx wrangler d1 execute spokreate-registrations --remote --file migrations/0001_signup_emails.sql`.
 - Test with `node --test`.
