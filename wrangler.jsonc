@@ -15,6 +15,31 @@
 			"database_id": "d9ee29ed-392a-447f-a230-702abd04c1a3"
 		}
 	],
+	// Emails for new sign-ups go out through Cloudflare Email Service. spokreate.com must be onboarded for Email Sending,
+	// and writing to people who register needs the Workers Paid plan.
+	"send_email": [
+		{
+			"name": "EMAIL",
+			"allowed_sender_addresses": ["hello@spokreate.com"]
+		}
+	],
+	"vars": {
+		"EMAIL_FROM": "hello@spokreate.com",
+		// Gets an alert for each new sign-up, and any replies to the confirmation.
+		"ORGANIZER_EMAIL": "dan@zenfrogstudio.com"
+	},
+	// Limits how fast one visitor can submit the form.
+	"ratelimits": [
+		{
+			"name": "REGISTER_LIMIT",
+			"namespace_id": "20270105",
+			"simple": { "limit": 5, "period": 60 }
+		}
+	],
+	// Retries any sign-up email that failed.
+	"triggers": {
+		"crons": ["*/15 * * * *"]
+	},
 	// Serves the site at spokreate.com and www.spokreate.com (the flyer QR code opens the www address). The domain must already be a zone on this Cloudflare account.
 	"routes": [
 		{

@@ -1,0 +1,119 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import worker from '../src/index.js';
+import { confirmationEmail, alertEmail } from '../src/emails.js';
+import { nextMeetup, formatDate } from '../src/schedule.js';
+
+const file = (name) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
+
+// Enough of D1's API over Node's built-in SQLite to run the real queries.
+function d1(db) {
+	return {
+		prepare(sql) {
+			let args = [];
+			return {
+				bind(...values) { args = values; return this; },
+				async first() { return db.prepare(sql).get(...args) ?? null; },
+				async all() { return { results: db.prepare(sql).all(...args) }; },
+				async run() { return db.prepare(sql).run(...args); },
+			};
+		},
+	};
+}
+
+function setup({ fail = () => false, limited = false } = {}) {
+	const db = new DatabaseSync(':memory:');
+	db.exec(file('schema.sql'));
+	const sent = [];
+	const env = {
+		DB: d1(db),
+		EMAIL: { async send(m) { if (fail(m)) throw Object.assign(new Error('x'), { code: 'E_DELIVERY_FAILED' }); sent.push(m); } },
+		REGISTER_LIMIT: { async limit() { return { success: !limited }; } },
+		EMAIL_FROM: 'hello@spokreate.com',
+		ORGANIZER_EMAIL: 'organizer@example.com',
+	};
+	async function post(data) {
+		const waits = [];
+		const res = await worker.fetch(new Request('https://spokreate.com/api/register', {
+			method: 'POST', headers: { Origin: 'https://spokreate.com' }, body: JSON.stringify(data),
+		}), env, { waitUntil: (p) => waits.push(p) });
+		await Promise.all(waits);
+		return res;
+	}
+	return { db, env, sent, post };
+}
+
+test('a new sign-up sends one confirmation and one alert', async () => {
+	const { db, sent, post } = setup();
+	assert.equal((await post({ name: 'Ana Ruiz', email: 'ana@example.com', goal: 'A <b>game</b>' })).status, 200);
+	assert.deepEqual(sent.map((m) => [m.to, m.replyTo]), [['ana@example.com', 'organizer@example.com'], ['organizer@example.com', 'ana@example.com']]);
+	assert.ok(sent[1].html.includes('A &lt;b&gt;game&lt;/b&gt;'));
+	const row = db.prepare('SELECT * FROM registrations').get();
+	assert.deepEqual([row.confirmation_status, row.alert_status], ['sent', 'sent']);
+});
+
+test('registering again, the spam trap and the rate limit send nothing', async () => {
+	const a = setup();
+	await a.post({ name: 'Ana', email: 'ana@example.com' });
+	await a.post({ name: 'Ana R', email: 'ANA@example.com' });
+	await a.post({ name: 'Bot', email: 'bot@example.com', website: 'x' });
+	assert.equal(a.sent.length, 2);
+	const b = setup({ limited: true });
+	assert.equal((await b.post({ name: 'Ana', email: 'ana@example.com' })).status, 429);
+	assert.equal(b.sent.length, 0);
+});
+
+test('a failed email never fails the sign-up, and only that email is retried', async () => {
+	let down = true;
+	const { db, env, sent, post } = setup({ fail: (m) => down && m.to === 'ana@example.com' });
+	assert.equal((await post({ name: 'Ana', email: 'ana@example.com' })).status, 200);
+	assert.deepEqual(sent.map((m) => m.to), ['organizer@example.com']);
+	down = false;
+	await worker.scheduled({}, env);
+	assert.equal(sent.length, 1, 'too soon to retry');
+	db.exec("UPDATE registrations SET email_tried_at = datetime('now', '-11 minutes')");
+	await worker.scheduled({}, env);
+	await worker.scheduled({}, env);
+	assert.deepEqual(sent.map((m) => m.to), ['organizer@example.com', 'ana@example.com']);
+});
+
+test('retries stop after six attempts', async () => {
+	let tries = 0;
+	const { db, env, post } = setup({ fail: () => { tries++; return true; } });
+	await post({ name: 'Ana', email: 'ana@example.com' });
+	for (let i = 0; i < 10; i++) {
+		db.exec("UPDATE registrations SET email_tried_at = datetime('now', '-1 hour')");
+		await worker.scheduled({}, env);
+	}
+	assert.equal(tries, 12);
+});
+
+test('people on the list before the migration are never emailed', async () => {
+	const { env, sent, post } = setup();
+	const db = new DatabaseSync(':memory:');
+	db.exec('CREATE TABLE registrations (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, goal TEXT, created_at TEXT)');
+	db.exec("INSERT INTO registrations (name, email) VALUES ('Old', 'old@example.com')");
+	db.exec(file('migrations/0001_signup_emails.sql'));
+	env.DB = d1(db);
+	await worker.scheduled({}, env);
+	await post({ name: 'Old', email: 'old@example.com' });
+	assert.equal(sent.length, 0);
+});
+
+test('the name field cannot carry a message to a stranger', () => {
+	for (const name of ['www.spam.example buy now', 'http://x.example', '<b>Win</b>']) {
+		assert.ok(confirmationEmail({ name }).text.startsWith('Hi,\n'));
+	}
+	assert.ok(confirmationEmail({ name: 'Zoë Smith' }).text.startsWith('Hi Zoë,\n'));
+	assert.ok(!alertEmail({ name: 'A\r\nBcc: x@example.com', email: 'a@example.com' }).subject.includes('\n'));
+});
+
+test('the date matches the rule the website uses', () => {
+	const on = (iso) => formatDate(nextMeetup(new Date(iso)));
+	assert.equal(on('2026-12-24T23:00:00Z'), 'Tuesday, January 5');
+	assert.equal(on('2027-01-06T03:59:00Z'), 'Tuesday, January 5');
+	assert.equal(on('2027-01-06T04:00:00Z'), 'Tuesday, January 19');
+	assert.equal(on('2027-07-07T03:00:00Z'), 'Tuesday, July 20');
+});

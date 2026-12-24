@@ -1,6 +1,7 @@
 // SpoKreate website Worker.
 // Static files in ./public are served directly. This script only handles the registration endpoint,
-// which saves sign-ups to the D1 database bound as DB (see wrangler.jsonc and schema.sql).
+// which saves sign-ups to the D1 database bound as DB (see wrangler.jsonc and schema.sql) and emails each new one.
+import { notify, retryPending } from './notify.js';
 
 const LIMITS = { name: 100, email: 254, phone: 40, goal: 1000 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -16,7 +17,7 @@ function clean(value) {
 	return typeof value === 'string' ? value.trim() : '';
 }
 
-async function register(request, env, url) {
+async function register(request, env, ctx, url) {
 	// Only accept the form posting from this site itself.
 	const origin = request.headers.get('Origin');
 	if (origin) {
@@ -28,6 +29,10 @@ async function register(request, env, url) {
 		}
 		if (host !== url.host) return json({ error: 'Forbidden' }, 403);
 	}
+
+	// Each new sign-up sends an email to the address typed in, so cap how fast one visitor can submit.
+	const { success } = await env.REGISTER_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' });
+	if (!success) return json({ error: 'Too many tries. Wait a minute and try again.' }, 429);
 
 	const raw = await request.text();
 	if (raw.length > 8000) return json({ error: 'Too much text. Please shorten it and try again.' }, 413);
@@ -54,6 +59,7 @@ async function register(request, env, url) {
 		return json({ error: 'One of the answers is too long. Please shorten it and try again.' }, 400);
 	}
 
+	let newId = null;
 	try {
 		// One row per email address: registering again updates the earlier row and keeps any answer left blank.
 		const existing = await env.DB.prepare('SELECT id FROM registrations WHERE lower(email) = lower(?) LIMIT 1').bind(email).first();
@@ -62,23 +68,30 @@ async function register(request, env, url) {
 				.bind(name, phone || null, goal || null, existing.id)
 				.run();
 		} else {
-			await env.DB.prepare('INSERT INTO registrations (name, email, phone, goal) VALUES (?, ?, ?, ?)')
-				.bind(name, email, phone || null, goal || null)
-				.run();
+			const inserted = await env.DB.prepare(
+				`INSERT INTO registrations (name, email, phone, goal, confirmation_status, alert_status)
+				VALUES (?, ?, ?, ?, 'pending', 'pending') RETURNING id`,
+			).bind(name, email, phone || null, goal || null).first();
+			newId = inserted.id;
 		}
 	} catch (e) {
 		return json({ error: 'We could not save your registration. Please try again.' }, 500);
 	}
+	// The sign-up is saved, so answer now and send the emails after. A failed send is retried by scheduled().
+	if (newId !== null) ctx.waitUntil(notify(env, newId));
 	return json({ ok: true });
 }
 
 export default {
-	async fetch(request, env) {
+	async fetch(request, env, ctx) {
 		const url = new URL(request.url);
 		if (url.pathname === '/api/register') {
 			if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405, { Allow: 'POST' });
-			return register(request, env, url);
+			return register(request, env, ctx, url);
 		}
 		return env.ASSETS.fetch(request);
+	},
+	async scheduled(controller, env) {
+		await retryPending(env);
 	},
 };
