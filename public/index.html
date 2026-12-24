@@ -33,7 +33,7 @@
   --text: 'Z3n Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --pixel: 'Silkscreen', 'Courier New', monospace;
   --gap: 64px;
-  --o-hero-t: -2px; --o-hero-b: 0px; --o-details: -1px; --o-closing: -10px; --o-how: 6px; --o-who: -5px; --o-body-b: 4px; --o-reg-t: -1px; --o-reg-b: 2px;
+  --o-hero-t: -2px; --o-hero-b: 0px; --o-details: -5px; --o-closing: -10px; --o-how: 0px; --o-who: -1px; --o-body-b: 6px; --o-reg-t: -1px; --o-reg-b: 2px;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -71,7 +71,7 @@ ol, ul { padding: 0; list-style: none; }
 .hero { background: var(--orange); color: var(--ink); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: calc(var(--gap) + var(--o-hero-t)); padding-bottom: calc(var(--gap) + var(--o-hero-b)); }
 .hero h1 { font-weight: 700; font-size: clamp(40px, 6vw, 70px); line-height: 1; letter-spacing: -0.034em; text-wrap: balance; }
-.hero h1 em { font-style: normal; color: var(--purple); }
+.hero h1 em { font-style: normal; color: var(--aqua); }
 .hero .lede { margin-top: 24px; max-width: 30em; font-size: clamp(19px, 2.2vw, 23px); line-height: 1.4; }
 .hero .lede strong { font-weight: 700; white-space: nowrap; }
 .hero .next { margin-top: 22px; font-size: clamp(18px, 2.1vw, 21px); font-weight: 700; }
@@ -108,8 +108,6 @@ ol, ul { padding: 0; list-style: none; }
 .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px 32px; }
 .who li { display: flex; align-items: baseline; gap: 12px; }
 .who li::before { content: ""; flex: 0 0 auto; width: 9px; height: 9px; background: var(--purple); transform: translateY(-1px); }
-.who .all { grid-column: 1 / -1; justify-self: start; margin-top: 18px; padding: 12px 26px 13px; border: 5px solid var(--ink); font-weight: 700; font-size: clamp(22px, 3.2vw, 30px); line-height: 1; }
-.who .all::before { display: none; }
 
 /* Register: orange jam */
 .register { background: var(--orange); }
@@ -139,7 +137,7 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
 
 @media (max-width: 820px) {
   body { font-size: 17px; }
-  :root { --gap: 44px; --o-hero-t: 2px; --o-hero-b: 2px; --o-details: -1px; --o-closing: -2px; --o-how: -1px; --o-who: -5px; --o-body-b: 6px; --o-reg-t: -1px; --o-reg-b: 4px; }
+  :root { --gap: 44px; --o-hero-t: 2px; --o-hero-b: 2px; --o-details: -4px; --o-closing: -2px; --o-how: -5px; --o-who: -1px; --o-body-b: 6px; --o-reg-t: -1px; --o-reg-b: 4px; }
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 38px; }
   .scene { max-width: 460px; margin: 0 auto; }
   .section { grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -147,7 +145,6 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
   form { grid-template-columns: minmax(0, 1fr); }
   .qr { width: 148px; height: 148px; }
   .facts > div { grid-template-columns: 84px minmax(0, 1fr); }
-  .who .all { padding-left: 16px; padding-right: 16px; font-size: clamp(16px, 5.3vw, 26px); }
   .wordmark { width: 158px; }
   .top .wrap { height: 60px; }
 }
@@ -180,6 +177,27 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
   </section>
 
   <div class="wrap body">
+    <section class="section" id="s-who" aria-labelledby="h-who">
+      <h2 id="h-who">Who it’s for</h2>
+      <ul class="who">
+        <li>Artists &amp; designers</li>
+        <li>Game designers</li>
+        <li>Writers</li>
+        <li>Software developers</li>
+        <li>Music producers</li>
+        <li>Entrepreneurs</li>
+      </ul>
+    </section>
+
+    <section class="section" id="s-how" aria-labelledby="h-how">
+      <h2 id="h-how">How it works</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><p>Bring a goal you’re working toward.</p></li>
+        <li><span class="n">2</span><p>Work on it alongside other digital creatives.</p></li>
+        <li><span class="n">3</span><p>Share your progress at the end, then plan your milestones and set deadlines with the group.</p></li>
+      </ol>
+    </section>
+
     <section class="section" id="s-details" aria-labelledby="h-details">
       <h2 id="h-details">Details</h2>
       <div class="details">
@@ -194,28 +212,6 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
     </section>
 
     <p class="closing">Come, <span class="b">Build,</span> <span class="g">Grow.</span></p>
-
-    <section class="section" id="s-how" aria-labelledby="h-how">
-      <h2 id="h-how">How it works</h2>
-      <ol class="steps">
-        <li><span class="n">1</span><p>Bring a goal you’re working toward.</p></li>
-        <li><span class="n">2</span><p>Work on it alongside other digital creatives.</p></li>
-        <li><span class="n">3</span><p>Share your progress at the end, then plan your milestones and set deadlines with the group.</p></li>
-      </ol>
-    </section>
-
-    <section class="section" id="s-who" aria-labelledby="h-who">
-      <h2 id="h-who">Who it’s for</h2>
-      <ul class="who">
-        <li>Artists &amp; designers</li>
-        <li>Game designers</li>
-        <li>Writers</li>
-        <li>Software developers</li>
-        <li>Music producers</li>
-        <li>Entrepreneurs</li>
-        <li class="all">Anyone building anything</li>
-      </ul>
-    </section>
   </div>
 
   <div class="register">
