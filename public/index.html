@@ -324,7 +324,8 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
     var email = fields.email.el.value.trim();
     setError(fields.name, name ? '' : 'Enter your name.');
     if (!name) { first = first || fields.name.el; }
-    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    // src/index.js checks the same pattern: change both together.
+    var emailOk = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/i.test(email) && email.indexOf('..') === -1 && !/^\.|\.@/.test(email);
     setError(fields.email, emailOk ? '' : (email ? 'Enter a full email address, like name@example.com.' : 'Enter your email address.'));
     if (!emailOk) { first = first || fields.email.el; }
     if (first) { first.focus(); }
@@ -360,6 +361,10 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
     }).then(function (res) {
+      if (res.status === 429) {
+        show('Too many tries from this connection. Wait a minute, then press Register again.', false);
+        return;
+      }
       if (!res.ok) { throw new Error('bad status'); }
       form.reset();
       show('You’re registered for ' + formatDate(nextMeetup()) + ', 6–8 PM. We’ll send the location by email or text message before the meetup.', true);

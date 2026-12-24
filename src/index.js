@@ -4,7 +4,8 @@
 import { notify, retryPending } from './notify.js';
 
 const LIMITS = { name: 100, email: 254, phone: 40, goal: 1000 };
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// public/index.html checks the same pattern: change both together.
+const EMAIL = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/i;
 
 function json(body, status = 200, headers = {}) {
 	return new Response(JSON.stringify(body), {
@@ -17,22 +18,14 @@ function clean(value) {
 	return typeof value === 'string' ? value.trim() : '';
 }
 
-async function register(request, env, ctx, url) {
-	// Only accept the form posting from this site itself.
-	const origin = request.headers.get('Origin');
-	if (origin) {
-		let host = '';
-		try {
-			host = new URL(origin).host;
-		} catch (e) {
-			host = '';
-		}
-		if (host !== url.host) return json({ error: 'Forbidden' }, 403);
-	}
+function isEmail(value) {
+	return EMAIL.test(value) && !value.includes('..') && !/^\.|\.@/.test(value);
+}
 
-	// Each new sign-up sends an email to the address typed in, so cap how fast one visitor can submit.
-	const { success } = await env.REGISTER_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' });
-	if (!success) return json({ error: 'Too many tries. Wait a minute and try again.' }, 429);
+async function register(request, env, ctx, url) {
+	// Only accept the form posting from this site itself. Browsers always send Origin with a POST.
+	const origin = request.headers.get('Origin') || '';
+	if (origin !== url.origin) return json({ error: 'Forbidden' }, 403);
 
 	const raw = await request.text();
 	if (raw.length > 8000) return json({ error: 'Too much text. Please shorten it and try again.' }, 413);
@@ -54,31 +47,32 @@ async function register(request, env, ctx, url) {
 	const goal = clean(data.goal);
 
 	if (!name) return json({ error: 'Enter your name.' }, 400);
-	if (!EMAIL.test(email)) return json({ error: 'Enter a full email address, like name@example.com.' }, 400);
+	if (!isEmail(email)) return json({ error: 'Enter a full email address, like name@example.com.' }, 400);
 	if (name.length > LIMITS.name || email.length > LIMITS.email || phone.length > LIMITS.phone || goal.length > LIMITS.goal) {
 		return json({ error: 'One of the answers is too long. Please shorten it and try again.' }, 400);
 	}
 
-	let newId = null;
+	// Each new sign-up sends an email to the address typed in, so cap how fast one visitor can submit.
+	const { success } = await env.REGISTER_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' });
+	if (!success) return json({ error: 'Too many tries. Wait a minute and try again.' }, 429);
+
+	let added;
 	try {
 		// One row per email address: registering again updates the earlier row and keeps any answer left blank.
-		const existing = await env.DB.prepare('SELECT id FROM registrations WHERE lower(email) = lower(?) LIMIT 1').bind(email).first();
-		if (existing) {
-			await env.DB.prepare('UPDATE registrations SET name = ?, phone = COALESCE(?, phone), goal = COALESCE(?, goal) WHERE id = ?')
-				.bind(name, phone || null, goal || null, existing.id)
+		added = await env.DB.prepare(
+			`INSERT INTO registrations (name, email, phone, goal, confirmation_status, alert_status)
+			VALUES (?, ?, ?, ?, 'pending', 'pending') ON CONFLICT DO NOTHING RETURNING id`,
+		).bind(name, email, phone || null, goal || null).first();
+		if (!added) {
+			await env.DB.prepare('UPDATE registrations SET name = ?, phone = COALESCE(?, phone), goal = COALESCE(?, goal) WHERE lower(email) = lower(?)')
+				.bind(name, phone || null, goal || null, email)
 				.run();
-		} else {
-			const inserted = await env.DB.prepare(
-				`INSERT INTO registrations (name, email, phone, goal, confirmation_status, alert_status)
-				VALUES (?, ?, ?, ?, 'pending', 'pending') RETURNING id`,
-			).bind(name, email, phone || null, goal || null).first();
-			newId = inserted.id;
 		}
 	} catch (e) {
 		return json({ error: 'We could not save your registration. Please try again.' }, 500);
 	}
 	// The sign-up is saved, so answer now and send the emails after. A failed send is retried by scheduled().
-	if (newId !== null) ctx.waitUntil(notify(env, newId));
+	if (added) ctx.waitUntil(notify(env, added.id));
 	return json({ ok: true });
 }
 

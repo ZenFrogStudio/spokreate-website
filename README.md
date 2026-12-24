@@ -18,7 +18,7 @@ to the Cloudflare D1 database `spokreate-registrations` (table `registrations`, 
 
 - One row per email address: registering again updates the earlier row.
 - A hidden field traps simple spam bots; submissions that fill it in are dropped.
-- One visitor can submit five times a minute; after that the form asks them to wait.
+- One connection can submit ten times a minute; after that the form asks them to wait.
 - The Register section also links to `dan@zenfrogstudio.com` as a fallback.
 
 To read sign-ups: Cloudflare dashboard > Storage & Databases > D1 > `spokreate-registrations`, or
@@ -30,8 +30,11 @@ Each new sign-up sends two emails through Cloudflare Email Service: a confirmati
 alert to `ORGANIZER_EMAIL` (set in `wrangler.jsonc`). Registering again with the same address updates the row and sends nothing.
 
 - The wording is in `src/emails.js`. The meetup date comes from `src/schedule.js`, which follows the same rule as the page.
-- A failed email is retried every 15 minutes, up to six tries in all. To see any that never went out:
+- A failed email is retried for about three days, waiting longer each time. If a confirmation is still failing on the
+  third try, the organizer gets an email about it. To see any emails not yet sent:
   `SELECT * FROM registrations WHERE confirmation_status = 'pending' OR alert_status = 'pending'`.
+- At most 40 sign-ups are emailed per hour, so a script abusing the form can't burn the domain's reputation. The rest
+  wait their turn.
 - Before the first deploy with emails: onboard `spokreate.com` under Email Service > Email Sending, be on the Workers Paid
   plan, and run `npx wrangler d1 execute spokreate-registrations --remote --file migrations/0001_signup_emails.sql`.
 - Test with `node --test`.

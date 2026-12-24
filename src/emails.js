@@ -29,9 +29,9 @@ export function confirmationEmail(row, at = new Date()) {
 		greeting(row.name),
 		`You’re registered for SpoKreate on ${date}, 6–8 PM, in Spokane. It’s free.`,
 		'We’ll send you the location by email or text message before the meetup.',
-		'Bring something you’re building and one goal for it. We’ll plan milestones together, work in the same room, and share progress at the end.',
+		'Bring a goal you’re working toward. You’ll work on it alongside other digital creatives, share your progress at the end, then plan your milestones and set deadlines with the group.',
 		'SpoKreate meets on the 1st and 3rd Tuesdays of each month.',
-		'Questions, or can’t make it? Just reply to this email. If you didn’t register, you can ignore it.',
+		'Questions, or can’t make it? Just reply to this email. If you didn’t register, reply and we’ll take you off the list.',
 		'Come, Build, Grow.',
 	];
 	return {
@@ -52,5 +52,19 @@ export function alertEmail(row) {
 		subject: `New SpoKreate sign-up: ${oneLine(row.name)}`,
 		text: lines.join('\n') + '\n\nReply to this email to write to them.\n',
 		html: layout([lines.map(escapeHtml).join('<br>'), 'Reply to this email to write to them.']),
+	};
+}
+
+// Sent to the organizer when someone's confirmation keeps failing, so they can check the address or write themselves.
+export function undeliveredEmail(row) {
+	const lines = [
+		`The confirmation to ${oneLine(row.name)} (${row.email}) hasn’t gone through after several tries.`,
+		'Their sign-up is saved. Check the address for a typo, or contact them yourself.',
+		`Mobile: ${row.phone ? oneLine(row.phone) : 'not given'}`,
+	];
+	return {
+		subject: `SpoKreate confirmation not delivered: ${oneLine(row.name)}`,
+		text: lines.join('\n\n') + '\n',
+		html: layout(lines.map(escapeHtml)),
 	};
 }

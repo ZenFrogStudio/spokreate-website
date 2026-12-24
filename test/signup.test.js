@@ -79,15 +79,57 @@ test('a failed email never fails the sign-up, and only that email is retried', a
 	assert.deepEqual(sent.map((m) => m.to), ['organizer@example.com', 'ana@example.com']);
 });
 
-test('retries stop after six attempts', async () => {
+test('retries back off, stop after twelve attempts, and warn the organizer once', async () => {
 	let tries = 0;
-	const { db, env, post } = setup({ fail: () => { tries++; return true; } });
+	const { db, env, sent, post } = setup({ fail: (m) => m.to === 'ana@example.com' && ++tries > 0 });
 	await post({ name: 'Ana', email: 'ana@example.com' });
-	for (let i = 0; i < 10; i++) {
-		db.exec("UPDATE registrations SET email_tried_at = datetime('now', '-1 hour')");
+	db.exec("UPDATE registrations SET email_attempts = 2, email_tried_at = datetime('now', '-15 minutes')");
+	await worker.scheduled({}, env);
+	assert.equal(tries, 1, 'the third try waits 20 minutes');
+	for (let i = 0; i < 20; i++) {
+		db.exec("UPDATE registrations SET email_tried_at = datetime('now', '-13 hours')");
 		await worker.scheduled({}, env);
 	}
-	assert.equal(tries, 12);
+	assert.equal(tries, 1 + 10);
+	assert.equal(sent.filter((m) => m.subject.includes('not delivered')).length, 1);
+});
+
+test('an address refused as the reply address does not lose the alert', async () => {
+	const { sent, post } = setup({ fail: (m) => m.replyTo === 'ana@example.com' || m.to === 'ana@example.com' });
+	await post({ name: 'Ana', email: 'ana@example.com' });
+	assert.deepEqual(sent.map((m) => [m.to, m.replyTo]), [['organizer@example.com', undefined]]);
+});
+
+test('mistyped addresses are refused and ordinary ones accepted', async () => {
+	const { post } = setup();
+	for (const email of ['ana@example.com,', 'ana@example..com', 'ana@example.com.', '<ana@example.com>', '.a@example.com', 'a.@example.com', 'ana@example']) {
+		assert.equal((await post({ name: 'Ana', email })).status, 400, email);
+	}
+	for (const email of ["o'neil+art@mail.example.co.uk", 'A_b-c@ex-ample.org']) {
+		assert.equal((await post({ name: 'Ana', email })).status, 200, email);
+	}
+});
+
+test('two submissions at once save one row and send one pair', async () => {
+	const { db, sent, post } = setup();
+	await Promise.all([1, 2, 3].map(() => post({ name: 'Ana', email: 'ana@example.com' })));
+	assert.equal(db.prepare('SELECT COUNT(*) AS n FROM registrations').get().n, 1);
+	assert.equal(sent.length, 2);
+});
+
+test('past the hourly cap, sign-ups are saved and emailed later', async () => {
+	const { db, env, sent, post } = setup();
+	for (let i = 0; i < 42; i++) assert.equal((await post({ name: 'Ana', email: `a${i}@example.com` })).status, 200);
+	assert.equal(sent.length, 80);
+	db.exec("UPDATE registrations SET email_tried_at = datetime('now', '-2 hours') WHERE email_tried_at IS NOT NULL");
+	await worker.scheduled({}, env);
+	assert.equal(sent.length, 84);
+});
+
+test('requests from outside the site are refused', async () => {
+	const { env } = setup();
+	const res = await worker.fetch(new Request('https://spokreate.com/api/register', { method: 'POST', body: '{}' }), env, {});
+	assert.equal(res.status, 403);
 });
 
 test('people on the list before the migration are never emailed', async () => {

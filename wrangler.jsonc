@@ -33,7 +33,7 @@
 		{
 			"name": "REGISTER_LIMIT",
 			"namespace_id": "20270105",
-			"simple": { "limit": 5, "period": 60 }
+			"simple": { "limit": 10, "period": 60 }
 		}
 	],
 	// Retries any sign-up email that failed.
