@@ -159,10 +159,18 @@ test('people on the list before the migration are never emailed', async () => {
 
 test('the name field cannot carry a message to a stranger', () => {
 	for (const name of ['www.spam.example buy now', 'http://x.example', '<b>Win</b>']) {
-		assert.ok(confirmationEmail({ name }).text.startsWith('Hi,\n'));
+		assert.ok(confirmationEmail({ name }).text.startsWith('Welcome!\n'));
 	}
-	assert.ok(confirmationEmail({ name: 'Zoë Smith' }).text.startsWith('Hi Zoë,\n'));
+	assert.ok(confirmationEmail({ name: 'Zoë Smith' }).text.startsWith('Zoë!\n'));
 	assert.ok(!alertEmail({ name: 'A\r\nBcc: x@example.com', email: 'a@example.com' }).subject.includes('\n'));
+});
+
+test('the confirmation names the meetup date', () => {
+	const on = (iso) => confirmationEmail({ name: 'Alex' }, new Date(iso));
+	assert.equal(on('2026-12-25T12:00:00Z').subject, 'You’re in! SpoKreate, Tuesday, January 5');
+	assert.ok(on('2026-12-25T12:00:00Z').text.includes('our Tuesday, January 5th meetup, 6–8 PM'));
+	assert.ok(on('2027-05-30T12:00:00Z').text.includes('June 1st meetup'));
+	assert.ok(on('2027-01-25T12:00:00Z').text.includes('February 2nd meetup'));
 });
 
 test('the date matches the rule the website uses', () => {

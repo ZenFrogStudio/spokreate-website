@@ -13,7 +13,12 @@ function oneLine(value) {
 // only when that is a plain word; otherwise a spammer could use the name field to send their own message.
 function greeting(name) {
 	const first = name.trim().split(/\s+/)[0];
-	return /^\p{L}[\p{L}\p{M}'’-]{0,19}$/u.test(first) ? `Hi ${first},` : 'Hi,';
+	return /^\p{L}[\p{L}\p{M}'’-]{0,19}$/u.test(first) ? `${first}!` : 'Welcome!';
+}
+
+function ordinal(day) {
+	const teen = day >= 11 && day <= 13;
+	return (!teen && { 1: 'st', 2: 'nd', 3: 'rd' }[day % 10]) || 'th';
 }
 
 function layout(paragraphs) {
@@ -24,20 +29,19 @@ function layout(paragraphs) {
 }
 
 export function confirmationEmail(row, at = new Date()) {
-	const date = formatDate(nextMeetup(at));
+	const meetup = nextMeetup(at);
+	const date = formatDate(meetup);
 	const paragraphs = [
 		greeting(row.name),
-		`You’re registered for SpoKreate on ${date}, 6–8 PM, in Spokane. It’s free.`,
-		'We’ll send you the location by email or text message before the meetup.',
-		'Bring a goal you’re working toward. You’ll work on it alongside other digital creatives, share your progress at the end, then plan your milestones and set deadlines with the group.',
-		'SpoKreate meets on the 1st and 3rd Tuesdays of each month.',
-		'Questions, or can’t make it? Just reply to this email. If you didn’t register, reply and we’ll take you off the list.',
-		'Come, Build, Grow.',
+		`Congrats on joining SpoKreate for our ${date}${ordinal(meetup.getUTCDate())} meetup, 6–8 PM in Spokane. Bring a goal and we’ll help you get started, make a plan of attack, and find the resources you need.`,
+		'I’ll send you the location before the meetup.',
+		'Questions, can’t make it, or didn’t sign up? Just reply.',
+		'Let’s build it together.\nDan',
 	];
 	return {
-		subject: `You’re registered for SpoKreate on ${date}`,
+		subject: `You’re in! SpoKreate, ${date}`,
 		text: paragraphs.join('\n\n') + '\n\nspokreate.com\n',
-		html: layout([...paragraphs.map(escapeHtml), '<a href="https://spokreate.com" style="color:#5B12C2">spokreate.com</a>']),
+		html: layout([...paragraphs.map((p) => escapeHtml(p).replace('\n', '<br>')), '<a href="https://spokreate.com" style="color:#5B12C2">spokreate.com</a>']),
 	};
 }
 
