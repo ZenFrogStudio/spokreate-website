@@ -31,7 +31,7 @@
 :root{--violet:#4A10AE;--deep:#2C0B5E;--purple:#5B12C2;--aqua:#35B5BC;--orange:#FF7A1A;--ink:#160A26;--error:#A3261B;--big:65px;--body:24px;--gap:104px;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:500 var(--body)/1.45 'Z3n Sans',Helvetica,Arial,sans-serif;overflow-x:clip}
-h1,h2,p,ol,ul,dl,dd{margin:0}ol,ul{padding:0;list-style:none}img{display:block;max-width:100%;height:auto}p,dd,.hint{text-wrap:pretty}.nw{white-space:nowrap}
+h1,h2,p,ol,ul,dl,dd{margin:0}ol,ul{padding:0;list-style:none}img{display:block;max-width:100%;height:auto}p,dd{text-wrap:pretty}.nw{white-space:nowrap}
 h1,h2,.closing{font-weight:700;font-size:var(--big);line-height:1;letter-spacing:-.034em;text-wrap:balance}em{font-style:normal}
 h2{margin-bottom:40px}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}:focus-visible{outline:4px solid var(--aqua);outline-offset:3px}
 .wrap{max-width:1248px;margin:0 auto;padding:0 48px}section{position:relative}
@@ -44,9 +44,9 @@ section>.wrap{padding-top:var(--gap);padding-bottom:var(--gap)}
 .s-details>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center}
 .closing{text-align:center}.closing .b{color:var(--purple)}.closing .g{color:var(--aqua)}
 .s-reg{background:var(--orange)}form{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}form>*{grid-column:1/-1}form>.half{grid-column:auto}.s-reg h2{margin-bottom:16px}
-.field{display:grid;gap:8px;align-content:start}label{font-weight:700}input,textarea{width:100%;height:64px;padding:13px 16px;border:0;border-radius:6px;background:#fff;color:var(--ink);font:500 var(--body)/1.4 'Z3n Sans',sans-serif;resize:vertical}
+.field{display:grid;gap:8px;align-content:start}label{font-weight:700}input,textarea{width:100%;height:64px;padding:13px 16px;border:0;border-radius:6px;background:#fff;color:var(--ink);font:500 var(--body)/1.4 'Z3n Sans',sans-serif;resize:vertical}textarea{padding-top:16px;padding-bottom:12px}::placeholder{color:#5E5568;opacity:1}
 input[aria-invalid=true]{box-shadow:0 0 0 4px var(--error)}.err{justify-self:start;background:#fff;color:var(--error);font-weight:700;padding:2px 10px;margin-top:4px;border-radius:4px}.err:empty,[hidden]{display:none}.status{padding:16px 20px;background:#fff;border-radius:6px;font-weight:700}.status.ok{background:var(--ink);color:#fff}.trap{position:absolute;left:-9999px}
-.foot{background:var(--aqua)}.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:30px;padding-bottom:30px}
+.foot{background:var(--aqua)}.foot .wrap{padding-top:30px;padding-bottom:30px}
 @media(max-width:960px){:root{--big:clamp(26px,8.9vw,48px);--body:20px;--gap:64px}.wrap{padding-left:20px;padding-right:20px}h2{margin-bottom:24px}.top .wrap{height:64px;gap:16px}.wordmark{width:196px}.btn.small{min-height:44px;padding:0 16px}form{grid-template-columns:1fr;gap:20px}form>.half{grid-column:1/-1}.s-details>.wrap{grid-template-columns:1fr;gap:36px}.qr{width:230px}.facts>div{grid-template-columns:72px 1fr}}
 @media(max-width:345px){.wordmark{width:171.5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -171,22 +171,19 @@ input[aria-invalid=true]{box-shadow:0 0 0 4px var(--error)}.err{justify-self:sta
           </div>
           <div class="field half">
             <label for="reg-phone">Mobile number</label>
-            <input id="reg-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="reg-phone-hint">
-            <span class="hint" id="reg-phone-hint">Optional, to get the location by text.</span>
+            <input id="reg-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Optional, for texts">
           </div>
           <div class="field half">
             <label for="reg-goal">What are you working toward?</label>
-            <textarea id="reg-goal" name="goal" rows="1" aria-describedby="reg-goal-hint"></textarea>
-            <span class="hint" id="reg-goal-hint">Optional. One line is enough.</span>
+            <textarea id="reg-goal" name="goal" rows="1" placeholder="Optional, one line"></textarea>
           </div>
           <div class="trap" aria-hidden="true"><label for="reg-website">Leave this field empty</label><input id="reg-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div><button class="btn go" type="submit" id="reg-submit">Join</button></div>
           <div class="status" id="reg-status" role="status" aria-live="polite" hidden></div>
-          <p class="fine">We send the location by email or text message before each meetup. We use your email and mobile number only to contact you about SpoKreate.</p>
+          <p class="fine">We use your email and mobile number only to contact you about SpoKreate.</p>
         </form></div></section>
 </main><footer class="foot">
   <div class="wrap">
-    <span>SpoKreate, Spokane, Washington</span>
     <span>© <span id="year">2026</span> SpoKreate</span>
   </div>
 </footer>
