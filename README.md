@@ -6,6 +6,7 @@ The site for SpoKreate, a twice-monthly meetup where Spokane's digital creatives
 - `public/art/` holds the pictures the scroll animation moves through: the night view, the painted table, and the paper
   hands (`paper-hands.jpg` whole for the still page, `piece-*.webp` cut out of it for the animation). The scroll marks
   are at the top of the page's last script. Devices that ask for less motion get a still page and a Play animation button.
+  `paper-fiber.webp` and `white-paper.webp` are the paper texture on the header, logo, buttons and footer.
 - The next meetup date is worked out in the page's script from the "1st & 3rd Tuesdays, 6–8 PM" rule, so it needs no
   editing after each meetup. If the schedule or time changes, update the script and the visible text together.
 - `public/link-preview.jpg` is the picture shown when the link is shared; `favicon.png` and `apple-touch-icon.png` are the icons.
