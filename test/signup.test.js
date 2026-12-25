@@ -48,6 +48,7 @@ function setup({ fail = () => false, limited = false } = {}) {
 test('a new sign-up sends one confirmation and one alert', async () => {
 	const { db, sent, post } = setup();
 	assert.equal((await post({ name: 'Ana Ruiz', email: 'ana@example.com', goal: 'A <b>game</b>' })).status, 200);
+	sent.sort((a, b) => a.to.localeCompare(b.to));
 	assert.deepEqual(sent.map((m) => [m.to, m.replyTo]), [['ana@example.com', 'organizer@example.com'], ['organizer@example.com', 'ana@example.com']]);
 	assert.ok(sent[1].html.includes('A &lt;b&gt;game&lt;/b&gt;'));
 	const row = db.prepare('SELECT * FROM registrations').get();
@@ -159,14 +160,27 @@ test('people on the list before the migration are never emailed', async () => {
 
 test('the name field cannot carry a message to a stranger', () => {
 	for (const name of ['www.spam.example buy now', 'http://x.example', '<b>Win</b>']) {
-		assert.ok(confirmationEmail({ name }).text.startsWith('Welcome!\n'));
+		assert.ok(confirmationEmail({ name }, nextMeetup(), null).text.startsWith('Welcome!\n'));
 	}
-	assert.ok(confirmationEmail({ name: 'Zoë Smith' }).text.startsWith('Zoë!\n'));
+	assert.ok(confirmationEmail({ name: 'Zoë Smith' }, nextMeetup(), null).text.startsWith('Zoë!\n'));
 	assert.ok(!alertEmail({ name: 'A\r\nBcc: x@example.com', email: 'a@example.com' }).subject.includes('\n'));
 });
 
+test('the confirmation carries the location saved for that meetup only', async () => {
+	const { db, sent, post } = setup();
+	const date = nextMeetup().toISOString().slice(0, 10);
+	db.prepare('INSERT INTO meetup_locations VALUES (?, ?)').run('2020-01-07', 'Old Venue');
+	assert.equal((await (await post({ name: 'Ana', email: 'a@example.com' })).json()).locationEmailed, false);
+	db.prepare('INSERT INTO meetup_locations VALUES (?, ?)').run(date, 'Test Hall, 1 Example St.');
+	assert.equal((await (await post({ name: 'Bo', email: 'b@example.com' })).json()).locationEmailed, true);
+	const [a, b] = ['a@example.com', 'b@example.com'].map((to) => sent.find((m) => m.to === to).text);
+	assert.ok(a.includes('I’ll send you the location') && !a.includes('Venue'));
+	assert.ok(b.includes('We’re meeting at Test Hall, 1 Example St.\n') && !b.includes('I’ll send'));
+	assert.throws(() => db.exec("INSERT INTO meetup_locations VALUES ('Jan 5', 'x')"));
+});
+
 test('the confirmation names the meetup date', () => {
-	const on = (iso) => confirmationEmail({ name: 'Alex' }, new Date(iso));
+	const on = (iso) => confirmationEmail({ name: 'Alex' }, nextMeetup(new Date(iso)), null);
 	assert.equal(on('2026-12-25T12:00:00Z').subject, 'You’re in! SpoKreate, Tuesday, January 5');
 	assert.ok(on('2026-12-25T12:00:00Z').text.includes('our Tuesday, January 5th meetup, 6–8 PM'));
 	assert.ok(on('2027-05-30T12:00:00Z').text.includes('June 1st meetup'));

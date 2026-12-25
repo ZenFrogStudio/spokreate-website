@@ -1,7 +1,9 @@
 // SpoKreate website Worker.
 // Static files in ./public are served directly. This script only handles the registration endpoint,
 // which saves sign-ups to the D1 database bound as DB (see wrangler.jsonc and schema.sql) and emails each new one.
+import { meetupLocation } from './locations.js';
 import { notify, retryPending } from './notify.js';
+import { nextMeetup } from './schedule.js';
 
 const LIMITS = { name: 100, email: 254, phone: 40, goal: 1000 };
 // public/index.html checks the same pattern: change both together.
@@ -57,6 +59,7 @@ async function register(request, env, ctx, url) {
 	if (!success) return json({ error: 'Too many tries. Wait a minute and try again.' }, 429);
 
 	let added;
+	let locationEmailed = false;
 	try {
 		// One row per email address: registering again updates the earlier row and keeps any answer left blank.
 		added = await env.DB.prepare(
@@ -72,8 +75,12 @@ async function register(request, env, ctx, url) {
 		return json({ error: 'We could not save your registration. Please try again.' }, 500);
 	}
 	// The sign-up is saved, so answer now and send the emails after. A failed send is retried by scheduled().
-	if (added) ctx.waitUntil(notify(env, added.id));
-	return json({ ok: true });
+	if (added) {
+		ctx.waitUntil(notify(env, added.id));
+		// Lets the page say whether the confirmation carries the location. Never worth failing a saved sign-up over.
+		locationEmailed = Boolean(await meetupLocation(env, nextMeetup()).catch(() => null));
+	}
+	return json({ ok: true, locationEmailed });
 }
 
 export default {

@@ -281,8 +281,13 @@ input[aria-invalid=true]{box-shadow:0 0 0 4px var(--error)}.err{justify-self:sta
         return;
       }
       if (!res.ok) { throw new Error('bad status'); }
+      return res.json();
+    }).then(function (result) {
+      if (!result) { return; }
       form.reset();
-      show('You’re registered for ' + formatDate(nextMeetup()) + ', 6\u2060–\u20608 PM. We’ll send the location by email or text message before the meetup.', true);
+      show('You’re registered for ' + formatDate(nextMeetup()) + ', 6\u2060–\u20608 PM. ' + (result.locationEmailed
+        ? 'The location is in your confirmation email, which should arrive in a few minutes.'
+        : 'We’ll send the location by email or text message before the meetup.'), true);
     }).catch(function () {
       show('That didn’t go through. Try again, or email ' + REGISTRATION_EMAIL + ' to register.', false);
     }).then(function () { submit.disabled = false; submit.textContent = 'Register'; });

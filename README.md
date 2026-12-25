@@ -32,6 +32,10 @@ To read sign-ups: Cloudflare dashboard > Storage & Databases > D1 > `spokreate-r
 Each new sign-up sends two emails through Cloudflare Email Service: a confirmation to the person who registered and an
 alert to `ORGANIZER_EMAIL` (set in `wrangler.jsonc`). Registering again with the same address updates the row and sends nothing.
 
+- The confirmation includes the meetup's location, read from the `meetup_locations` table by date. To set or change one, edit
+  that table in the Cloudflare dashboard (D1 > `spokreate-registrations`), or run
+  `INSERT OR REPLACE INTO meetup_locations VALUES ('2027-01-19', 'Venue name, street address')`. Until a date has a
+  location, its confirmations say it will follow. Never put a location in this repository: it is public.
 - The wording is in `src/emails.js`. The meetup date comes from `src/schedule.js`, which follows the same rule as the page.
 - A failed email is retried for about three days, waiting longer each time. If a confirmation is still failing from
   the third try on, the organizer gets one email about it. To see any emails not yet sent:

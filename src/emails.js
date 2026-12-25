@@ -1,5 +1,5 @@
 // The wording of the two emails sent for each new sign-up.
-import { formatDate, nextMeetup } from './schedule.js';
+import { formatDate } from './schedule.js';
 
 function escapeHtml(value) {
 	return value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -28,15 +28,14 @@ function layout(paragraphs) {
 		+ '<div style="height:8px;background:#5B12C2;margin:0 0 24px"></div>' + body + '</div></body></html>';
 }
 
-export function confirmationEmail(row, at = new Date()) {
-	const meetup = nextMeetup(at);
+// location is what the organizer saved for this meetup, or null if it isn't decided yet.
+export function confirmationEmail(row, meetup, location) {
 	const date = formatDate(meetup);
 	const paragraphs = [
 		greeting(row.name),
 		`Congrats on joining SpoKreate for our ${date}${ordinal(meetup.getUTCDate())} meetup, 6–8 PM in Spokane. Bring a goal and we’ll help you get started, make a plan of attack, and find the resources you need.`,
-		'I’ll send you the location before the meetup.',
-		'Questions, can’t make it, or didn’t sign up? Just reply.',
-		'Let’s build it together.\nDan',
+		location ? `We’re meeting at ${oneLine(location).replace(/\.$/, '')}.` : 'I’ll send you the location before the meetup.',
+		'Come, Build, Grow.\nDan',
 	];
 	return {
 		subject: `You’re in! SpoKreate, ${date}`,

@@ -3,6 +3,8 @@
 // confirmation_status and alert_status hold 'pending' or 'sent'. Rows from before emails existed hold NULL and are never
 // emailed. email_attempts counts tries, and email_tried_at stops two runs from sending the same email at once.
 import { alertEmail, confirmationEmail, undeliveredEmail } from './emails.js';
+import { meetupLocation } from './locations.js';
+import { nextMeetup } from './schedule.js';
 
 const MAX_ATTEMPTS = 12;
 const WARN_FROM_ATTEMPT = 3;
@@ -42,7 +44,9 @@ function sender(env) {
 
 async function sendConfirmation(env, row) {
 	try {
-		await env.EMAIL.send({ from: sender(env), to: row.email, replyTo: env.ORGANIZER_EMAIL, ...confirmationEmail(row) });
+		const meetup = nextMeetup();
+		const email = confirmationEmail(row, meetup, await meetupLocation(env, meetup));
+		await env.EMAIL.send({ from: sender(env), to: row.email, replyTo: env.ORGANIZER_EMAIL, ...email });
 		await env.DB.prepare("UPDATE registrations SET confirmation_status = 'sent' WHERE id = ?").bind(row.id).run();
 	} catch (e) {
 		logFailure('Confirmation', row, e);
