@@ -22,7 +22,6 @@
 <link rel="preload" href="fonts/z3n-sans-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/z3n-sans-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: 'Z3n Sans'; src: url('fonts/z3n-sans-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Z3n Sans'; src: url('fonts/z3n-sans-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Z3n Sans'; src: url('fonts/z3n-sans-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Silkscreen'; src: url('fonts/silkscreen-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
@@ -32,10 +31,10 @@
   --ink: #000000; --paper: #FFFFFF; --muted: #4A4458; --error: #A3261B;
   --text: 'Z3n Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --pixel: 'Silkscreen', 'Courier New', monospace;
-  /* The only three font sizes on the page: headlines, reading text, and labels, buttons and notes. */
-  --big: clamp(54px, 6.6vw, 84px); --body: 24px; --small: 20px;
+  /* The only two font sizes on the page: headlines, and everything else. */
+  --big: 56px; --body: 24px;
   --gap: 64px;
-  --o-hero-t: 4px; --o-hero-b: 4px; --o-details: -9px; --o-closing: -13px; --o-how: -1px; --o-who: -4px; --o-body-b: 6px; --o-reg-t: -4px; --o-reg-b: 0px;
+  --o-hero-t: 4px; --o-hero-b: 4px; --o-details: -11px; --o-closing: -11px; --o-how: -1px; --o-who: -4px; --o-body-b: 6px; --o-reg-t: -4px; --o-reg-b: 0px;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -46,6 +45,7 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 2px; 
 a:hover { text-decoration-thickness: 3px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 h1, h2, p, ol, ul, dl, dd { margin: 0; }
+p, dd, .hint { text-wrap: pretty; }
 ol, ul { padding: 0; list-style: none; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
@@ -60,7 +60,7 @@ ol, ul { padding: 0; list-style: none; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px;
   background: var(--aqua); color: var(--ink); border: 0; border-radius: 0;
-  font: 400 var(--small)/1 var(--pixel); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; cursor: pointer;
+  font: 400 var(--body)/1 var(--pixel); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; cursor: pointer;
 }
 .btn:hover { background: var(--paper); }
 .btn:active { transform: translateY(2px); }
@@ -81,19 +81,19 @@ ol, ul { padding: 0; list-style: none; }
 .scene { display: block; width: 100%; height: auto; }
 
 /* Sections: pixel label in the gutter, content beside it, the flyer's heavy rule between */
-.section { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px 40px; margin-top: var(--gap); }
+.section { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 20px 32px; margin-top: var(--gap); }
 #s-details { margin-top: calc(var(--gap) + var(--o-details)); }
 #s-how { margin-top: calc(var(--gap) + var(--o-how)); }
 #s-who { margin-top: calc(var(--gap) + var(--o-who)); }
 .body { padding-bottom: calc(var(--gap) + var(--o-body-b)); }
-.section h2 { font: 400 var(--small)/1.6 var(--pixel); letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple); }
+.section h2 { font: 400 var(--body)/1.6 var(--pixel); letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple); }
 
 .details { display: grid; grid-template-columns: minmax(0, 1fr) 208px; gap: 32px; align-items: center; }
 .facts > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 9px 0; }
 .facts > div[hidden] { display: none; }
 .facts > div:first-child { padding-top: 0; }
 .facts > div:last-child { padding-bottom: 0; }
-.facts dt { font: 400 var(--small)/1.6 var(--pixel); letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple); }
+.facts dt { font: 400 var(--body)/1.6 var(--pixel); letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple); }
 .facts dd { font-weight: 700; }
 .qr { display: block; width: 208px; height: 208px; }
 
@@ -122,28 +122,25 @@ form > .half { grid-column: auto; }
 .by-email a { font-weight: 700; }
 .field { display: grid; gap: 6px; align-content: start; }
 label { font-weight: 700; }
-.hint { font-size: var(--small); font-weight: 400; }
 input, textarea { width: 100%; height: calc(var(--body) * 1.4 + 26px); min-height: calc(var(--body) * 1.4 + 26px); padding: 11px 14px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 0; font: 500 var(--body)/1.4 var(--text); }
 textarea { display: block; resize: vertical; }
 input:focus-visible, textarea:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0 2px var(--error); }
-.err { justify-self: start; padding: 2px 8px; background: var(--paper); color: var(--error); font-size: var(--small); font-weight: 700; }
+.err { justify-self: start; padding: 2px 8px; background: var(--paper); color: var(--error); font-weight: 700; }
 .err:empty { display: none; }
 .status { padding: 14px 16px; background: var(--paper); border: 2px solid var(--ink); font-weight: 700; }
 .status[hidden] { display: none; }
 .status.ok { background: var(--ink); color: var(--paper); }
-.fine { font-size: var(--small); }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-.foot { background: var(--aqua); color: var(--ink); font-size: var(--small); }
+.foot { background: var(--aqua); color: var(--ink); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 31px; padding-bottom: 35px; }
 
 /* Two form columns only where every label fits on one line */
 @media (max-width: 1100px) { form { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 960px) {
-  :root { --big: clamp(40px, 13vw, 84px); --body: 20px; --small: 18px; --gap: 44px; --o-hero-t: 2px; --o-hero-b: 6px; --o-details: -6px; --o-closing: -6px; --o-how: -6px; --o-who: -3px; --o-body-b: -2px; --o-reg-t: -4px; --o-reg-b: 2px; }
+  :root { --big: clamp(26px, 8.9vw, 48px); --body: 20px; --gap: 44px; --o-hero-t: 2px; --o-hero-b: 6px; --o-details: -8px; --o-closing: -3px; --o-how: -8px; --o-who: -5px; --o-body-b: 6px; --o-reg-t: -5px; --o-reg-b: 3px; }
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 46px; }
-  .closing span { display: block; }
   .scene { max-width: 460px; margin: 0 auto; }
   .section { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .details { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -238,7 +235,7 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
           <div class="field half">
             <label for="reg-phone">Mobile number</label>
             <input id="reg-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="reg-phone-hint">
-            <span class="hint" id="reg-phone-hint">Optional. Add it if you want the location by text message.</span>
+            <span class="hint" id="reg-phone-hint">Optional, to get the location by text.</span>
           </div>
           <div class="field half">
             <label for="reg-goal">What are you working toward?</label>
@@ -288,11 +285,12 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
   function formatDate(date, withYear) {
     var options = { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' };
     if (withYear) { options.year = 'numeric'; }
-    return new Intl.DateTimeFormat('en-US', options).format(date);
+    // Keep the month and day on one line
+    return new Intl.DateTimeFormat('en-US', options).format(date).replace(/ (\d)/, '\u00a0$1');
   }
 
   var next = nextMeetup();
-  document.getElementById('next-hero').textContent = 'Next meetup ' + formatDate(next).replace(/ (\d)/, '\u00a0$1');
+  document.getElementById('next-hero').textContent = 'Next meetup ' + formatDate(next);
   document.getElementById('next-date').textContent = formatDate(next, true);
   document.getElementById('next-row').hidden = false;
   document.getElementById('year').textContent = spokaneNow().year;
@@ -363,7 +361,7 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
     }).then(function (res) {
       if (!res.ok) { throw new Error('bad status'); }
       form.reset();
-      show('You’re registered for ' + formatDate(nextMeetup()) + ', 6–8 PM. We’ll send the location by email or text message before the meetup.', true);
+      show('You’re registered for ' + formatDate(nextMeetup()) + ', 6\u2060–\u20608 PM. We’ll send the location by email or text message before the meetup.', true);
     }).catch(function () {
       show('That didn’t go through. Try again, or email ' + REGISTRATION_EMAIL + ' to register.', false);
     }).then(function () { submit.disabled = false; submit.textContent = 'Register'; });
