@@ -79,7 +79,7 @@ async function register(request, env, ctx, url) {
 			).bind(isoDate(meetup), email).first();
 		}
 	} catch (e) {
-		return json({ error: 'We could not save your registration. Please try again.' }, 500);
+		return json({ error: 'We could not save your details. Please try again.' }, 500);
 	}
 	// The sign-up is saved, so answer now and send the emails after. A failed send is retried by scheduled().
 	if (signUp) {

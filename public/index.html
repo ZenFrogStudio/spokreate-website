@@ -277,7 +277,7 @@ input[aria-invalid=true]{box-shadow:0 0 0 4px var(--error)}.err{justify-self:sta
       body: JSON.stringify(data)
     }).then(function (res) {
       if (res.status === 429) {
-        show('Too many tries from this connection. Wait a minute, then press Register again.', false);
+        show('Too many tries from this connection. Wait a minute, then try again.', false);
         return;
       }
       if (!res.ok) { throw new Error('bad status'); }
