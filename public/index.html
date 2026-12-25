@@ -33,9 +33,9 @@
   --text: 'Z3n Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --pixel: 'Silkscreen', 'Courier New', monospace;
   /* The only three font sizes on the page: headlines, reading text, and labels, buttons and notes. */
-  --big: clamp(49px, 6vw, 68px); --body: 18px; --small: 15px;
+  --big: clamp(54px, 6.6vw, 84px); --body: 24px; --small: 20px;
   --gap: 64px;
-  --o-hero-t: 4px; --o-hero-b: 4px; --o-details: -5px; --o-closing: -10px; --o-how: 0px; --o-who: -1px; --o-body-b: 6px; --o-reg-t: -1px; --o-reg-b: 2px;
+  --o-hero-t: 4px; --o-hero-b: 4px; --o-details: -9px; --o-closing: -13px; --o-how: -1px; --o-who: -4px; --o-body-b: 6px; --o-reg-t: -4px; --o-reg-b: 0px;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -47,7 +47,7 @@ a:hover { text-decoration-thickness: 3px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 h1, h2, p, ol, ul, dl, dd { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
 /* Top bar */
 .top { position: sticky; top: 0; z-index: 5; background: var(--night); color: var(--paper); }
@@ -88,26 +88,27 @@ ol, ul { padding: 0; list-style: none; }
 .body { padding-bottom: calc(var(--gap) + var(--o-body-b)); }
 .section h2 { font: 400 var(--small)/1.6 var(--pixel); letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple); }
 
-.details { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 32px; align-items: center; }
-.facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 9px 0; }
+.details { display: grid; grid-template-columns: minmax(0, 1fr) 208px; gap: 32px; align-items: center; }
+.facts > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 9px 0; }
 .facts > div[hidden] { display: none; }
 .facts > div:first-child { padding-top: 0; }
 .facts > div:last-child { padding-bottom: 0; }
 .facts dt { font: 400 var(--small)/1.6 var(--pixel); letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple); }
 .facts dd { font-weight: 700; }
-.qr { display: block; width: 168px; height: 168px; }
+.qr { display: block; width: 208px; height: 208px; }
 
 .closing { margin-top: calc(var(--gap) + var(--o-closing)); text-align: center; font-weight: 700; font-size: var(--big); line-height: 1; letter-spacing: -0.034em; text-wrap: balance; }
+.closing span { display: inline-block; }
 .closing .b { color: var(--purple); }
 .closing .g { color: var(--teal-ink); }
 
-.steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 18px; align-items: start; padding: 12px 0; }
+.steps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 20px; align-items: start; padding: 12px 0; }
 .steps li:first-child { padding-top: 0; }
 .steps li:last-child { padding-bottom: 0; }
-.steps .n { width: 40px; height: 40px; display: grid; place-items: center; background: var(--orange); font: 400 var(--body)/1 var(--pixel); }
-.steps p { max-width: 34em; padding-top: 5px; }
+.steps .n { width: 48px; height: 48px; display: grid; place-items: center; background: var(--orange); font: 400 var(--body)/1 var(--pixel); }
+.steps p { max-width: 34em; padding-top: 6px; }
 
-.who { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px 32px; }
+.who { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(272px, 100%), 1fr)); gap: 8px 32px; }
 .who li { display: flex; align-items: baseline; gap: 12px; }
 .who li::before { content: ""; flex: 0 0 auto; width: 9px; height: 9px; background: var(--purple); transform: translateY(-1px); }
 
@@ -122,8 +123,8 @@ form > .half { grid-column: auto; }
 .field { display: grid; gap: 6px; align-content: start; }
 label { font-weight: 700; }
 .hint { font-size: var(--small); font-weight: 400; }
-input, textarea { width: 100%; min-height: 50px; padding: 11px 14px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 0; font: 500 var(--body)/1.4 var(--text); }
-textarea { display: block; min-height: 50px; height: 50px; resize: vertical; }
+input, textarea { width: 100%; height: calc(var(--body) * 1.4 + 26px); min-height: calc(var(--body) * 1.4 + 26px); padding: 11px 14px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 0; font: 500 var(--body)/1.4 var(--text); }
+textarea { display: block; resize: vertical; }
 input:focus-visible, textarea:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0 2px var(--error); }
 .err { justify-self: start; padding: 2px 8px; background: var(--paper); color: var(--error); font-size: var(--small); font-weight: 700; }
@@ -137,17 +138,20 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
 .foot { background: var(--aqua); color: var(--ink); font-size: var(--small); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 31px; padding-bottom: 35px; }
 
-@media (max-width: 820px) {
-  :root { --big: clamp(28px, 9vw, 56px); --gap: 44px; --o-hero-t: 2px; --o-hero-b: 6px; --o-details: -4px; --o-closing: -2px; --o-how: -5px; --o-who: -1px; --o-body-b: 6px; --o-reg-t: -1px; --o-reg-b: 4px; }
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 42px; }
+/* Two form columns only where every label fits on one line */
+@media (max-width: 1100px) { form { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 960px) {
+  :root { --big: clamp(40px, 13vw, 84px); --body: 20px; --small: 18px; --gap: 44px; --o-hero-t: 2px; --o-hero-b: 6px; --o-details: -6px; --o-closing: -6px; --o-how: -6px; --o-who: -3px; --o-body-b: -2px; --o-reg-t: -4px; --o-reg-b: 2px; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 46px; }
+  .closing span { display: block; }
   .scene { max-width: 460px; margin: 0 auto; }
   .section { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .details { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  form { grid-template-columns: minmax(0, 1fr); }
   .qr { width: 148px; height: 148px; }
   .facts > div { grid-template-columns: 84px minmax(0, 1fr); }
   .wordmark { width: 158px; }
-  .top .wrap { height: 60px; }
+  .top .wrap { height: 60px; gap: 16px; }
+  .btn.small { padding: 0 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .btn { transition: background-color 120ms ease-out, color 120ms ease-out, transform 120ms ease-out; }
@@ -212,7 +216,7 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
       </div>
     </section>
 
-    <p class="closing">Come, <span class="b">Build,</span> <span class="g">Grow.</span></p>
+    <p class="closing"><span>Come,</span> <span class="b">Build,</span> <span class="g">Grow.</span></p>
   </div>
 
   <div class="register">
@@ -232,14 +236,14 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
             <span class="err" id="reg-email-err"></span>
           </div>
           <div class="field half">
-            <label for="reg-phone">Mobile number <span class="hint">(optional)</span></label>
+            <label for="reg-phone">Mobile number</label>
             <input id="reg-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="reg-phone-hint">
-            <span class="hint" id="reg-phone-hint">Add it if you want the location by text message.</span>
+            <span class="hint" id="reg-phone-hint">Optional. Add it if you want the location by text message.</span>
           </div>
           <div class="field half">
-            <label for="reg-goal">What are you working toward? <span class="hint">(optional)</span></label>
+            <label for="reg-goal">What are you working toward?</label>
             <textarea id="reg-goal" name="goal" rows="1" aria-describedby="reg-goal-hint"></textarea>
-            <span class="hint" id="reg-goal-hint">One line is enough.</span>
+            <span class="hint" id="reg-goal-hint">Optional. One line is enough.</span>
           </div>
           <div class="trap" aria-hidden="true"><label for="reg-website">Leave this field empty</label><input id="reg-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div><button class="btn go" type="submit" id="reg-submit">Register</button></div>
@@ -288,7 +292,7 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
   }
 
   var next = nextMeetup();
-  document.getElementById('next-hero').textContent = 'Next meetup ' + formatDate(next);
+  document.getElementById('next-hero').textContent = 'Next meetup ' + formatDate(next).replace(/ (\d)/, '\u00a0$1');
   document.getElementById('next-date').textContent = formatDate(next, true);
   document.getElementById('next-row').hidden = false;
   document.getElementById('year').textContent = spokaneNow().year;
