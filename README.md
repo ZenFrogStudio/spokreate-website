@@ -3,10 +3,11 @@
 The site for SpoKreate, a twice-monthly meetup where Spokane's digital creatives build together.
 
 - `public/index.html` is the whole site: one page with no build step. `public/spokreate-qr.png` is the QR code logo it shows.
-- `public/art/` holds the pictures the scroll animation moves through: the night view, the painted table, and the paper
-  hands (`paper-hands.jpg` whole for the still page, `piece-*.webp` cut out of it for the animation). The scroll marks
-  are at the top of the page's last script. Devices that ask for less motion get a still page and a Play animation button.
-  `paper-fiber.webp` and `white-paper.webp` are the paper texture on the header, logo, buttons and footer.
+- `public/art/` holds the pictures the scroll animation moves through: `pixel-night.jpg` (the opening), `pixel-table.jpg`
+  (who it's for) and `flow-tabletop.jpg` (how it works). The `ink-*` and `print-grain` files are the surface texture on the
+  header, logo, buttons and section backgrounds. The page's last script draws the drifting pixels and the threads; its
+  scroll marks, and the picture positions it relies on (window corners, people, tool outlines, thread paths), are near its
+  top, so update those if a picture changes. Devices that ask for less motion get a still page and a Play animation button.
 - The next meetup date is worked out in the page's script from the "1st & 3rd Tuesdays, 6–8 PM" rule, so it needs no
   editing after each meetup. If the schedule or time changes, update the script and the visible text together.
 - `public/link-preview.jpg` is the picture shown when the link is shared; `favicon.png` and `apple-touch-icon.png` are the icons.

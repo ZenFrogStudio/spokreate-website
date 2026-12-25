@@ -16,10 +16,10 @@
 <meta property="og:image" content="https://spokreate.com/link-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SpoKreate. Come, Build, Grow. A lit brick building beside the Spokane falls at night, full of people making things together.">
+<meta property="og:image:alt" content="SpoKreate. Come, Build, Grow. A brick building beside the Spokane falls at night, its wall and the water breaking up into pixels, with friends making things together in the window.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4A10AE">
-<link rel="preload" href="art/spokane-night.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="art/pixel-night.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/z3n-sans-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/z3n-sans-700.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Moves with the scroll unless the visitor's device asks for less motion; they get a still page with a Play animation button -->
@@ -27,7 +27,7 @@
 <style>
 @font-face { font-family: 'Z3n Sans'; src: url('fonts/z3n-sans-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Z3n Sans'; src: url('fonts/z3n-sans-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-:root{--wall:#f3630e;--paper:#4b2f68;--sky:#34286c;--grain:url(art/paper-grain.png)}
+:root{--sky:#27155f;--table:#201331;--grain:url(art/print-grain.png)}
 :root{--violet:#4A10AE;--deep:#2C0B5E;--purple:#5B12C2;--aqua:#35B5BC;--orange:#FF7A1A;--ink:#160A26;--error:#A3261B;--big:65px;--body:24px;--gap:104px;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:500 var(--body)/1.45 'Z3n Sans',Helvetica,Arial,sans-serif;overflow-x:clip}
@@ -51,13 +51,12 @@ input[aria-invalid=true]{box-shadow:0 0 0 4px var(--error)}.err{justify-self:sta
 @media(max-width:345px){.wordmark{width:171.5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.torn{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:34px;z-index:2;filter:drop-shadow(0 -6px 3px rgb(20 5 40/.25))}
 .words{position:relative;z-index:3}.night{background:var(--sky);color:#fff}.night em{color:#FFA24A}.night h1{max-width:9em}.night .lede{max-width:24.5em;margin-top:20px}.next{margin-top:14px;font-weight:700}
-.room{background:var(--deep);color:#fff}.desk{background:var(--paper) url(art/violet-paper.jpg);color:#fff}
+.room{background:var(--deep);color:#fff}.desk{background:var(--table);color:#fff}
 .who{display:grid;gap:8px 48px;grid-template-columns:repeat(3,auto);justify-content:start;font-weight:700}
-.steps{display:grid;gap:28px}.steps .n{display:grid;place-items:center;width:104px;height:104px;font-weight:700;font-size:var(--big);line-height:1;color:var(--ink);background:var(--grain),var(--orange);clip-path:polygon(3% 8%,38% 0,97% 5%,100% 52%,94% 97%,48% 100%,5% 94%,0 45%)}
+.steps{display:grid;gap:28px}.steps .n{display:grid;place-items:center;width:104px;height:104px;font-weight:700;font-size:var(--big);line-height:1;color:var(--ink);background:var(--grain),var(--orange);clip-path:var(--cut)}
 .steps li:nth-child(2) .n{background:var(--grain),var(--aqua)}.steps li:nth-child(3) .n{background:var(--grain),#FBF4E6}.steps p{margin-top:16px}
-.cam,.flat{width:100%}.pieces,.cue,.shade{display:none}
+.cam,.flat{width:100%}.cue,.shade{display:none}
 .s-details{background:var(--grain),#fff}.s-close{background:var(--grain),#fff}.s-close>.wrap{padding-top:0}.facts dt{color:var(--purple)}.qr{padding:0;width:280px}.closing span{display:inline-block}
 .s-reg{background:var(--grain),var(--orange)}
 .anim .top{height:76px}
@@ -65,14 +64,14 @@ input[aria-invalid=true]{box-shadow:0 0 0 4px var(--error)}.err{justify-self:sta
 .anim .stage{position:sticky;top:76px;height:calc(100vh - 76px);height:calc(100svh - 76px);overflow:hidden;background:var(--sky)}
 .anim .scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}.anim .night{visibility:visible}
 .anim .cam{position:absolute;left:0;top:0;width:1536px;height:1024px;max-width:none;transform-origin:0 0;will-change:transform}
-.anim .night .words{padding-top:44px}.anim .night::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,rgb(40 28 92/.85),transparent 48%);opacity:var(--t,1)}
+.anim .night .words{padding-top:44px}.anim .night::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,rgb(39 21 95/.85),transparent 48%);opacity:var(--t,1)}
 .anim .cue{display:block;position:absolute;z-index:3;left:50%;bottom:26px;width:44px;margin-left:-22px;animation:cue 1.8s ease-in-out infinite}@keyframes cue{50%{transform:translateY(10px)}}
-.anim .shade{display:block;position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,rgb(38 9 82/.86) 58%,rgb(38 9 82/.96));z-index:2}
+.anim .shade{display:block;position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,rgb(38 16 74/.86) 58%,rgb(38 16 74/.96));z-index:2}
 .anim .room .words{position:absolute;left:0;right:0;bottom:0;margin:0 auto;padding-bottom:44px}.anim .room h2{margin-bottom:22px}
 .anim .who li{opacity:.62;transition:opacity .35s,color .35s,transform .45s cubic-bezier(.2,.9,.3,1.3);transform-origin:0 50%}.anim .who li.on{opacity:1;color:var(--aqua);transform:translateX(8px)}
-.anim .flat{display:none}.anim .pieces{display:block;position:absolute;inset:0}.anim .pc{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
+.anim .flat{display:none}.fx{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}.anim .desk{background:none}.anim .desk::before{content:"";position:absolute;inset:0;background:var(--table);opacity:var(--in,0)}
 .anim .desk .words{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center}.anim .desk h2{margin-bottom:26px}
-.anim .steps{gap:0;width:min(20em,78vw)}.anim .steps li{grid-area:1/1;display:grid;justify-items:center;align-content:start;opacity:0}.anim .steps li p{min-height:4.35em}
+.anim .steps{gap:0;width:min(20em,72vw)}.anim .steps li{grid-area:1/1;display:grid;justify-items:center;align-content:start;opacity:0}.anim .steps li p{min-height:4.35em}
 /* sections after the pinned story: they move once, when they arrive */
 .anim .rise,.anim .facts>div,.anim .qr,.anim .closing span,.anim form>*{transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .5s;transition-delay:calc(var(--i,0)*90ms)}
 .anim .off .rise,.anim .off .facts>div{transform:translateX(-60px);opacity:0}.anim .off .qr{transform:translateY(90px) rotate(14deg) scale(.86);opacity:0}
@@ -88,35 +87,37 @@ input[aria-invalid=true]{box-shadow:0 0 0 4px var(--error)}.err{justify-self:sta
 @media(max-height:520px){.anim .who{grid-template-columns:repeat(3,auto)}.anim .room .words{padding-bottom:16px}.anim .room h2,.anim .desk h2{margin-bottom:10px}.anim .steps .n{width:56px;height:56px}.anim .steps p{margin-top:8px}.anim .night .words{padding-top:16px}.anim .cue{display:none}}
 @media(min-width:701px) and (max-width:1100px){.anim .steps{width:17em}}
 @media(max-width:560px){.anim .shade{height:80%}.anim .who li{opacity:.8}.anim .who li.on{opacity:1}}
-@media(max-height:520px) and (min-width:561px){.anim .night::before{background:linear-gradient(100deg,rgb(40 28 92/.95) 30%,transparent 62%)}}
+@media(max-height:520px) and (min-width:561px){.anim .night::before{background:linear-gradient(100deg,rgb(39 21 95/.95) 30%,transparent 62%)}}
 .play{position:fixed;left:50%;bottom:28px;translate:-50% 0;z-index:8;min-height:64px;padding:0 32px;box-shadow:0 6px 24px rgb(20 5 40/.45);white-space:nowrap}
 .play[hidden]{display:none}
-@media(min-width:961px){html:not(.anim) .night .words{position:absolute;inset:0;padding-top:44px}html:not(.anim) .night::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,rgb(40 28 92/.85),transparent 48%)}}
-/* Surfaces: the texture is lifted from the page's own pictures, so the bar, logo, buttons and footer sit in the same world */
+@media(min-width:961px){html:not(.anim) .night .words{position:absolute;inset:0;padding-top:44px}html:not(.anim) .night::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,rgb(39 21 95/.85),transparent 48%)}}
+/* Surfaces: grain lifted from the page's own pictures, and edges that step in 8px pixels like the wordmark */
+.btn,.steps .n{--cut:polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px),0 8px,8px 8px)}
 .btn{--face:var(--aqua);background:none;border-radius:0;isolation:isolate}.btn:not(.play){position:relative}.btn:hover{background:none;--face:#5CCBD0}
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;background-color:var(--face);background-blend-mode:hard-light;transition:background-color .15s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:url(art/ink-grain.webp) var(--face);background-blend-mode:hard-light;clip-path:var(--cut);transition:background-color .15s}
 .s-reg :focus-visible{outline-color:var(--ink)}
-.top{background:url(art/paper-fiber.webp) 0 0/260px,var(--violet);background-blend-mode:hard-light;filter:drop-shadow(0 4px 4px rgb(16 3 40/.45))}
-.top::before,.top::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:20px;pointer-events:none}
-.top::before{background:#F6EEDF;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='20' preserveAspectRatio='none' viewBox='0 0 1200 20'%3E%3Cpath d='M0 0L0 11.2 20 13.7 37 9.4 59 15.3 77 12.1 89 8.3 103 13.2 113 17.4 125 11.2 134 17.3 155 17.3 174 8.2 188 13.4 198 17.1 213 9.0 235 8.8 260 12.6 278 12.4 295 10.4 303 15.8 316 16.8 327 19.0 351 16.7 373 15.0 394 8.2 411 16.6 423 16.4 447 13.2 461 12.0 476 18.9 491 8.0 501 16.1 527 12.8 543 12.6 565 10.3 584 13.4 603 11.3 614 11.3 639 11.9 658 11.6 667 10.3 690 15.0 705 15.5 725 17.4 750 13.1 776 19.0 795 16.7 811 12.7 824 17.2 835 9.3 857 14.9 874 17.7 883 12.3 896 12.2 907 8.6 921 18.8 947 14.8 964 9.7 989 12.5 1010 9.6 1022 17.5 1044 17.1 1063 13.0 1081 15.5 1095 14.1 1108 15.9 1116 15.3 1141 8.3 1160 14.6 1183 13.5 1196 11.2 1200 9.9 L1200 0z'/%3E%3C/svg%3E") 0 0/1200px 20px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='20' preserveAspectRatio='none' viewBox='0 0 1200 20'%3E%3Cpath d='M0 0L0 11.2 20 13.7 37 9.4 59 15.3 77 12.1 89 8.3 103 13.2 113 17.4 125 11.2 134 17.3 155 17.3 174 8.2 188 13.4 198 17.1 213 9.0 235 8.8 260 12.6 278 12.4 295 10.4 303 15.8 316 16.8 327 19.0 351 16.7 373 15.0 394 8.2 411 16.6 423 16.4 447 13.2 461 12.0 476 18.9 491 8.0 501 16.1 527 12.8 543 12.6 565 10.3 584 13.4 603 11.3 614 11.3 639 11.9 658 11.6 667 10.3 690 15.0 705 15.5 725 17.4 750 13.1 776 19.0 795 16.7 811 12.7 824 17.2 835 9.3 857 14.9 874 17.7 883 12.3 896 12.2 907 8.6 921 18.8 947 14.8 964 9.7 989 12.5 1010 9.6 1022 17.5 1044 17.1 1063 13.0 1081 15.5 1095 14.1 1108 15.9 1116 15.3 1141 8.3 1160 14.6 1183 13.5 1196 11.2 1200 9.9 L1200 0z'/%3E%3C/svg%3E") 0 0/1200px 20px}
-.top::after{background:url(art/paper-fiber.webp) 0 -76px/260px,var(--violet);background-blend-mode:hard-light;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='20' preserveAspectRatio='none' viewBox='0 0 1200 20'%3E%3Cpath d='M0 0L0 6.6 20 11.3 37 7.2 59 13.1 77 10.1 89 5.0 103 10.9 113 12.9 125 7.3 134 15.0 155 13.8 174 5.3 188 10.0 198 14.5 213 6.5 235 6.2 260 9.5 278 8.4 295 6.9 303 13.7 316 12.8 327 14.7 351 12.5 373 10.8 394 6.2 411 13.3 423 14.2 447 9.1 461 9.5 476 14.9 491 5.3 501 12.2 527 10.0 543 10.5 565 7.2 584 10.6 603 6.8 614 8.5 639 8.5 658 8.1 667 5.7 690 12.8 705 11.8 725 14.0 750 9.1 776 14.6 795 13.8 811 8.8 824 13.8 835 5.7 857 12.7 874 13.4 883 7.6 896 9.2 907 5.7 921 14.0 947 12.5 964 7.5 989 10.3 1010 5.3 1022 13.4 1044 13.8 1063 9.3 1081 13.5 1095 10.3 1108 12.7 1116 11.9 1141 5.2 1160 11.4 1183 10.8 1196 9.1 1200 6.6 L1200 0z'/%3E%3C/svg%3E") 0 0/1200px 20px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='20' preserveAspectRatio='none' viewBox='0 0 1200 20'%3E%3Cpath d='M0 0L0 6.6 20 11.3 37 7.2 59 13.1 77 10.1 89 5.0 103 10.9 113 12.9 125 7.3 134 15.0 155 13.8 174 5.3 188 10.0 198 14.5 213 6.5 235 6.2 260 9.5 278 8.4 295 6.9 303 13.7 316 12.8 327 14.7 351 12.5 373 10.8 394 6.2 411 13.3 423 14.2 447 9.1 461 9.5 476 14.9 491 5.3 501 12.2 527 10.0 543 10.5 565 7.2 584 10.6 603 6.8 614 8.5 639 8.5 658 8.1 667 5.7 690 12.8 705 11.8 725 14.0 750 9.1 776 14.6 795 13.8 811 8.8 824 13.8 835 5.7 857 12.7 874 13.4 883 7.6 896 9.2 907 5.7 921 14.0 947 12.5 964 7.5 989 10.3 1010 5.3 1022 13.4 1044 13.8 1063 9.3 1081 13.5 1095 10.3 1108 12.7 1116 11.9 1141 5.2 1160 11.4 1183 10.8 1196 9.1 1200 6.6 L1200 0z'/%3E%3C/svg%3E") 0 0/1200px 20px}
-.wordmark path{fill:url(#logo-paper)}.wordmark svg{overflow:visible;filter:drop-shadow(0 2px 1px rgb(16 3 40/.5))}
-.btn{filter:drop-shadow(0 3px 2px rgb(20 5 40/.42))}
-.btn::before{background-image:url(art/paper-fiber.webp);background-size:260px;clip-path:polygon(2px 3px,34% 0,calc(100% - 3px) 2px,100% 58%,calc(100% - 2px) calc(100% - 1px),58% calc(100% - 3px),1px 100%,0 42%)}
-.foot{background:url(art/paper-fiber.webp) 0 0/260px,var(--aqua);background-blend-mode:hard-light}
-.play{box-shadow:none}
-.btn:focus-visible{filter:none}html{scroll-padding-top:104px}
+.top{background:url(art/ink-grain.webp) var(--violet);background-blend-mode:hard-light}
+.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:40px;pointer-events:none;background:url(art/ink-grain.webp) 0 -76px var(--violet);background-blend-mode:hard-light;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='40' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h8v16h-8zM8 0h8v8h-8zM16 0h8v24h-8zM24 0h8v8h-8zM32 0h8v24h-8zM40 0h8v24h-8zM48 0h8v24h-8zM56 0h8v16h-8zM72 0h8v16h-8zM80 0h8v8h-8zM88 0h8v24h-8zM104 0h8v8h-8zM120 0h8v8h-8zM128 0h8v16h-8zM136 0h8v8h-8zM144 0h8v16h-8zM152 0h8v16h-8zM168 0h8v16h-8zM176 0h8v8h-8zM192 0h8v24h-8zM200 0h8v8h-8zM208 0h8v16h-8zM216 0h8v8h-8zM224 0h8v8h-8zM232 0h8v16h-8zM240 0h8v8h-8zM256 0h8v8h-8zM264 0h8v16h-8zM272 0h8v16h-8zM280 0h8v16h-8zM288 0h8v8h-8zM296 0h8v8h-8zM320 0h8v8h-8zM328 0h8v8h-8zM336 0h8v8h-8zM344 0h8v8h-8zM352 0h8v8h-8zM360 0h8v8h-8zM368 0h8v8h-8zM376 0h8v16h-8zM384 0h8v24h-8zM392 0h8v24h-8zM400 0h8v8h-8zM408 0h8v8h-8zM416 0h8v24h-8zM424 0h8v8h-8zM432 0h8v16h-8zM440 0h8v8h-8zM456 0h8v8h-8zM464 0h8v16h-8zM472 0h8v8h-8zM480 0h8v8h-8zM488 0h8v8h-8zM504 0h8v8h-8zM512 0h8v8h-8zM520 0h8v16h-8zM528 0h8v16h-8zM544 0h8v16h-8zM552 0h8v24h-8zM560 0h8v24h-8zM568 0h8v8h-8zM584 0h8v8h-8zM592 0h8v8h-8zM600 0h8v8h-8zM608 0h8v16h-8zM616 0h8v24h-8zM624 0h8v8h-8zM632 0h8v8h-8zM640 0h8v16h-8zM648 0h8v16h-8zM656 0h8v24h-8zM664 0h8v8h-8zM680 0h8v8h-8zM696 0h8v24h-8zM704 0h8v8h-8zM712 0h8v16h-8zM728 0h8v16h-8zM736 0h8v16h-8zM744 0h8v8h-8zM752 0h8v16h-8zM760 0h8v16h-8zM776 0h8v16h-8zM792 0h8v24h-8zM800 0h8v8h-8zM808 0h8v16h-8zM816 0h8v8h-8zM832 0h8v8h-8zM840 0h8v16h-8zM848 0h8v8h-8zM856 0h8v16h-8zM864 0h8v8h-8zM872 0h8v16h-8zM880 0h8v8h-8zM888 0h8v16h-8zM904 0h8v16h-8zM912 0h8v24h-8zM920 0h8v8h-8zM928 0h8v8h-8zM944 0h8v16h-8zM960 0h8v8h-8zM968 0h8v8h-8zM976 0h8v16h-8zM984 0h8v16h-8zM992 0h8v8h-8zM1000 0h8v8h-8zM1008 0h8v8h-8zM1016 0h8v8h-8zM1024 0h8v24h-8zM1032 0h8v16h-8zM1048 0h8v8h-8zM1056 0h8v24h-8zM1064 0h8v8h-8zM1072 0h8v8h-8zM1080 0h8v8h-8zM1096 0h8v24h-8zM1104 0h8v8h-8zM1112 0h8v24h-8zM1120 0h8v24h-8zM1128 0h8v8h-8zM1136 0h8v16h-8zM1144 0h8v8h-8zM1152 0h8v24h-8zM1176 0h8v16h-8zM1184 0h8v16h-8zM1192 0h8v16h-8zM1208 0h8v8h-8zM1216 0h8v24h-8zM1224 0h8v16h-8zM1232 0h8v8h-8zM1240 0h8v8h-8zM1248 0h8v16h-8zM1256 0h8v24h-8zM1264 0h8v16h-8zM1272 0h8v8h-8zM1288 0h8v24h-8zM1304 0h8v16h-8zM1312 0h8v8h-8zM1320 0h8v8h-8zM1328 0h8v8h-8zM1336 0h8v24h-8zM1344 0h8v16h-8zM1352 0h8v8h-8zM1360 0h8v24h-8zM1368 0h8v16h-8zM1384 0h8v8h-8zM1392 0h8v16h-8zM1400 0h8v8h-8zM1408 0h8v8h-8zM1424 0h8v16h-8zM1432 0h8v8h-8zM1440 0h8v8h-8zM1448 0h8v16h-8zM1456 0h8v16h-8zM1464 0h8v8h-8zM1472 0h8v16h-8zM1480 0h8v16h-8zM1488 0h8v16h-8zM1496 0h8v24h-8zM1504 0h8v24h-8zM1512 0h8v8h-8zM1520 0h8v16h-8zM1528 0h8v8h-8zM1536 0h8v8h-8zM1544 0h8v16h-8zM1552 0h8v16h-8zM1560 0h8v8h-8zM1576 0h8v16h-8zM1584 0h8v16h-8zM1592 0h8v8h-8zM1280 32h8v8h-8zM688 24h8v8h-8zM176 32h8v8h-8zM552 32h8v8h-8zM128 32h8v8h-8zM1416 24h8v8h-8zM1552 32h8v8h-8zM744 32h8v8h-8zM992 32h8v8h-8zM1576 32h8v8h-8zM696 24h8v8h-8zM1184 24h8v8h-8zM968 32h8v8h-8zM664 32h8v8h-8zM944 32h8v8h-8zM1024 32h8v8h-8z'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='40' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h8v16h-8zM8 0h8v8h-8zM16 0h8v24h-8zM24 0h8v8h-8zM32 0h8v24h-8zM40 0h8v24h-8zM48 0h8v24h-8zM56 0h8v16h-8zM72 0h8v16h-8zM80 0h8v8h-8zM88 0h8v24h-8zM104 0h8v8h-8zM120 0h8v8h-8zM128 0h8v16h-8zM136 0h8v8h-8zM144 0h8v16h-8zM152 0h8v16h-8zM168 0h8v16h-8zM176 0h8v8h-8zM192 0h8v24h-8zM200 0h8v8h-8zM208 0h8v16h-8zM216 0h8v8h-8zM224 0h8v8h-8zM232 0h8v16h-8zM240 0h8v8h-8zM256 0h8v8h-8zM264 0h8v16h-8zM272 0h8v16h-8zM280 0h8v16h-8zM288 0h8v8h-8zM296 0h8v8h-8zM320 0h8v8h-8zM328 0h8v8h-8zM336 0h8v8h-8zM344 0h8v8h-8zM352 0h8v8h-8zM360 0h8v8h-8zM368 0h8v8h-8zM376 0h8v16h-8zM384 0h8v24h-8zM392 0h8v24h-8zM400 0h8v8h-8zM408 0h8v8h-8zM416 0h8v24h-8zM424 0h8v8h-8zM432 0h8v16h-8zM440 0h8v8h-8zM456 0h8v8h-8zM464 0h8v16h-8zM472 0h8v8h-8zM480 0h8v8h-8zM488 0h8v8h-8zM504 0h8v8h-8zM512 0h8v8h-8zM520 0h8v16h-8zM528 0h8v16h-8zM544 0h8v16h-8zM552 0h8v24h-8zM560 0h8v24h-8zM568 0h8v8h-8zM584 0h8v8h-8zM592 0h8v8h-8zM600 0h8v8h-8zM608 0h8v16h-8zM616 0h8v24h-8zM624 0h8v8h-8zM632 0h8v8h-8zM640 0h8v16h-8zM648 0h8v16h-8zM656 0h8v24h-8zM664 0h8v8h-8zM680 0h8v8h-8zM696 0h8v24h-8zM704 0h8v8h-8zM712 0h8v16h-8zM728 0h8v16h-8zM736 0h8v16h-8zM744 0h8v8h-8zM752 0h8v16h-8zM760 0h8v16h-8zM776 0h8v16h-8zM792 0h8v24h-8zM800 0h8v8h-8zM808 0h8v16h-8zM816 0h8v8h-8zM832 0h8v8h-8zM840 0h8v16h-8zM848 0h8v8h-8zM856 0h8v16h-8zM864 0h8v8h-8zM872 0h8v16h-8zM880 0h8v8h-8zM888 0h8v16h-8zM904 0h8v16h-8zM912 0h8v24h-8zM920 0h8v8h-8zM928 0h8v8h-8zM944 0h8v16h-8zM960 0h8v8h-8zM968 0h8v8h-8zM976 0h8v16h-8zM984 0h8v16h-8zM992 0h8v8h-8zM1000 0h8v8h-8zM1008 0h8v8h-8zM1016 0h8v8h-8zM1024 0h8v24h-8zM1032 0h8v16h-8zM1048 0h8v8h-8zM1056 0h8v24h-8zM1064 0h8v8h-8zM1072 0h8v8h-8zM1080 0h8v8h-8zM1096 0h8v24h-8zM1104 0h8v8h-8zM1112 0h8v24h-8zM1120 0h8v24h-8zM1128 0h8v8h-8zM1136 0h8v16h-8zM1144 0h8v8h-8zM1152 0h8v24h-8zM1176 0h8v16h-8zM1184 0h8v16h-8zM1192 0h8v16h-8zM1208 0h8v8h-8zM1216 0h8v24h-8zM1224 0h8v16h-8zM1232 0h8v8h-8zM1240 0h8v8h-8zM1248 0h8v16h-8zM1256 0h8v24h-8zM1264 0h8v16h-8zM1272 0h8v8h-8zM1288 0h8v24h-8zM1304 0h8v16h-8zM1312 0h8v8h-8zM1320 0h8v8h-8zM1328 0h8v8h-8zM1336 0h8v24h-8zM1344 0h8v16h-8zM1352 0h8v8h-8zM1360 0h8v24h-8zM1368 0h8v16h-8zM1384 0h8v8h-8zM1392 0h8v16h-8zM1400 0h8v8h-8zM1408 0h8v8h-8zM1424 0h8v16h-8zM1432 0h8v8h-8zM1440 0h8v8h-8zM1448 0h8v16h-8zM1456 0h8v16h-8zM1464 0h8v8h-8zM1472 0h8v16h-8zM1480 0h8v16h-8zM1488 0h8v16h-8zM1496 0h8v24h-8zM1504 0h8v24h-8zM1512 0h8v8h-8zM1520 0h8v16h-8zM1528 0h8v8h-8zM1536 0h8v8h-8zM1544 0h8v16h-8zM1552 0h8v16h-8zM1560 0h8v8h-8zM1576 0h8v16h-8zM1584 0h8v16h-8zM1592 0h8v8h-8zM1280 32h8v8h-8zM688 24h8v8h-8zM176 32h8v8h-8zM552 32h8v8h-8zM128 32h8v8h-8zM1416 24h8v8h-8zM1552 32h8v8h-8zM744 32h8v8h-8zM992 32h8v8h-8zM1576 32h8v8h-8zM696 24h8v8h-8zM1184 24h8v8h-8zM968 32h8v8h-8zM664 32h8v8h-8zM944 32h8v8h-8zM1024 32h8v8h-8z'/%3E%3C/svg%3E")}
+.wordmark path{fill:url(#logo-ink)}
+.s-details::before,.s-reg::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:40px;z-index:2;background:inherit;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='40' shape-rendering='crispEdges'%3E%3Cpath transform='matrix(1 0 0 -1 0 40)' d='M0 0h8v16h-8zM8 0h8v8h-8zM16 0h8v24h-8zM24 0h8v8h-8zM32 0h8v24h-8zM40 0h8v24h-8zM48 0h8v24h-8zM56 0h8v16h-8zM72 0h8v16h-8zM80 0h8v8h-8zM88 0h8v24h-8zM104 0h8v8h-8zM120 0h8v8h-8zM128 0h8v16h-8zM136 0h8v8h-8zM144 0h8v16h-8zM152 0h8v16h-8zM168 0h8v16h-8zM176 0h8v8h-8zM192 0h8v24h-8zM200 0h8v8h-8zM208 0h8v16h-8zM216 0h8v8h-8zM224 0h8v8h-8zM232 0h8v16h-8zM240 0h8v8h-8zM256 0h8v8h-8zM264 0h8v16h-8zM272 0h8v16h-8zM280 0h8v16h-8zM288 0h8v8h-8zM296 0h8v8h-8zM320 0h8v8h-8zM328 0h8v8h-8zM336 0h8v8h-8zM344 0h8v8h-8zM352 0h8v8h-8zM360 0h8v8h-8zM368 0h8v8h-8zM376 0h8v16h-8zM384 0h8v24h-8zM392 0h8v24h-8zM400 0h8v8h-8zM408 0h8v8h-8zM416 0h8v24h-8zM424 0h8v8h-8zM432 0h8v16h-8zM440 0h8v8h-8zM456 0h8v8h-8zM464 0h8v16h-8zM472 0h8v8h-8zM480 0h8v8h-8zM488 0h8v8h-8zM504 0h8v8h-8zM512 0h8v8h-8zM520 0h8v16h-8zM528 0h8v16h-8zM544 0h8v16h-8zM552 0h8v24h-8zM560 0h8v24h-8zM568 0h8v8h-8zM584 0h8v8h-8zM592 0h8v8h-8zM600 0h8v8h-8zM608 0h8v16h-8zM616 0h8v24h-8zM624 0h8v8h-8zM632 0h8v8h-8zM640 0h8v16h-8zM648 0h8v16h-8zM656 0h8v24h-8zM664 0h8v8h-8zM680 0h8v8h-8zM696 0h8v24h-8zM704 0h8v8h-8zM712 0h8v16h-8zM728 0h8v16h-8zM736 0h8v16h-8zM744 0h8v8h-8zM752 0h8v16h-8zM760 0h8v16h-8zM776 0h8v16h-8zM792 0h8v24h-8zM800 0h8v8h-8zM808 0h8v16h-8zM816 0h8v8h-8zM832 0h8v8h-8zM840 0h8v16h-8zM848 0h8v8h-8zM856 0h8v16h-8zM864 0h8v8h-8zM872 0h8v16h-8zM880 0h8v8h-8zM888 0h8v16h-8zM904 0h8v16h-8zM912 0h8v24h-8zM920 0h8v8h-8zM928 0h8v8h-8zM944 0h8v16h-8zM960 0h8v8h-8zM968 0h8v8h-8zM976 0h8v16h-8zM984 0h8v16h-8zM992 0h8v8h-8zM1000 0h8v8h-8zM1008 0h8v8h-8zM1016 0h8v8h-8zM1024 0h8v24h-8zM1032 0h8v16h-8zM1048 0h8v8h-8zM1056 0h8v24h-8zM1064 0h8v8h-8zM1072 0h8v8h-8zM1080 0h8v8h-8zM1096 0h8v24h-8zM1104 0h8v8h-8zM1112 0h8v24h-8zM1120 0h8v24h-8zM1128 0h8v8h-8zM1136 0h8v16h-8zM1144 0h8v8h-8zM1152 0h8v24h-8zM1176 0h8v16h-8zM1184 0h8v16h-8zM1192 0h8v16h-8zM1208 0h8v8h-8zM1216 0h8v24h-8zM1224 0h8v16h-8zM1232 0h8v8h-8zM1240 0h8v8h-8zM1248 0h8v16h-8zM1256 0h8v24h-8zM1264 0h8v16h-8zM1272 0h8v8h-8zM1288 0h8v24h-8zM1304 0h8v16h-8zM1312 0h8v8h-8zM1320 0h8v8h-8zM1328 0h8v8h-8zM1336 0h8v24h-8zM1344 0h8v16h-8zM1352 0h8v8h-8zM1360 0h8v24h-8zM1368 0h8v16h-8zM1384 0h8v8h-8zM1392 0h8v16h-8zM1400 0h8v8h-8zM1408 0h8v8h-8zM1424 0h8v16h-8zM1432 0h8v8h-8zM1440 0h8v8h-8zM1448 0h8v16h-8zM1456 0h8v16h-8zM1464 0h8v8h-8zM1472 0h8v16h-8zM1480 0h8v16h-8zM1488 0h8v16h-8zM1496 0h8v24h-8zM1504 0h8v24h-8zM1512 0h8v8h-8zM1520 0h8v16h-8zM1528 0h8v8h-8zM1536 0h8v8h-8zM1544 0h8v16h-8zM1552 0h8v16h-8zM1560 0h8v8h-8zM1576 0h8v16h-8zM1584 0h8v16h-8zM1592 0h8v8h-8zM1280 32h8v8h-8zM688 24h8v8h-8zM176 32h8v8h-8zM552 32h8v8h-8zM128 32h8v8h-8zM1416 24h8v8h-8zM1552 32h8v8h-8zM744 32h8v8h-8zM992 32h8v8h-8zM1576 32h8v8h-8zM696 24h8v8h-8zM1184 24h8v8h-8zM968 32h8v8h-8zM664 32h8v8h-8zM944 32h8v8h-8zM1024 32h8v8h-8z'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='40' shape-rendering='crispEdges'%3E%3Cpath transform='matrix(1 0 0 -1 0 40)' d='M0 0h8v16h-8zM8 0h8v8h-8zM16 0h8v24h-8zM24 0h8v8h-8zM32 0h8v24h-8zM40 0h8v24h-8zM48 0h8v24h-8zM56 0h8v16h-8zM72 0h8v16h-8zM80 0h8v8h-8zM88 0h8v24h-8zM104 0h8v8h-8zM120 0h8v8h-8zM128 0h8v16h-8zM136 0h8v8h-8zM144 0h8v16h-8zM152 0h8v16h-8zM168 0h8v16h-8zM176 0h8v8h-8zM192 0h8v24h-8zM200 0h8v8h-8zM208 0h8v16h-8zM216 0h8v8h-8zM224 0h8v8h-8zM232 0h8v16h-8zM240 0h8v8h-8zM256 0h8v8h-8zM264 0h8v16h-8zM272 0h8v16h-8zM280 0h8v16h-8zM288 0h8v8h-8zM296 0h8v8h-8zM320 0h8v8h-8zM328 0h8v8h-8zM336 0h8v8h-8zM344 0h8v8h-8zM352 0h8v8h-8zM360 0h8v8h-8zM368 0h8v8h-8zM376 0h8v16h-8zM384 0h8v24h-8zM392 0h8v24h-8zM400 0h8v8h-8zM408 0h8v8h-8zM416 0h8v24h-8zM424 0h8v8h-8zM432 0h8v16h-8zM440 0h8v8h-8zM456 0h8v8h-8zM464 0h8v16h-8zM472 0h8v8h-8zM480 0h8v8h-8zM488 0h8v8h-8zM504 0h8v8h-8zM512 0h8v8h-8zM520 0h8v16h-8zM528 0h8v16h-8zM544 0h8v16h-8zM552 0h8v24h-8zM560 0h8v24h-8zM568 0h8v8h-8zM584 0h8v8h-8zM592 0h8v8h-8zM600 0h8v8h-8zM608 0h8v16h-8zM616 0h8v24h-8zM624 0h8v8h-8zM632 0h8v8h-8zM640 0h8v16h-8zM648 0h8v16h-8zM656 0h8v24h-8zM664 0h8v8h-8zM680 0h8v8h-8zM696 0h8v24h-8zM704 0h8v8h-8zM712 0h8v16h-8zM728 0h8v16h-8zM736 0h8v16h-8zM744 0h8v8h-8zM752 0h8v16h-8zM760 0h8v16h-8zM776 0h8v16h-8zM792 0h8v24h-8zM800 0h8v8h-8zM808 0h8v16h-8zM816 0h8v8h-8zM832 0h8v8h-8zM840 0h8v16h-8zM848 0h8v8h-8zM856 0h8v16h-8zM864 0h8v8h-8zM872 0h8v16h-8zM880 0h8v8h-8zM888 0h8v16h-8zM904 0h8v16h-8zM912 0h8v24h-8zM920 0h8v8h-8zM928 0h8v8h-8zM944 0h8v16h-8zM960 0h8v8h-8zM968 0h8v8h-8zM976 0h8v16h-8zM984 0h8v16h-8zM992 0h8v8h-8zM1000 0h8v8h-8zM1008 0h8v8h-8zM1016 0h8v8h-8zM1024 0h8v24h-8zM1032 0h8v16h-8zM1048 0h8v8h-8zM1056 0h8v24h-8zM1064 0h8v8h-8zM1072 0h8v8h-8zM1080 0h8v8h-8zM1096 0h8v24h-8zM1104 0h8v8h-8zM1112 0h8v24h-8zM1120 0h8v24h-8zM1128 0h8v8h-8zM1136 0h8v16h-8zM1144 0h8v8h-8zM1152 0h8v24h-8zM1176 0h8v16h-8zM1184 0h8v16h-8zM1192 0h8v16h-8zM1208 0h8v8h-8zM1216 0h8v24h-8zM1224 0h8v16h-8zM1232 0h8v8h-8zM1240 0h8v8h-8zM1248 0h8v16h-8zM1256 0h8v24h-8zM1264 0h8v16h-8zM1272 0h8v8h-8zM1288 0h8v24h-8zM1304 0h8v16h-8zM1312 0h8v8h-8zM1320 0h8v8h-8zM1328 0h8v8h-8zM1336 0h8v24h-8zM1344 0h8v16h-8zM1352 0h8v8h-8zM1360 0h8v24h-8zM1368 0h8v16h-8zM1384 0h8v8h-8zM1392 0h8v16h-8zM1400 0h8v8h-8zM1408 0h8v8h-8zM1424 0h8v16h-8zM1432 0h8v8h-8zM1440 0h8v8h-8zM1448 0h8v16h-8zM1456 0h8v16h-8zM1464 0h8v8h-8zM1472 0h8v16h-8zM1480 0h8v16h-8zM1488 0h8v16h-8zM1496 0h8v24h-8zM1504 0h8v24h-8zM1512 0h8v8h-8zM1520 0h8v16h-8zM1528 0h8v8h-8zM1536 0h8v8h-8zM1544 0h8v16h-8zM1552 0h8v16h-8zM1560 0h8v8h-8zM1576 0h8v16h-8zM1584 0h8v16h-8zM1592 0h8v8h-8zM1280 32h8v8h-8zM688 24h8v8h-8zM176 32h8v8h-8zM552 32h8v8h-8zM128 32h8v8h-8zM1416 24h8v8h-8zM1552 32h8v8h-8zM744 32h8v8h-8zM992 32h8v8h-8zM1576 32h8v8h-8zM696 24h8v8h-8zM1184 24h8v8h-8zM968 32h8v8h-8zM664 32h8v8h-8zM944 32h8v8h-8zM1024 32h8v8h-8z'/%3E%3C/svg%3E")}
+.s-reg::before{-webkit-mask-position:-520px 0;mask-position:-520px 0}
+.foot{background:url(art/ink-grain.webp) var(--aqua);background-blend-mode:hard-light}
+input,textarea{border-radius:0}
+.play{box-shadow:none}html{scroll-padding-top:104px}
+@media(max-height:520px){.top::after{height:16px;-webkit-mask-size:640px 16px;mask-size:640px 16px}.anim .night .words{padding-top:24px}}
+@media(min-width:561px) and (max-width:1100px){.next{max-width:12.5em}}
+.anim .room.building{background:none}.anim .room.building .cam{visibility:hidden}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="wordmark" href="#top" aria-label="SpoKreate home"><svg role="img" aria-label="SpoKreate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 6" shape-rendering="crispEdges"><defs><pattern id="logo-paper" patternUnits="userSpaceOnUse" width="50" height="41.67"><image href="art/white-paper.webp" width="50" height="41.67"/></pattern></defs><path d="M1 0h4v1h-4zM18 0h2v1h-2zM21 0h2v1h-2zM40 0h2v1h-2zM0 1h2v1h-2zM6 1h4v1h-4zM13 1h3v1h-3zM18 1h4v1h-4zM24 1h3v1h-3zM29 1h3v1h-3zM35 1h4v1h-4zM40 1h3v1h-3zM45 1h3v1h-3zM1 2h3v1h-3zM6 2h2v1h-2zM9 2h2v1h-2zM12 2h2v1h-2zM15 2h2v1h-2zM18 2h3v1h-3zM24 2h2v1h-2zM28 2h5v1h-5zM34 2h2v1h-2zM37 2h2v1h-2zM40 2h2v1h-2zM44 2h5v1h-5zM3 3h2v1h-2zM6 3h2v1h-2zM9 3h2v1h-2zM12 3h2v1h-2zM15 3h2v1h-2zM18 3h4v1h-4zM24 3h2v1h-2zM28 3h2v1h-2zM34 3h2v1h-2zM37 3h2v1h-2zM40 3h2v1h-2zM44 3h2v1h-2zM0 4h4v1h-4zM6 4h4v1h-4zM13 4h3v1h-3zM18 4h2v1h-2zM21 4h2v1h-2zM24 4h2v1h-2zM29 4h4v1h-4zM35 4h4v1h-4zM41 4h2v1h-2zM45 4h4v1h-4zM6 5h2v1h-2z" fill="currentColor"/></svg></a><a class="btn small" href="#register">Join</a></div></header>
+<header class="top"><div class="wrap"><a class="wordmark" href="#top" aria-label="SpoKreate home"><svg role="img" aria-label="SpoKreate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 6" shape-rendering="crispEdges"><defs><pattern id="logo-ink" patternUnits="userSpaceOnUse" width="60" height="40"><image href="art/ink-cream.webp" width="60" height="40"/></pattern></defs><path d="M1 0h4v1h-4zM18 0h2v1h-2zM21 0h2v1h-2zM40 0h2v1h-2zM0 1h2v1h-2zM6 1h4v1h-4zM13 1h3v1h-3zM18 1h4v1h-4zM24 1h3v1h-3zM29 1h3v1h-3zM35 1h4v1h-4zM40 1h3v1h-3zM45 1h3v1h-3zM1 2h3v1h-3zM6 2h2v1h-2zM9 2h2v1h-2zM12 2h2v1h-2zM15 2h2v1h-2zM18 2h3v1h-3zM24 2h2v1h-2zM28 2h5v1h-5zM34 2h2v1h-2zM37 2h2v1h-2zM40 2h2v1h-2zM44 2h5v1h-5zM3 3h2v1h-2zM6 3h2v1h-2zM9 3h2v1h-2zM12 3h2v1h-2zM15 3h2v1h-2zM18 3h4v1h-4zM24 3h2v1h-2zM28 3h2v1h-2zM34 3h2v1h-2zM37 3h2v1h-2zM40 3h2v1h-2zM44 3h2v1h-2zM0 4h4v1h-4zM6 4h4v1h-4zM13 4h3v1h-3zM18 4h2v1h-2zM21 4h2v1h-2zM24 4h2v1h-2zM29 4h4v1h-4zM35 4h4v1h-4zM41 4h2v1h-2zM45 4h4v1h-4zM6 5h2v1h-2z" fill="currentColor"/></svg></a><a class="btn small" href="#register">Join</a></div></header>
 <main id="top">
 <div class="story"><div class="stage">
-<section class="scene night"><img class="cam" src="art/spokane-night.jpg" width="1536" height="1024" alt="A brick building at night beside the falls, its lit windows full of people making things together">
+<section class="scene night"><img class="cam" src="art/pixel-night.jpg" width="1536" height="1024" alt="A brick building at night beside the falls, with friends making things together in its lit window; the wall and the water break up into drifting pixels">
 <div class="wrap words"><h1>Work is where the <em>magic</em> happens.</h1><p class="lede">A twice-monthly meetup where Spokane’s <strong>digital creatives</strong> build together.</p><p class="next"><span id="next-hero">1st &amp; 3rd Tuesdays</span>, <span class="nw">6–8&nbsp;PM</span></p></div>
 <button class="btn play" type="button" hidden>Play animation</button>
 <svg class="cue" viewBox="0 0 48 28" aria-hidden="true"><path d="M5 5l19 18L43 5" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></section>
-<section class="scene room"><img class="cam" src="art/painted-table.jpg" width="1536" height="1024" alt="Seven people making things together around one long table: drawing, playing a keyboard, showing a game on a laptop, telling a story and pouring coffee, with a dog asleep underneath">
+<section class="scene room"><img class="cam" src="art/pixel-table.jpg" width="1536" height="1024" alt="Six people laughing and making things along one table: drawing on a tablet, playing a synthesizer, building a board game, typing on a laptop, planning and writing, while pixels rise from their work">
 <div class="shade"></div><div class="wrap words"><h2>Who it’s for</h2><ul class="who">
 <li>Artists &amp; designers</li>
 <li>Music producers</li>
@@ -124,40 +125,19 @@ input[aria-invalid=true]{box-shadow:0 0 0 4px var(--error)}.err{justify-self:sta
 <li>Software developers</li>
 <li>Entrepreneurs</li>
 <li>Writers</li></ul></div></section>
-<section class="scene desk"><img class="flat" loading="lazy" src="art/paper-hands.jpg" width="1536" height="1024" alt="Many hands around a table making a comic, music, a board game, code and notes"><div class="pieces" aria-hidden="true">
-<img class="pc" data-k="comic" src="art/piece-comic.webp" width="483" height="416" alt="">
-<img class="pc" data-k="synth" src="art/piece-synth.webp" width="610" height="309" alt="">
-<img class="pc" data-k="laptop" src="art/piece-laptop.webp" width="559" height="422" alt="">
-<img class="pc" data-k="cup" src="art/piece-cup.webp" width="230" height="269" alt="">
-<img class="pc" data-k="notes" src="art/piece-notes.webp" width="325" height="533" alt="">
-<img class="pc" data-k="game" src="art/piece-game.webp" width="694" height="382" alt="">
-<img class="pc" data-k="craft" src="art/piece-craft.webp" width="817" height="535" alt="">
-<img class="pc" data-k="plate" src="art/piece-plate.webp" width="216" height="218" alt="">
-<img class="pc" data-k="ink" src="art/piece-ink.webp" width="99" height="104" alt="">
-<img class="pc" data-k="s1" src="art/piece-s1.webp" width="73" height="165" alt="">
-<img class="pc" data-k="s2" src="art/piece-s2.webp" width="115" height="106" alt="">
-<img class="pc" data-k="s3" src="art/piece-s3.webp" width="106" height="102" alt="">
-<img class="pc" data-k="s4" src="art/piece-s4.webp" width="91" height="105" alt="">
-<img class="pc" data-k="s5" src="art/piece-s5.webp" width="77" height="116" alt="">
-<img class="pc" data-k="s6" src="art/piece-s6.webp" width="114" height="89" alt="">
-<img class="pc" data-k="s7" src="art/piece-s7.webp" width="104" height="116" alt="">
-<img class="pc" data-k="s8" src="art/piece-s8.webp" width="77" height="89" alt="">
-<img class="pc" data-k="s9" src="art/piece-s9.webp" width="103" height="90" alt="">
-<img class="pc" data-k="s10" src="art/piece-s10.webp" width="71" height="71" alt="">
-<img class="pc" data-k="s11" src="art/piece-s11.webp" width="77" height="68" alt=""></div>
-<div class="wrap words"><h2>How it works</h2><ol class="steps">
+<section class="scene desk"><img class="flat" loading="lazy" src="art/flow-tabletop.jpg" width="1536" height="1024" alt="Hands around a table drawing on a tablet, playing a synthesizer, writing in a notebook, typing on a laptop and holding coffee, joined by flowing threads of color"><div class="wrap words"><h2>How it works</h2><ol class="steps">
 <li><span class="n">1</span><p>Bring a goal you’re working toward.</p></li>
 <li><span class="n">2</span><p>Work on it alongside other digital creatives.</p></li>
 <li><span class="n">3</span><p>Share your progress at the end, then plan your milestones and set deadlines with the group.</p></li></ol></div></section>
 </div></div>
-<section class="s-details"><svg class="torn" viewBox="0 0 1600 44" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 44L0 10.6 17 7.0 44 0.9 64 22.8 74 15.8 96 1.4 113 17.3 132 20.9 144 6.2 155 13.9 184 15.7 209 10.0 234 6.2 249 17.2 273 12.3 284 6.0 297 9.6 323 4.7 351 21.5 361 10.0 380 0.2 398 25.6 410 15.3 421 14.8 449 5.5 458 4.0 478 4.1 489 15.0 518 11.0 535 18.4 546 17.6 559 16.8 588 2.9 608 15.9 620 10.3 650 24.1 662 19.3 691 5.8 713 5.0 729 15.4 751 19.6 762 7.5 789 13.1 807 9.5 837 17.3 846 21.4 862 13.2 876 10.8 892 5.2 914 5.4 939 4.1 965 22.8 984 16.3 998 16.8 1016 7.7 1045 9.9 1062 22.3 1079 17.4 1092 22.4 1106 2.0 1136 7.0 1164 26.4 1186 1.7 1196 8.0 1214 16.5 1243 7.8 1255 17.4 1267 5.6 1287 16.7 1298 14.5 1322 21.1 1339 21.0 1351 18.1 1376 24.0 1396 6.1 1406 15.3 1418 17.6 1429 18.7 1443 0.0 1456 11.0 1476 8.8 1489 10.9 1518 12.5 1547 0.1 1576 20.5 1597 16.1 L1600 12V44z" fill="#F6EEDF"/><path d="M0 44L0 17.1 17 9.3 44 6.2 64 27.6 74 19.3 96 7.0 113 22.9 132 23.4 144 11.7 155 18.2 184 20.2 209 15.2 234 8.4 249 22.2 273 16.1 284 12.4 297 12.7 323 10.8 351 27.1 361 15.1 380 6.6 398 27.8 410 20.3 421 19.9 449 10.9 458 8.0 478 6.4 489 17.9 518 16.1 535 21.3 546 19.9 559 20.6 588 7.3 608 20.6 620 12.4 650 30.0 662 22.9 691 11.7 713 7.0 729 22.2 751 24.6 762 14.3 789 20.0 807 15.7 837 19.8 846 25.2 862 16.4 876 16.7 892 8.1 914 8.5 939 6.6 965 25.4 984 23.0 998 23.7 1016 11.5 1045 15.6 1062 26.6 1079 22.0 1092 26.2 1106 7.2 1136 10.1 1164 29.7 1186 6.3 1196 11.0 1214 20.7 1243 14.5 1255 19.5 1267 8.1 1287 22.7 1298 16.8 1322 24.3 1339 27.3 1351 23.2 1376 27.1 1396 8.4 1406 18.7 1418 21.1 1429 24.7 1443 6.3 1456 17.0 1476 15.3 1489 17.6 1518 18.9 1547 6.7 1576 27.3 1597 18.6 L1600 18V44z" fill="#FFFFFF"/></svg><div class="wrap"><div><h2 class="rise">Details</h2><dl class="facts">
+<section class="s-details"><div class="wrap"><div><h2 class="rise">Details</h2><dl class="facts">
           <div><dt>When</dt><dd>1st &amp; 3rd Tuesdays, <span class="nw">6–8 PM</span></dd></div>
           <div id="next-row" hidden><dt>Next</dt><dd id="next-date"></dd></div>
           <div><dt>Where</dt><dd>Spokane. The location is announced via email or text message.</dd></div>
           <div><dt>Cost</dt><dd>Free</dd></div>
         </dl></div><img class="qr" src="spokreate-qr.png" width="720" height="720" alt="SpoKreate QR code, with the logo of a person at a laptop with a plant growing from their head. It opens spokreate.com."></div></section>
 <section class="s-close"><div class="wrap"><p class="closing"><span>Come,</span> <span class="b">Build,</span> <span class="g">Grow.</span></p></div></section>
-<section class="s-reg" id="register"><svg class="torn" viewBox="0 0 1600 44" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 44L0 10.6 14 18.4 34 10.0 60 13.0 73 9.1 92 17.5 113 13.7 126 10.5 142 3.4 162 6.7 186 16.6 198 17.4 214 10.2 236 19.5 264 21.5 277 13.3 293 3.4 314 15.1 341 11.7 367 12.1 378 17.7 393 15.0 404 1.5 432 1.5 444 7.5 455 20.2 485 16.0 503 20.6 522 6.9 546 9.8 560 9.1 577 4.1 599 23.0 620 0.9 644 0.0 663 23.0 686 23.2 711 6.1 723 14.7 746 4.7 762 20.4 778 16.1 799 24.9 808 4.5 834 17.4 845 3.5 858 16.5 886 4.8 899 16.4 917 20.9 947 25.4 971 14.6 981 21.1 999 14.8 1021 22.4 1042 24.0 1071 1.3 1088 24.4 1113 24.0 1126 12.8 1154 13.7 1177 25.3 1190 5.3 1217 15.8 1230 22.0 1245 2.4 1260 0.0 1278 17.9 1296 22.2 1306 7.3 1318 17.6 1331 18.6 1351 17.9 1378 22.4 1406 4.8 1423 26.0 1441 7.8 1460 6.4 1487 17.9 1498 22.3 1518 9.2 1539 22.4 1556 1.7 1569 2.1 1589 10.8 L1600 12V44z" fill="#F6EEDF"/><path d="M0 44L0 13.6 14 20.5 34 14.3 60 15.6 73 12.6 92 20.7 113 16.6 126 15.7 142 10.1 162 10.5 186 21.8 198 21.0 214 16.7 236 24.3 264 23.6 277 19.0 293 6.5 314 17.3 341 13.8 367 18.3 378 23.2 393 18.8 404 6.3 432 7.0 444 9.9 455 25.8 485 21.6 503 27.3 522 9.2 546 14.6 560 13.7 577 10.4 599 26.8 620 6.2 644 6.5 663 26.8 686 27.8 711 12.5 723 16.8 746 11.6 762 24.0 778 20.4 799 28.3 808 10.5 834 22.1 845 9.2 858 19.0 886 11.2 899 22.5 917 26.3 947 28.5 971 17.9 981 25.4 999 17.1 1021 29.1 1042 28.0 1071 8.0 1088 27.3 1113 29.3 1126 18.7 1154 19.0 1177 29.4 1190 7.4 1217 19.9 1230 26.0 1245 9.1 1260 6.9 1278 24.7 1296 29.2 1306 10.2 1318 19.8 1331 22.0 1351 19.9 1378 25.0 1406 9.7 1423 29.0 1441 12.9 1460 10.3 1487 21.3 1498 29.1 1518 12.1 1539 28.8 1556 6.3 1569 7.4 1589 13.5 L1600 18V44z" fill="#FF7A1A"/></svg><div class="wrap"><h2>Join</h2><form id="register-form" novalidate>
+<section class="s-reg" id="register"><div class="wrap"><h2>Join</h2><form id="register-form" novalidate>
           <p class="by-email">Fill in the form, or email <a href="mailto:dan@zenfrogstudio.com?subject=Join%20SpoKreate">dan@zenfrogstudio.com</a> to join.</p>
           <div class="field half">
             <label for="reg-name">Name</label>
@@ -298,8 +278,6 @@ input[aria-invalid=true]{box-shadow:0 0 0 4px var(--error)}.err{justify-self:sta
 </script>
 
 <script>
-// Where each paper piece sits in art/paper-hands.jpg: x, y, width, height
-const PIECES = {"comic": [0, 0, 483, 416], "synth": [394, 0, 610, 309], "laptop": [977, 0, 559, 422], "cup": [1306, 207, 230, 269], "notes": [1211, 365, 325, 533], "game": [842, 642, 694, 382], "craft": [0, 489, 817, 535], "plate": [19, 363, 216, 218], "ink": [448, 178, 99, 104], "s1": [1147, 438, 73, 165], "s2": [1097, 563, 115, 106], "s3": [227, 388, 106, 102], "s4": [389, 333, 91, 105], "s5": [355, 556, 77, 116], "s6": [451, 751, 114, 89], "s7": [522, 785, 104, 116], "s8": [793, 930, 77, 89], "s9": [309, 0, 103, 90], "s10": [1350, 722, 71, 71], "s11": [398, 646, 77, 68]};
 // Visitors whose device asks for less motion get the still page and a button that starts the animation
 const root = document.documentElement, play = document.querySelector('.play');
 if (root.classList.contains('anim')) animate();
@@ -315,11 +293,12 @@ else {
 function animate() {
   const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const story = $('.story'), stage = $('.stage'), night = $('.night'), room = $('.room'), desk = $('.desk');
-  const names = $$('.who li'), steps = $$('.steps li'), pcs = $$('.pc');
+  const names = $$('.who li'), steps = $$('.steps li'), flow = new Image();
+  flow.src = $('.flat', desk).src;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const span = (p, a, b) => clamp((p - a) / (b - a));          // progress of p between two marks
   const ease = t => t * t * (3 - 2 * t), out = t => 1 - (1 - t) ** 3, mix = (a, b, t) => a + (b - a) * t;
-  let W = 0, H = 0;
+  let W = 0, H = 0, D = 1;
 
   // Point a picture's camera at (fx, fy), in picture pixels, with zoom z. The picture never shows its edges.
   function camera(img, fx, fy, z, ay = .5) {
@@ -327,28 +306,122 @@ function animate() {
     const x = w > W ? clamp(W / 2 - fx * s, W - w, 0) : (W - w) / 2;
     const y = h > H ? clamp(H * ay - fy * s, H - h, 0) : H - h;
     img.style.transform = `translate3d(${x}px,${y}px,0) scale(${s})`;
-    return (px, py) => `${x + px * s}px ${y + py * s}px`;
+    return { x, y, s };
   }
-  // Corners of the lower window in the night picture; the camera flies in until it fills the screen
-  const glass = [[884, 502], [1254, 464], [1254, 738], [884, 736]];
+  const small = () => W < 700;
   const show = (el, o) => { el.style.visibility = o > .002 ? 'visible' : 'hidden'; el.style.opacity = o; };
 
-  // Where to look for each kind of person, left to right around the table: x, y, zoom
-  const spots = [[190, 500, 1.75], [350, 400, 1.75], [690, 400, 1.75], [790, 350, 1.95], [1110, 380, 1.75], [1400, 470, 1.75]];
+  // Corners of the lower window in the night picture; the camera flies in until it fills the screen
+  const glass = [[886, 545], [1304, 516], [1304, 799], [886, 796]];
+  // Where to look for each person, left to right around the table: x, y, zoom. And where their work gives off pixels: x, y
+  const spots = [[150, 450, 2.2], [370, 450, 1.8], [640, 450, 1.8], [900, 450, 1.8], [1150, 450, 1.8], [1420, 450, 2.2]];
+  const work = [[185, 560], [390, 545], [650, 600], [925, 520], [1290, 440], [1415, 575]];
   // Scroll marks, in hundredths of a screen
-  const M = { zoom: [12, 110], fade: [58, 84], names: [140, 335], down: [345, 402], hands: [372, 435], steps: [414, 470, 526], end: 590 };
-  // Phone positions for the paper pieces: centre x, centre y (share of the screen) and size
-  const phone = { comic: [.08, .1, .5], synth: [.76, .055, .5], craft: [.1, .93, .52], game: [.86, .93, .5], s3: [.93, .27, .5], s6: [.52, .83, .5], s7: [.06, .72, .5], s5: [.95, .7, .5], s8: [.55, .95, .5] };
+  const M = { zoom: [12, 110], fade: [66, 82], names: [140, 335], down: [345, 402], desk: [376, 402], hands: [366, 396], turn: [362, 446], threads: [410, 480], steps: [428, 480, 532], end: 590 };
+  const INK = ['#FF7A1A', '#FFB13D', '#35B5BC', '#FFF0CF'];
 
+  // A canvas inside a scene, just under its words
+  const layer = scene => { const c = document.createElement('canvas'); c.className = 'fx'; c.setAttribute('aria-hidden', 'true'); scene.insertBefore(c, $('.words', scene)); return c.getContext('2d'); };
+  const nightFx = layer(night), roomFx = layer(room), deskFx = layer(desk);
+  const wipe = g => { g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.globalAlpha = 1; };
+  // The same "random" number every time for the same input, so nothing jumps between frames
+  const rnd = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+
+  // Pixels rise from a point, square to the screen, and fade: t is seconds, view is a camera
+  function rise(g, view, n, seed, at, t, reach, size, strength) {
+    for (let i = 0; i < n; i++) {
+      const k = seed + i * 7.3, life = 4 + rnd(k) * 4, age = (t / life + rnd(k + 1)) % 1, [x0, y0] = at(rnd(k + 2));
+      const x = x0 + (rnd(k + 3) - .5) * reach * .5 + age * reach * (rnd(k + 4) - .62) * .8, y = y0 - age * reach;
+      const q = Math.min(28, size * (.45 + rnd(k + 5)) * (1 - age * .5) * view.s);
+      g.globalAlpha = strength * Math.min(1, age * 6, (1 - age) * 2.2);
+      g.fillStyle = INK[Math.floor(rnd(k + 6) * 4)];
+      g.fillRect(Math.round(view.x + x * view.s), Math.round(view.y + y * view.s), Math.ceil(q), Math.ceil(q));
+    }
+  }
+
+  // The threads' paths across the tabletop picture, each running from one tool to the next
+  const paths = [
+    [[430, 170], [540, 168], [620, 130], [700, 70], [790, 32], [860, 30], [935, 65]],
+    [[900, 170], [980, 215], [1060, 268], [1150, 300], [1240, 285], [1305, 215], [1385, 170], [1450, 205], [1425, 275], [1340, 330], [1298, 400], [1330, 470], [1420, 500], [1492, 555], [1510, 625], [1470, 700]],
+    [[1160, 812], [1040, 800], [940, 862], [840, 928], [740, 890], [640, 852], [530, 845], [450, 790], [390, 712], [310, 682], [230, 662]],
+    [[232, 670], [205, 595], [160, 512], [92, 445], [58, 365], [105, 300], [200, 335]]
+  ].map(pts => {
+    // Smooth the points into a curve and measure it, so things can travel along it evenly
+    const line = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [a, b, c, d] = [pts[i - 1] || pts[i], pts[i], pts[i + 1], pts[i + 2] || pts[i + 1]];
+      for (let t = 0; t < 1; t += .1) line.push([0, 1].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3)));
+    }
+    line.push(pts.at(-1));
+    let len = 0; const dist = line.map((q, i) => len += i ? Math.hypot(q[0] - line[i - 1][0], q[1] - line[i - 1][1]) : 0);
+    return { line, dist, len };
+  });
+  function along(path, u, side) {
+    const d = u * path.len; let i = 1; while (i < path.dist.length - 1 && path.dist[i] < d) i++;
+    const a = path.line[i - 1], b = path.line[i], t = (d - path.dist[i - 1]) / (path.dist[i] - path.dist[i - 1] || 1);
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    return [mix(a[0], b[0], t) - dy / L * side, mix(a[1], b[1], t) + dx / L * side];
+  }
+  // Outlines of the tools and hands in the tabletop picture, and the way each comes in from
+  const tools = [
+    { from: [-1, -.8], pts: [[0, 0], [60, 0], [100, 45], [140, 95], [330, 24], [366, 45], [364, 0], [428, 0], [430, 40], [460, 90], [446, 165], [464, 215], [215, 360], [86, 160], [0, 100]] },
+    { from: [.5, -1], pts: [[950, 12], [1020, 22], [1030, 0], [1100, 0], [1106, 60], [1165, 78], [1240, 45], [1290, 0], [1432, 0], [1310, 76], [1310, 118], [1258, 292], [893, 170]] },
+    { from: [1, -.1], pts: [[1536, 196], [1536, 285], [1482, 334], [1446, 402], [1452, 430], [1400, 450], [1345, 430], [1325, 385], [1345, 335], [1400, 325], [1450, 285]] },
+    { from: [1, .8], pts: [[1088, 662], [1428, 512], [1464, 655], [1536, 840], [1536, 960], [1330, 985], [1326, 1024], [1252, 1024], [1238, 1008], [1148, 800]] },
+    { from: [-1, .9], pts: [[0, 780], [30, 760], [104, 614], [380, 740], [342, 860], [306, 920], [302, 1024], [204, 1024], [240, 915], [60, 832], [0, 895]] }
+  ].map(({ from, pts }) => { const shape = new Path2D(); pts.forEach(([x, y], i) => i ? shape.lineTo(x, y) : shape.moveTo(x, y)); shape.closePath(); return { from, shape }; });
+
+  // Pixels that fall out of the room and settle into the threads, then keep travelling along them
+  const total = paths.reduce((a, q) => a + q.len, 0), motes = [];
+  paths.forEach((path, j) => { for (let i = 0, n = Math.round(300 * path.len / total); i < n; i++) { const k = j * 1000 + i * 3.1; motes.push({ path, k, u: rnd(k), side: (rnd(k + 1) + rnd(k + 2) - 1) * 62, speed: (26 + rnd(k + 3) * 40) / path.len, size: 3 + rnd(k + 4) * 4 }); } });
+  const sheet = document.createElement('canvas'); sheet.width = 1536; sheet.height = 1024; const sg = sheet.getContext('2d'); let drawn = -1;
+  // Uncover the picture's threads up to t, from each tool towards the next
+  function weave(t) {
+    if (t === drawn || !flow.complete || !flow.naturalWidth) return; drawn = t;
+    sg.globalCompositeOperation = 'source-over'; sg.clearRect(0, 0, 1536, 1024); sg.lineCap = 'round'; sg.lineJoin = 'round';
+    paths.forEach(path => {
+      const end = path.dist.findIndex(d => d >= path.len * t); if (t <= 0) return;
+      sg.beginPath(); path.line.slice(0, (end < 0 ? path.line.length : end) + 1).forEach((q, i) => i ? sg.lineTo(...q) : sg.moveTo(...q));
+      sg.strokeStyle = 'rgba(0,0,0,.24)'; sg.fillStyle = '#000'; for (let w = 40; w <= 250; w += 30) { sg.lineWidth = w * (.4 + .6 * t); sg.stroke(); }
+    });
+    sg.globalCompositeOperation = 'source-in'; sg.drawImage(flow, 0, 0, 1536, 1024);
+    // Leave the tools out: they come in on their own
+    sg.globalCompositeOperation = 'destination-out'; tools.forEach(({ shape }) => sg.fill(shape));
+  }
+  function drawDesk(p, time) {
+    const g = deskFx, tall = H > W; wipe(g);
+    // On a tall screen the table is turned a quarter, which works because it is seen from straight above
+    const s = tall ? Math.max(W / 1024, H / 1536) * 1.12 : Math.max(W / 1536, H / 1024), ca = tall ? 0 : 1, sa = tall ? 1 : 0;
+    const table = () => g.setTransform(D * s * ca, D * s * sa, -D * s * sa, D * s * ca, D * (W / 2 - s * (768 * ca - 512 * sa)), D * (H / 2 - s * (768 * sa + 512 * ca)));
+    const place = ([x, y]) => [W / 2 + s * ((x - 768) * ca - (y - 512) * sa), H / 2 + s * ((x - 768) * sa + (y - 512) * ca)];
+    const t = ease(span(p, ...M.threads)), all = ease(span(p, M.threads[1] - 14, M.threads[1] + 16));
+    table(); weave(t);
+    if (t) g.drawImage(sheet, 0, 0);
+    if (all) { g.globalAlpha = all; g.drawImage(flow, 0, 0, 1536, 1024); g.globalAlpha = 1; }
+    tools.forEach(({ from, shape }, i) => {
+      const k = out(span(p, M.hands[0] + i * 4, M.hands[1] + i * 4)); if (!k || all === 1) return;
+      g.save(); g.translate(from[0] * 560 * (1 - k), from[1] * 460 * (1 - k)); g.clip(shape); g.drawImage(flow, 0, 0, 1536, 1024); g.restore();
+    });
+    g.setTransform(D, 0, 0, D, 0, 0);
+    motes.forEach(m => {
+      const k = ease(span(p, M.turn[0] + rnd(m.k + 5) * 30, M.turn[1] - 24 + rnd(m.k + 6) * 24)), u = (m.u + time * m.speed) % 1;
+      const [x1, y1] = place(along(m.path, u, m.side)), x0 = rnd(m.k + 7) * W, y0 = rnd(m.k + 8) * H * 1.1 - H * .1;
+      const q = mix((10 + rnd(m.k + 9) * 22) * (small() ? .7 : 1), m.size * Math.max(s, .6), k);
+      g.globalAlpha = mix(1, Math.min(1, u * 8, (1 - u) * 8) * .9, k); g.fillStyle = INK[Math.floor(rnd(m.k + 10) * 4)];
+      const x = mix(x0, x1, k), y = mix(y0 + (1 - k) * (p - M.turn[0]) * 2, y1, k);
+      if (k < .9) g.fillRect(Math.round(x - q / 2), Math.round(y - q / 2), q, q); else { g.beginPath(); g.arc(x, y, q / 2, 0, 7); g.fill(); }
+    });
+  }
+
+  let nightView, roomView, lit = -1;
   function draw(p) {
-    const small = W < 700;
     // 1. Night outside: fly to the lower window
-    const z = ease(span(p, ...M.zoom)), f = ease(span(p, ...M.fade)), z0 = small ? .72 : 1;
+    const z = ease(span(p, ...M.zoom)), f = ease(span(p, ...M.fade)), z0 = small() ? .72 : 1;
     if (p < M.zoom[1]) {
-      const base = Math.max(W / 1536, H / 1024), z1 = Math.max(W / 350, H / 222) / base;
+      const base = Math.max(W / 1536, H / 1024), z1 = Math.max(W / 400, H / 236) / base;
       const k = z0 * (z1 / z0) ** z, pull = z ** .55;
-      const at = camera($('.cam', night), mix(small ? 1130 : 768, 1069, pull), mix(512, 618, pull), k);
-      room.style.clipPath = `polygon(${glass.map(g => at(...g)).join()})`;
+      nightView = camera($('.cam', night), mix(small() ? 1080 : 768, 1095, pull), mix(512, 662, pull), k);
+      room.style.clipPath = `polygon(${glass.map(([x, y]) => `${nightView.x + x * nightView.s}px ${nightView.y + y * nightView.s}px`).join()})`;
       const t = 1 - ease(span(p, 10, 48));
       const w = $('.words', night); w.style.opacity = t; w.style.transform = `translateY(${-60 * (1 - t)}px)`;
       night.style.setProperty('--t', t); $('.cue', night).style.opacity = 1 - span(p, 2, 14);
@@ -360,56 +433,70 @@ function animate() {
     const down = ease(span(p, ...M.down));
     if (p > M.fade[0] && p < M.down[1]) {
       const n = span(p, ...M.names) * spots.length, i = clamp(Math.floor(n), 0, 5);
-      let lit = i, fx = 768, fy = 420, zz = mix(1.6, 1, ease(span(p, M.fade[0], 132)));
+      let on = i, fx = 768, fy = 420, zz = mix(1.6, 1, ease(span(p, M.fade[0], 132)));
       if (p > M.names[0]) {
         const from = i ? spots[i - 1] : [768, 420, 1], t = ease(clamp((n - i) / .62));
         [fx, fy, zz] = [0, 1, 2].map(j => mix(from[j], spots[i][j], t));
-        if (t < .5) lit = i - 1;
+        if (t < .5) on = i - 1;
       }
-      if (down) { fx = mix(fx, 640, down); fy = mix(fy, 690, down); zz = mix(zz, 3.4, down); }
-      camera($('.cam', room), fx, fy, zz, mix(small ? .32 : .36, .5, down));
-      names.forEach((li, j) => li.classList.toggle('on', p > M.names[0] && j === lit));
+      lit = p > M.names[0] ? on : -1;
+      if (down) { fx = mix(fx, 760, down); fy = mix(fy, 880, down); zz = mix(zz, 3.4, down); }
+      roomView = camera($('.cam', room), fx, fy, zz, mix(small() ? .34 : .37, .5, down));
+      names.forEach((li, j) => li.classList.toggle('on', j === lit));
       const w = $('.words', room), t = ease(span(p, 100, 132)) * (1 - ease(span(p, 345, 366)));
       w.style.opacity = t; w.style.transform = `translateY(${(1 - t) * 50}px)`; $('.shade', room).style.opacity = t;
     }
-    show(room, p < M.down[1] ? f : 0);
+    show(room, f && p < M.down[1] ? 1 : 0); room.classList.toggle('building', f < 1);
 
-    // 3. Looking down at the table: hands slide in, then the three steps
-    const d = ease(span(p, 372, 402));
-    show(desk, d);
-    if (d) {
-      const s = Math.max(W / 1536, H / 1024), drift = span(p, 400, M.end);
-      pcs.forEach((el, i) => {
-        const k = el.dataset.k, [x, y, w, h] = PIECES[k]; let cx, cy, q;
-        if (small) {
-          const c = phone[k]; if (!c) { el.style.display = 'none'; return; }
-          el.style.display = ''; q = c[2] * clamp(H / 760, .8, 1.15); cx = c[0] * W; cy = c[1] * H;
-        } else { el.style.display = ''; q = s; cx = W / 2 + (x + w / 2 - 768) * s * (W / H < 1.5 ? 1.2 : 1.06); cy = H / 2 + (y + h / 2 - 512) * s * 1.1; }
-        const dx = cx - W / 2, dy = cy - H / 2, L = Math.hypot(dx, dy) || 1;
-        const t = out(span(p, M.hands[0] + (i % 5) * 5, M.hands[1] - 20 + (i % 5) * 5)), far = (1 - t) * (Math.max(W, H) * .55);
-        const wob = Math.sin(drift * 7 + i * 1.7), r = (1 - t) * (i % 2 ? 22 : -22) + wob * (k[0] === 's' && k.length < 4 ? 9 : 1.3) * t;
-        cx += dx / L * far + wob * 5; cy += dy / L * far + Math.cos(drift * 6 + i) * 5;
-        el.style.transform = `translate3d(${cx}px,${cy}px,0) rotate(${r}deg) scale(${q}) translate(-50%,-50%)`;
-      });
-      const h = $('h2', desk), t = ease(span(p, 394, 420)); h.style.opacity = t; h.style.transform = `scale(${mix(.8, 1, t)})`;
+    // 3. Looking down at the table: the tools come in, pixels turn into threads, then the three steps
+    // The pixels start falling over the room, so this scene opens clear and its table fades in behind them
+    show(desk, p > M.turn[0] ? 1 : 0); desk.style.setProperty('--in', ease(span(p, ...M.desk)));
+    if (p > M.turn[0]) {
+      const h = $('h2', desk), t = ease(span(p, 410, 432)); h.style.opacity = t; h.style.transform = `scale(${mix(.8, 1, t)})`;
       steps.forEach((li, i) => {
         const a = ease(span(p, M.steps[i], M.steps[i] + 16)), b = i < 2 ? ease(span(p, M.steps[i + 1] - 8, M.steps[i + 1] + 4)) : 0;
         li.style.opacity = a * (1 - b); li.style.transform = `translateY(${(1 - a) * 46 - b * 30}px)`;
-        $('.n', li).style.transform = `rotate(${mix(-40, [-4, 5, -3][i], a)}deg) scale(${mix(.4, 1, a)})`;
+        $('.n', li).style.transform = `scale(${mix(.4, 1, a)})`;
       });
     }
   }
+  // The moving pixels and threads, drawn on every frame while the story is on screen
+  function live(p, time) {
+    if (p < M.zoom[1] - 14) {
+      wipe(nightFx);
+      const v = 1 - ease(span(p, 70, 96));
+      rise(nightFx, nightView, 46, 1, small() ? t => [mix(850, 800, t), mix(420, 880, t)] : t => t < .5 ? [mix(985, 850, t * 2), mix(70, 380, t * 2)] : [mix(850, 800, t * 2 - 1), mix(380, 880, t * 2 - 1)], time, small() ? 110 : 190, 22, v);
+    }
+    if (p > M.fade[0] && p < M.down[1]) {
+      wipe(roomFx);
+      const f = span(p, ...M.fade);
+      if (f < 1) {
+        // The room arrives through the window one square at a time
+        const c = small() ? 26 : 40, v = roomView, img = $('.cam', room);
+        for (let y = 0; y < H; y += c) for (let x = 0; x < W; x += c) if (rnd(x * .37 + y * 1.9) < f) roomFx.drawImage(img, (x - v.x) / v.s, (y - v.y) / v.s, c / v.s, c / v.s, x, y, c, c);
+      }
+      if (lit >= 0) rise(roomFx, roomView, 26, 500 + lit * 90, () => work[lit], time, 230, 17, 1 - span(p, 345, 375));
+    }
+    if (p > M.turn[0]) drawDesk(p, time);
+  }
 
-  // Follow the scroll with a little glide, and stop working when it has caught up
-  let cur = -1, raf = 0;
+  // Follow the scroll with a little glide, and rest whenever the story is off screen
+  let cur = -1, raf = 0, near = true;
   const target = () => clamp((scrollY - story.offsetTop + $('.top').offsetHeight) / (story.offsetHeight - H) * M.end, 0, M.end);
-  function tick() {
-    const t = target(), gap = t - cur;
+  function tick(now) {
+    const t = target(), gap = t - cur, was = cur;
     cur = Math.abs(gap) < .05 || Math.abs(gap) > 160 ? t : cur + gap * .14;
-    draw(cur); raf = cur === t ? 0 : requestAnimationFrame(tick);
+    if (cur !== was) draw(cur);
+    live(cur, now / 1000);
+    raf = near ? requestAnimationFrame(tick) : 0;
   }
   const wake = () => { raf ||= requestAnimationFrame(tick); };
-  const size = () => { W = stage.clientWidth; H = stage.clientHeight; cur = target(); draw(cur); wake(); };
+  const size = () => {
+    W = stage.clientWidth; H = stage.clientHeight; D = Math.min(devicePixelRatio || 1, 2, 2600 / W);
+    [nightFx, roomFx, deskFx].forEach(g => { g.canvas.width = Math.round(W * D); g.canvas.height = Math.round(H * D); });
+    cur = target(); draw(cur); wake();
+  };
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) wake(); }).observe(stage);
   addEventListener('scroll', wake, { passive: true }); addEventListener('resize', size); size();
 
   // The sections after the story move once, when they come into view
