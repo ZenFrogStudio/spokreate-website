@@ -3,7 +3,7 @@
 // which saves sign-ups to the D1 database bound as DB (see wrangler.jsonc and schema.sql) and emails each new one.
 import { meetupLocation } from './locations.js';
 import { notify, retryPending } from './notify.js';
-import { nextMeetup } from './schedule.js';
+import { isoDate, nextMeetup } from './schedule.js';
 
 const LIMITS = { name: 100, email: 254, phone: 40, goal: 1000 };
 // public/index.html checks the same pattern: change both together.
@@ -58,27 +58,34 @@ async function register(request, env, ctx, url) {
 	const { success } = await env.REGISTER_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' });
 	if (!success) return json({ error: 'Too many tries. Wait a minute and try again.' }, 429);
 
-	let added;
+	const meetup = nextMeetup();
+	let signUp;
 	let locationEmailed = false;
 	try {
-		// One row per email address: registering again updates the earlier row and keeps any answer left blank.
-		added = await env.DB.prepare(
-			`INSERT INTO registrations (name, email, phone, goal, confirmation_status, alert_status)
-			VALUES (?, ?, ?, ?, 'pending', 'pending') ON CONFLICT DO NOTHING RETURNING id`,
-		).bind(name, email, phone || null, goal || null).first();
-		if (!added) {
+		// One row per email address. Registering again updates it and keeps any answer left blank. It counts as a new sign-up,
+		// with new emails, only when it is for a later meetup than last time.
+		signUp = await env.DB.prepare(
+			`INSERT INTO registrations (name, email, phone, goal, registered_for, confirmation_status, alert_status)
+			VALUES (?, ?, ?, ?, ?, 'pending', 'pending') ON CONFLICT DO NOTHING RETURNING id`,
+		).bind(name, email, phone || null, goal || null, isoDate(meetup)).first();
+		if (!signUp) {
 			await env.DB.prepare('UPDATE registrations SET name = ?, phone = COALESCE(?, phone), goal = COALESCE(?, goal) WHERE lower(email) = lower(?)')
 				.bind(name, phone || null, goal || null, email)
 				.run();
+			signUp = await env.DB.prepare(
+				`UPDATE registrations SET registered_for = ?1, confirmation_status = 'pending', alert_status = 'pending',
+					email_attempts = 0, email_tried_at = NULL, organizer_warned = 0
+				WHERE lower(email) = lower(?2) AND registered_for IS NOT ?1 RETURNING id`,
+			).bind(isoDate(meetup), email).first();
 		}
 	} catch (e) {
 		return json({ error: 'We could not save your registration. Please try again.' }, 500);
 	}
 	// The sign-up is saved, so answer now and send the emails after. A failed send is retried by scheduled().
-	if (added) {
-		ctx.waitUntil(notify(env, added.id));
+	if (signUp) {
+		ctx.waitUntil(notify(env, signUp.id));
 		// Lets the page say whether the confirmation carries the location. Never worth failing a saved sign-up over.
-		locationEmailed = Boolean(await meetupLocation(env, nextMeetup()).catch(() => null));
+		locationEmailed = Boolean(await meetupLocation(env, meetup).catch(() => null));
 	}
 	return json({ ok: true, locationEmailed });
 }

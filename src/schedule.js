@@ -20,3 +20,8 @@ export function nextMeetup(at = new Date()) {
 export function formatDate(date) {
 	return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }).format(date);
 }
+
+// How a meetup's date is stored in the database, such as 2027-01-05.
+export function isoDate(date) {
+	return date.toISOString().slice(0, 10);
+}

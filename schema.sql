@@ -11,12 +11,14 @@ CREATE TABLE IF NOT EXISTS registrations (
 	alert_status TEXT,
 	email_attempts INTEGER NOT NULL DEFAULT 0,
 	email_tried_at TEXT,
-	organizer_warned INTEGER NOT NULL DEFAULT 0
+	organizer_warned INTEGER NOT NULL DEFAULT 0,
+	registered_for TEXT, -- date of the meetup last registered for
+	location_sent_for TEXT -- date of the meetup whose location this person was last emailed
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_registrations_email ON registrations(lower(email));
 
 -- Where each meetup is held, by date (2027-01-05). Put in the confirmation email; see src/locations.js.
 CREATE TABLE IF NOT EXISTS meetup_locations (
-	meetup_date TEXT PRIMARY KEY CHECK (meetup_date IS date(meetup_date)),
+	meetup_date TEXT PRIMARY KEY CHECK (meetup_date IS date(meetup_date) AND strftime('%w', meetup_date) = '2'), -- Tuesdays only
 	location TEXT NOT NULL
 );

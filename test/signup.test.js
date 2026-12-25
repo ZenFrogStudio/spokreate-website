@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import worker from '../src/index.js';
 import { confirmationEmail, alertEmail } from '../src/emails.js';
-import { nextMeetup, formatDate } from '../src/schedule.js';
+import { nextMeetup, formatDate, isoDate } from '../src/schedule.js';
 
 const file = (name) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
 
@@ -146,7 +146,7 @@ test('requests from outside the site are refused', async () => {
 	assert.equal(res.status, 403);
 });
 
-test('people on the list before the migration are never emailed', async () => {
+test('people on the list before the migration are emailed only if they register again', async () => {
 	const { env, sent, post } = setup();
 	const db = new DatabaseSync(':memory:');
 	db.exec('CREATE TABLE registrations (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, goal TEXT, created_at TEXT)');
@@ -154,8 +154,20 @@ test('people on the list before the migration are never emailed', async () => {
 	db.exec(file('migrations/0001_signup_emails.sql'));
 	env.DB = d1(db);
 	await worker.scheduled({}, env);
-	await post({ name: 'Old', email: 'old@example.com' });
 	assert.equal(sent.length, 0);
+	await post({ name: 'Old', email: 'old@example.com' });
+	await post({ name: 'Old', email: 'old@example.com' });
+	assert.equal(sent.length, 2);
+});
+
+test('registering again for a later meetup sends new emails', async () => {
+	const { db, sent, post } = setup();
+	await post({ name: 'Ana', email: 'ana@example.com', phone: '555' });
+	db.exec("UPDATE registrations SET registered_for = '2020-01-07', email_attempts = 5, organizer_warned = 1");
+	await post({ name: 'Ana', email: 'ANA@example.com' });
+	assert.equal(sent.length, 4);
+	const row = db.prepare('SELECT * FROM registrations').get();
+	assert.deepEqual([row.phone, row.registered_for, row.location_sent_for, row.email_attempts], ['555', isoDate(nextMeetup()), null, 1]);
 });
 
 test('the name field cannot carry a message to a stranger', () => {
@@ -176,7 +188,10 @@ test('the confirmation carries the location saved for that meetup only', async (
 	const [a, b] = ['a@example.com', 'b@example.com'].map((to) => sent.find((m) => m.to === to).text);
 	assert.ok(a.includes('I’ll send you the location') && !a.includes('Venue'));
 	assert.ok(b.includes('We’re meeting at Test Hall, 1 Example St.\n') && !b.includes('I’ll send'));
-	assert.throws(() => db.exec("INSERT INTO meetup_locations VALUES ('Jan 5', 'x')"));
+	assert.deepEqual(db.prepare('SELECT location_sent_for AS l FROM registrations ORDER BY id').all().map((r) => r.l), [null, date]);
+	for (const bad of ['Jan 5', '2027-01-06']) {
+		assert.throws(() => db.prepare("INSERT INTO meetup_locations VALUES (?, 'x')").run(bad));
+	}
 });
 
 test('the confirmation names the meetup date', () => {
