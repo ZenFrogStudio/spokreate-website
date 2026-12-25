@@ -13,216 +13,136 @@
 <meta property="og:title" content="SpoKreate | Spokane meetup for digital creatives">
 <meta property="og:description" content="SpoKreate is a twice-monthly meetup where Spokane's digital creatives build together. 1st &amp; 3rd Tuesdays, 6–8 PM. Free to attend.">
 <meta property="og:url" content="https://spokreate.com/">
-<meta property="og:image" content="https://spokreate.com/link-preview.png">
+<meta property="og:image" content="https://spokreate.com/link-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SpoKreate. Come, Build, Grow. Pixel art of four people building side by side at one table.">
+<meta property="og:image:alt" content="SpoKreate. Come, Build, Grow. A lit brick building beside the Spokane falls at night, full of people making things together.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4A10AE">
+<link rel="preload" href="art/spokane-night.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/z3n-sans-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/z3n-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Moves with the scroll unless the visitor's device asks for less motion; they get a still page with a Play animation button -->
+<script>(function(){var on=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{on=on||localStorage.getItem('motion')==='on'}catch(e){}if(on)document.documentElement.classList.add('anim')})()</script>
 <style>
-@font-face { font-family: 'Z3n Sans'; src: url('fonts/z3n-sans-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Z3n Sans'; src: url('fonts/z3n-sans-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Z3n Sans'; src: url('fonts/z3n-sans-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Silkscreen'; src: url('fonts/silkscreen-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-:root {
-  /* Grounds: purple night for the header bar, orange jam for the hero and form, white room for the reading, sprout aqua for the footer and every button. */
-  --purple: #5B12C2; --night: #4A10AE; --aqua: #4DE8DA; --orange: #FF7A1A; --teal: #2FE0D0; --teal-ink: #4FD1C5;
-  --ink: #000000; --paper: #FFFFFF; --muted: #4A4458; --error: #A3261B;
-  --text: 'Z3n Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --pixel: 'Silkscreen', 'Courier New', monospace;
-  --gap: 64px;
-  --o-hero-t: -2px; --o-hero-b: 0px; --o-details: -1px; --o-closing: -10px; --o-how: 6px; --o-who: -5px; --o-body-b: 4px; --o-reg-t: -1px; --o-reg-b: 2px;
-  color-scheme: light;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 18px; font-weight: 500; line-height: 1.5; font-variant-numeric: tabular-nums; }
-::selection { background: var(--teal); color: var(--ink); }
-a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 2px; }
-a:hover { text-decoration-thickness: 3px; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-h1, h2, p, ol, ul, dl, dd { margin: 0; }
-ol, ul { padding: 0; list-style: none; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+:root{--wall:#f3630e;--paper:#4b2f68;--sky:#34286c;--grain:url(art/paper-grain.png)}
+:root{--violet:#4A10AE;--deep:#2C0B5E;--purple:#5B12C2;--aqua:#4DE8DA;--orange:#FF7A1A;--ink:#160A26;--error:#A3261B;--big:65px;--body:24px;--gap:104px;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:500 var(--body)/1.45 'Z3n Sans',Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,p,ol,ul,dl,dd{margin:0}ol,ul{padding:0;list-style:none}img{display:block;max-width:100%;height:auto}p,dd,.hint{text-wrap:pretty}.nw{white-space:nowrap}
+h1,h2,.closing{font-weight:700;font-size:var(--big);line-height:1;letter-spacing:-.034em;text-wrap:balance}em{font-style:normal}
+h2{margin-bottom:40px}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}:focus-visible{outline:4px solid var(--aqua);outline-offset:3px}
+.wrap{max-width:1248px;margin:0 auto;padding:0 48px}section{position:relative}
+section>.wrap{padding-top:var(--gap);padding-bottom:var(--gap)}
+.top{position:sticky;top:0;z-index:9;background:var(--violet);color:#fff}.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.wordmark{display:block;width:190px;color:#fff}.wordmark svg{display:block;width:100%;height:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:6px;background:var(--aqua);color:var(--ink);font:700 var(--body)/1 'Z3n Sans',sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s}.btn:hover{background:#fff}.btn.go{width:100%;min-height:68px}
+.facts{display:grid;gap:14px}.facts>div{display:grid;grid-template-columns:104px 1fr;gap:16px}.facts>div[hidden]{display:none}.facts dd{font-weight:700}
+.qr{width:300px;background:#fff;padding:22px}
+.s-details>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center}
+.closing{text-align:center}.closing .b{color:var(--purple)}.closing .g{color:#4FD1C5}
+.s-reg{background:var(--orange)}form{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}form>*{grid-column:1/-1}form>.half{grid-column:auto}.s-reg h2{margin-bottom:16px}
+.field{display:grid;gap:8px;align-content:start}label{font-weight:700}input,textarea{width:100%;height:64px;padding:13px 16px;border:0;border-radius:6px;background:#fff;color:var(--ink);font:500 var(--body)/1.4 'Z3n Sans',sans-serif;resize:vertical}
+input[aria-invalid=true]{box-shadow:0 0 0 4px var(--error)}.err{justify-self:start;background:#fff;color:var(--error);font-weight:700;padding:2px 10px;margin-top:4px;border-radius:4px}.err:empty,[hidden]{display:none}.status{padding:16px 20px;background:#fff;border-radius:6px;font-weight:700}.status.ok{background:var(--ink);color:#fff}.trap{position:absolute;left:-9999px}
+.foot{background:var(--aqua)}.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:30px;padding-bottom:30px}
+@media(max-width:960px){:root{--big:clamp(26px,8.9vw,48px);--body:20px;--gap:64px}.wrap{padding-left:20px;padding-right:20px}h2{margin-bottom:24px}.top .wrap{height:64px;gap:16px}.wordmark{width:158px}.btn.small{min-height:44px;padding:0 16px}form{grid-template-columns:1fr;gap:20px}form>.half{grid-column:1/-1}.s-details>.wrap{grid-template-columns:1fr;gap:36px}.qr{width:230px}.facts>div{grid-template-columns:72px 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Top bar */
-.top { position: sticky; top: 0; z-index: 5; background: var(--night); color: var(--paper); }
-.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 68px; }
-.top :focus-visible { outline-color: var(--teal); }
-.wordmark { display: block; width: 190px; color: var(--paper); }
-.wordmark svg { display: block; width: 100%; height: auto; }
-
-/* Buttons are the flyer's register bar, in sprout aqua */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px;
-  background: var(--aqua); color: var(--ink); border: 0; border-radius: 0;
-  font: 400 17px/1 var(--pixel); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; cursor: pointer;
-}
-.btn:hover { background: var(--paper); }
-.btn:active { transform: translateY(2px); }
-.btn.small { min-height: 44px; padding: 0 18px; font-size: 15px; }
-.btn.go { width: 100%; min-height: 58px; font-size: 19px; }
-.btn.go:hover { background: var(--ink); color: var(--paper); }
-.btn[disabled] { background: var(--ink); color: var(--paper); cursor: progress; }
-
-/* Hero: orange jam, with black text like the orange flyer */
-.hero { background: var(--orange); color: var(--ink); }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: calc(var(--gap) + var(--o-hero-t)); padding-bottom: calc(var(--gap) + var(--o-hero-b)); }
-.hero h1 { font-weight: 700; font-size: clamp(40px, 6vw, 70px); line-height: 1; letter-spacing: -0.034em; text-wrap: balance; }
-.hero h1 em { font-style: normal; color: var(--purple); }
-.hero .lede { margin-top: 24px; max-width: 30em; font-size: clamp(19px, 2.2vw, 23px); line-height: 1.4; }
-.hero .lede strong { font-weight: 700; white-space: nowrap; }
-.hero .next { margin-top: 22px; font-size: clamp(18px, 2.1vw, 21px); font-weight: 700; }
-.nw { white-space: nowrap; }
-.scene { display: block; width: 100%; height: auto; }
-
-/* Sections: pixel label in the gutter, content beside it, the flyer's heavy rule between */
-.section { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px 40px; margin-top: var(--gap); }
-#s-details { margin-top: calc(var(--gap) + var(--o-details)); }
-#s-how { margin-top: calc(var(--gap) + var(--o-how)); }
-#s-who { margin-top: calc(var(--gap) + var(--o-who)); }
-.body { padding-bottom: calc(var(--gap) + var(--o-body-b)); }
-.section h2 { font: 400 15px/1.6 var(--pixel); letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple); }
-
-.details { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 32px; align-items: center; }
-.facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 9px 0; }
-.facts > div[hidden] { display: none; }
-.facts > div:first-child { padding-top: 0; }
-.facts > div:last-child { padding-bottom: 0; }
-.facts dt { font: 400 14px/1.6 var(--pixel); letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple); }
-.facts dd { font-weight: 700; }
-.qr { display: block; width: 168px; height: 168px; }
-
-.closing { margin-top: calc(var(--gap) + var(--o-closing)); text-align: center; font-weight: 700; font-size: clamp(34px, 6vw, 68px); line-height: 1; letter-spacing: -0.034em; text-wrap: balance; }
-.closing .b { color: var(--purple); }
-.closing .g { color: var(--teal-ink); }
-
-.steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 18px; align-items: start; padding: 12px 0; }
-.steps li:first-child { padding-top: 0; }
-.steps li:last-child { padding-bottom: 0; }
-.steps .n { width: 40px; height: 40px; display: grid; place-items: center; background: var(--orange); font: 400 20px/1 var(--pixel); }
-.steps p { max-width: 34em; padding-top: 5px; }
-
-.who { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px 32px; }
-.who li { display: flex; align-items: baseline; gap: 12px; }
-.who li::before { content: ""; flex: 0 0 auto; width: 9px; height: 9px; background: var(--purple); transform: translateY(-1px); }
-.who .all { grid-column: 1 / -1; justify-self: start; margin-top: 18px; padding: 12px 26px 13px; border: 5px solid var(--ink); font-weight: 700; font-size: clamp(22px, 3.2vw, 30px); line-height: 1; }
-.who .all::before { display: none; }
-
-/* Register: orange jam */
-.register { background: var(--orange); }
-.register .section { margin-top: 0; padding: calc(var(--gap) + var(--o-reg-t)) 0 calc(var(--gap) + var(--o-reg-b)); }
-.register .section h2 { color: var(--ink); }
-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
-form > * { grid-column: 1 / -1; }
-form > .half { grid-column: auto; }
-.by-email a { font-weight: 700; }
-.field { display: grid; gap: 6px; align-content: start; }
-label { font-weight: 700; }
-.hint { font-size: 15px; font-weight: 400; }
-input, textarea { width: 100%; min-height: 50px; padding: 11px 14px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 0; font: 500 18px/1.4 var(--text); }
-textarea { display: block; min-height: 50px; height: 50px; resize: vertical; }
-input:focus-visible, textarea:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
-input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0 2px var(--error); }
-.err { justify-self: start; padding: 2px 8px; background: var(--paper); color: var(--error); font-size: 15px; font-weight: 700; }
-.err:empty { display: none; }
-.status { padding: 14px 16px; background: var(--paper); border: 2px solid var(--ink); font-weight: 700; }
-.status[hidden] { display: none; }
-.status.ok { background: var(--ink); color: var(--paper); }
-.fine { font-size: 15px; }
-.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-.foot { background: var(--aqua); color: var(--ink); font-size: 15px; }
-.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 31px; padding-bottom: 35px; }
-
-@media (max-width: 820px) {
-  body { font-size: 17px; }
-  :root { --gap: 44px; --o-hero-t: 2px; --o-hero-b: 2px; --o-details: -1px; --o-closing: -2px; --o-how: -1px; --o-who: -5px; --o-body-b: 6px; --o-reg-t: -1px; --o-reg-b: 4px; }
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 38px; }
-  .scene { max-width: 460px; margin: 0 auto; }
-  .section { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .details { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  form { grid-template-columns: minmax(0, 1fr); }
-  .qr { width: 148px; height: 148px; }
-  .facts > div { grid-template-columns: 84px minmax(0, 1fr); }
-  .who .all { padding-left: 16px; padding-right: 16px; font-size: clamp(16px, 5.3vw, 26px); }
-  .wordmark { width: 158px; }
-  .top .wrap { height: 60px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .btn { transition: background-color 120ms ease-out, color 120ms ease-out, transform 120ms ease-out; }
-  .blink { animation: blink 1.6s steps(1, end) infinite; }
-  @keyframes blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.25; } }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.torn{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:34px;z-index:2;filter:drop-shadow(0 -6px 3px rgb(20 5 40/.25))}
+.words{position:relative;z-index:3}.night{background:var(--sky);color:#fff}.night em{color:#FFA24A}.night h1{max-width:9em}.night .lede{max-width:24.5em;margin-top:20px}.next{margin-top:14px;font-weight:700}
+.room{background:var(--deep);color:#fff}.desk{background:var(--paper) url(art/violet-paper.jpg);color:#fff}
+.who{display:grid;gap:8px 48px;grid-template-columns:repeat(3,auto);justify-content:start;font-weight:700}
+.steps{display:grid;gap:28px}.steps .n{display:grid;place-items:center;width:104px;height:104px;font-weight:700;font-size:var(--big);line-height:1;color:var(--ink);background:var(--grain),var(--orange);clip-path:polygon(3% 8%,38% 0,97% 5%,100% 52%,94% 97%,48% 100%,5% 94%,0 45%)}
+.steps li:nth-child(2) .n{background:var(--grain),var(--aqua)}.steps li:nth-child(3) .n{background:var(--grain),#FBF4E6}.steps p{margin-top:16px}
+.cam,.flat{width:100%}.pieces,.cue,.shade{display:none}
+.s-details{background:var(--grain),#fff}.s-close{background:var(--grain),#fff}.s-close>.wrap{padding-top:0}.facts dt{color:var(--purple)}.qr{padding:0;width:280px}.closing span{display:inline-block}
+.s-reg{background:var(--grain),var(--orange)}
+.anim .top{height:76px}
+.anim .story{height:690vh}
+.anim .stage{position:sticky;top:76px;height:calc(100vh - 76px);height:calc(100svh - 76px);overflow:hidden;background:var(--sky)}
+.anim .scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}.anim .night{visibility:visible}
+.anim .cam{position:absolute;left:0;top:0;width:1536px;height:1024px;max-width:none;transform-origin:0 0;will-change:transform}
+.anim .night .words{padding-top:44px}.anim .night::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,rgb(40 28 92/.85),transparent 48%);opacity:var(--t,1)}
+.anim .cue{display:block;position:absolute;z-index:3;left:50%;bottom:26px;width:44px;margin-left:-22px;animation:cue 1.8s ease-in-out infinite}@keyframes cue{50%{transform:translateY(10px)}}
+.anim .shade{display:block;position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,rgb(38 9 82/.86) 58%,rgb(38 9 82/.96));z-index:2}
+.anim .room .words{position:absolute;left:0;right:0;bottom:0;margin:0 auto;padding-bottom:44px}.anim .room h2{margin-bottom:22px}
+.anim .who li{opacity:.62;transition:opacity .35s,color .35s,transform .45s cubic-bezier(.2,.9,.3,1.3);transform-origin:0 50%}.anim .who li.on{opacity:1;color:var(--aqua);transform:translateX(8px)}
+.anim .flat{display:none}.anim .pieces{display:block;position:absolute;inset:0}.anim .pc{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
+.anim .desk .words{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center}.anim .desk h2{margin-bottom:26px}
+.anim .steps{gap:0;width:min(20em,78vw)}.anim .steps li{grid-area:1/1;display:grid;justify-items:center;align-content:start;opacity:0}.anim .steps li p{min-height:4.35em}
+/* sections after the pinned story: they move once, when they arrive */
+.anim .rise,.anim .facts>div,.anim .qr,.anim .closing span,.anim form>*{transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .5s;transition-delay:calc(var(--i,0)*90ms)}
+.anim .off .rise,.anim .off .facts>div{transform:translateX(-60px);opacity:0}.anim .off .qr{transform:translateY(90px) rotate(14deg) scale(.86);opacity:0}
+.anim .closing span{transform-origin:50% 88%;transition-timing-function:cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--i,0)*230ms)}
+.anim .off .closing span:nth-child(1){transform:translateX(-120px);opacity:0}.anim .off .closing span:nth-child(2){transform:translateY(-90px) rotate(-8deg);opacity:0}.anim .off .closing span:nth-child(3){transform:scale(.2,0);opacity:0}
+.anim .s-reg.off form>*{transform:translateY(50px);opacity:0}
+.s-close{overflow-x:clip}
+@media(max-width:960px){.who{gap:4px 28px;grid-template-columns:repeat(2,auto)}.steps .n{width:74px;height:74px}.night .words{padding-top:32px}
+.anim .top{height:64px}.anim .stage{top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px)}
+.anim .night .words{padding-top:28px}.anim .night::before{background:linear-gradient(var(--sky) 24%,transparent 58%)}.night .lede{margin-top:12px}.next{margin-top:8px}
+.anim .room .words{padding-bottom:28px}.anim .room h2{margin-bottom:14px}.anim .desk h2{margin-bottom:18px}.qr{width:210px}}
+@media(max-width:560px){.who{grid-template-columns:auto}.anim .room .words{padding-bottom:22px}}
+@media(max-height:520px){.anim .who{grid-template-columns:repeat(3,auto)}.anim .room .words{padding-bottom:16px}.anim .room h2,.anim .desk h2{margin-bottom:10px}.anim .steps .n{width:56px;height:56px}.anim .steps p{margin-top:8px}.anim .night .words{padding-top:16px}.anim .cue{display:none}}
+@media(min-width:701px) and (max-width:1100px){.anim .steps{width:17em}}
+@media(max-width:560px){.anim .shade{height:80%}.anim .who li{opacity:.8}.anim .who li.on{opacity:1}}
+@media(max-height:520px) and (min-width:561px){.anim .night::before{background:linear-gradient(100deg,rgb(40 28 92/.95) 30%,transparent 62%)}}
+.play{position:fixed;left:50%;bottom:28px;translate:-50% 0;z-index:8;min-height:64px;padding:0 32px;box-shadow:0 6px 24px rgb(20 5 40/.45);white-space:nowrap}
+.play[hidden]{display:none}
+@media(min-width:961px){html:not(.anim) .night .words{position:absolute;inset:0;padding-top:44px}html:not(.anim) .night::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,rgb(40 28 92/.85),transparent 48%)}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="wordmark" href="#top" aria-label="SpoKreate home"><svg role="img" aria-label="SpoKreate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 6" shape-rendering="crispEdges"><path d="M1 0h4v1h-4zM18 0h2v1h-2zM21 0h2v1h-2zM40 0h2v1h-2zM0 1h2v1h-2zM6 1h4v1h-4zM13 1h3v1h-3zM18 1h4v1h-4zM24 1h3v1h-3zM29 1h3v1h-3zM35 1h4v1h-4zM40 1h3v1h-3zM45 1h3v1h-3zM1 2h3v1h-3zM6 2h2v1h-2zM9 2h2v1h-2zM12 2h2v1h-2zM15 2h2v1h-2zM18 2h3v1h-3zM24 2h2v1h-2zM28 2h5v1h-5zM34 2h2v1h-2zM37 2h2v1h-2zM40 2h2v1h-2zM44 2h5v1h-5zM3 3h2v1h-2zM6 3h2v1h-2zM9 3h2v1h-2zM12 3h2v1h-2zM15 3h2v1h-2zM18 3h4v1h-4zM24 3h2v1h-2zM28 3h2v1h-2zM34 3h2v1h-2zM37 3h2v1h-2zM40 3h2v1h-2zM44 3h2v1h-2zM0 4h4v1h-4zM6 4h4v1h-4zM13 4h3v1h-3zM18 4h2v1h-2zM21 4h2v1h-2zM24 4h2v1h-2zM29 4h4v1h-4zM35 4h4v1h-4zM41 4h2v1h-2zM45 4h4v1h-4zM6 5h2v1h-2z" fill="currentColor"/></svg></a>
-    <a class="btn small" href="#register">Register</a>
-  </div>
-</header>
-
+<header class="top"><div class="wrap"><a class="wordmark" href="#top" aria-label="SpoKreate home"><svg role="img" aria-label="SpoKreate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 6" shape-rendering="crispEdges"><path d="M1 0h4v1h-4zM18 0h2v1h-2zM21 0h2v1h-2zM40 0h2v1h-2zM0 1h2v1h-2zM6 1h4v1h-4zM13 1h3v1h-3zM18 1h4v1h-4zM24 1h3v1h-3zM29 1h3v1h-3zM35 1h4v1h-4zM40 1h3v1h-3zM45 1h3v1h-3zM1 2h3v1h-3zM6 2h2v1h-2zM9 2h2v1h-2zM12 2h2v1h-2zM15 2h2v1h-2zM18 2h3v1h-3zM24 2h2v1h-2zM28 2h5v1h-5zM34 2h2v1h-2zM37 2h2v1h-2zM40 2h2v1h-2zM44 2h5v1h-5zM3 3h2v1h-2zM6 3h2v1h-2zM9 3h2v1h-2zM12 3h2v1h-2zM15 3h2v1h-2zM18 3h4v1h-4zM24 3h2v1h-2zM28 3h2v1h-2zM34 3h2v1h-2zM37 3h2v1h-2zM40 3h2v1h-2zM44 3h2v1h-2zM0 4h4v1h-4zM6 4h4v1h-4zM13 4h3v1h-3zM18 4h2v1h-2zM21 4h2v1h-2zM24 4h2v1h-2zM29 4h4v1h-4zM35 4h4v1h-4zM41 4h2v1h-2zM45 4h4v1h-4zM6 5h2v1h-2z" fill="currentColor"/></svg></a><a class="btn small" href="#register">Register</a></div></header>
 <main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Work is where the <em>magic</em> happens.</h1>
-        <p class="lede">A twice-monthly meetup where Spokane’s <strong>digital creatives</strong> build together.</p>
-        <p class="next"><span id="next-hero">1st &amp; 3rd Tuesdays</span>, <span class="nw">6–8&nbsp;PM</span></p>
-      </div>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 70" shape-rendering="crispEdges" role="img" aria-label="Pixel art: four people building side by side at one table" class="scene"><path d="M66 1h1v1h-1zM64 2h5v1h-5zM66 3h1v1h-1zM62 4h4v1h-4zM64 5h1v1h-1zM43 9h1v1h-1zM49 9h1v1h-1zM41 10h11v1h-11zM44 11h1v1h-1zM48 11h1v1h-1zM44 12h2v1h-2zM22 13h1v1h-1zM34 13h1v1h-1zM46 13h1v1h-1zM20 14h4v1h-4zM33 14h4v1h-4zM22 15h4v1h-4zM31 15h4v1h-4zM23 16h1v1h-1zM25 16h1v1h-1zM33 16h1v1h-1zM23 17h4v1h-4zM30 17h1v1h-1zM25 18h7v1h-7zM26 19h1v1h-1zM30 19h1v1h-1zM26 20h4v1h-4zM7 27h1v1h-1zM13 27h1v1h-1zM5 28h11v1h-11zM8 29h1v1h-1zM12 29h1v1h-1zM8 30h2v1h-2zM10 31h1v1h-1z" fill="#4DE8DA"/><path d="M62 3h2v1h-2zM60 4h2v1h-2zM67 4h2v1h-2zM59 5h3v1h-3zM67 5h3v1h-3zM57 6h5v1h-5zM67 6h5v1h-5zM55 7h7v1h-7zM67 7h7v1h-7zM57 8h7v1h-7zM65 8h7v1h-7zM60 9h9v1h-9zM62 10h5v1h-5zM64 11h1v1h-1zM42 13h2v1h-2zM49 13h2v1h-2zM41 14h3v1h-3zM49 14h3v1h-3zM39 15h5v1h-5zM49 15h5v1h-5zM37 16h7v1h-7zM49 16h7v1h-7zM39 17h7v1h-7zM47 17h7v1h-7zM42 18h9v1h-9zM44 19h5v1h-5zM87 19h1v1h-1zM46 20h1v1h-1zM85 20h4v1h-4zM83 21h4v1h-4zM24 22h2v1h-2zM31 22h2v1h-2zM77 22h1v1h-1zM81 22h4v1h-4zM23 23h3v1h-3zM31 23h3v1h-3zM75 23h2v1h-2zM78 23h5v1h-5zM21 24h5v1h-5zM31 24h5v1h-5zM73 24h2v1h-2zM77 24h4v1h-4zM19 25h7v1h-7zM31 25h7v1h-7zM71 25h2v1h-2zM78 25h1v1h-1zM21 26h7v1h-7zM29 26h7v1h-7zM69 26h2v1h-2zM24 27h9v1h-9zM67 27h2v1h-2zM26 28h5v1h-5zM69 28h2v1h-2zM28 29h1v1h-1zM69 29h4v1h-4zM67 30h2v1h-2zM73 30h2v1h-2zM76 30h1v1h-1zM6 31h2v1h-2zM13 31h2v1h-2zM59 31h1v1h-1zM64 31h3v1h-3zM75 31h2v1h-2zM5 32h3v1h-3zM13 32h3v1h-3zM57 32h2v1h-2zM60 32h5v1h-5zM3 33h5v1h-5zM13 33h5v1h-5zM55 33h2v1h-2zM59 33h4v1h-4zM1 34h7v1h-7zM13 34h7v1h-7zM53 34h2v1h-2zM60 34h1v1h-1zM3 35h7v1h-7zM11 35h7v1h-7zM51 35h2v1h-2zM6 36h9v1h-9zM49 36h2v1h-2zM8 37h5v1h-5zM51 37h2v1h-2zM10 38h1v1h-1zM51 38h4v1h-4zM49 39h2v1h-2zM55 39h2v1h-2zM58 39h1v1h-1zM41 40h1v1h-1zM46 40h3v1h-3zM57 40h2v1h-2zM39 41h2v1h-2zM42 41h5v1h-5zM37 42h2v1h-2zM41 42h4v1h-4zM35 43h2v1h-2zM42 43h1v1h-1zM33 44h2v1h-2zM31 45h2v1h-2zM33 46h2v1h-2zM33 47h4v1h-4zM31 48h2v1h-2zM37 48h2v1h-2zM40 48h1v1h-1zM23 49h1v1h-1zM28 49h3v1h-3zM39 49h2v1h-2zM21 50h2v1h-2zM24 50h5v1h-5zM19 51h2v1h-2zM23 51h4v1h-4zM17 52h2v1h-2zM24 52h1v1h-1zM15 53h2v1h-2zM13 54h2v1h-2zM15 55h2v1h-2zM17 56h2v1h-2zM19 57h2v1h-2zM22 57h1v1h-1zM21 58h2v1h-2z" fill="#FFFFFF"/><path d="M64 3h2v1h-2zM62 5h2v1h-2zM62 6h2v1h-2zM62 7h2v1h-2zM41 11h3v1h-3zM46 11h2v1h-2zM43 12h1v1h-1zM46 12h2v1h-2zM44 13h2v1h-2zM44 14h2v1h-2zM20 15h2v1h-2zM44 15h2v1h-2zM20 16h3v1h-3zM31 16h2v1h-2zM44 16h2v1h-2zM22 17h1v1h-1zM31 17h2v1h-2zM23 18h2v1h-2zM23 19h3v1h-3zM28 19h2v1h-2zM26 21h2v1h-2zM26 22h2v1h-2zM26 23h2v1h-2zM26 24h2v1h-2zM26 25h2v1h-2zM84 25h1v1h-1zM82 26h3v1h-3zM82 27h3v1h-3zM82 28h1v1h-1zM5 29h3v1h-3zM10 29h2v1h-2zM7 30h1v1h-1zM10 30h2v1h-2zM8 31h2v1h-2zM8 32h2v1h-2zM8 33h2v1h-2zM8 34h2v1h-2zM66 34h1v1h-1zM64 35h3v1h-3zM64 36h3v1h-3zM64 37h1v1h-1zM48 43h1v1h-1zM46 44h3v1h-3zM46 45h3v1h-3zM46 46h1v1h-1zM30 52h1v1h-1zM28 53h3v1h-3zM28 54h3v1h-3zM28 55h1v1h-1z" fill="#00BFB0"/><path d="M67 3h2v1h-2zM66 4h1v1h-1zM65 5h2v1h-2zM64 6h3v1h-3zM64 7h3v1h-3zM64 8h1v1h-1zM45 11h1v1h-1zM49 11h3v1h-3zM48 12h2v1h-2zM47 13h2v1h-2zM46 14h3v1h-3zM35 15h2v1h-2zM46 15h3v1h-3zM24 16h1v1h-1zM34 16h3v1h-3zM46 16h3v1h-3zM33 17h2v1h-2zM46 17h1v1h-1zM32 18h2v1h-2zM27 19h1v1h-1zM31 19h3v1h-3zM30 20h1v1h-1zM28 21h3v1h-3zM28 22h3v1h-3zM28 23h3v1h-3zM28 24h3v1h-3zM28 25h3v1h-3zM28 26h1v1h-1zM9 29h1v1h-1zM13 29h3v1h-3zM12 30h2v1h-2zM11 31h2v1h-2zM10 32h3v1h-3zM10 33h3v1h-3zM10 34h3v1h-3zM10 35h1v1h-1z" fill="#008F85"/><path d="M55 8h2v1h-2zM55 9h5v1h-5zM55 10h7v1h-7zM55 11h9v1h-9zM55 12h9v1h-9zM55 13h9v1h-9zM55 14h9v1h-9zM55 15h9v1h-9zM57 16h7v1h-7zM37 17h2v1h-2zM60 17h4v1h-4zM37 18h5v1h-5zM62 18h2v1h-2zM37 19h7v1h-7zM37 20h9v1h-9zM37 21h9v1h-9zM37 22h9v1h-9zM37 23h9v1h-9zM37 24h9v1h-9zM39 25h7v1h-7zM77 25h1v1h-1zM19 26h2v1h-2zM42 26h4v1h-4zM77 26h1v1h-1zM19 27h5v1h-5zM44 27h2v1h-2zM77 27h1v1h-1zM19 28h7v1h-7zM67 28h2v1h-2zM77 28h1v1h-1zM19 29h9v1h-9zM77 29h1v1h-1zM19 30h9v1h-9zM71 30h2v1h-2zM77 30h1v1h-1zM19 31h9v1h-9zM73 31h2v1h-2zM77 31h1v1h-1zM19 32h9v1h-9zM75 32h3v1h-3zM19 33h9v1h-9zM77 33h1v1h-1zM21 34h7v1h-7zM59 34h1v1h-1zM1 35h2v1h-2zM24 35h4v1h-4zM59 35h1v1h-1zM1 36h5v1h-5zM26 36h2v1h-2zM59 36h1v1h-1zM1 37h7v1h-7zM49 37h2v1h-2zM59 37h1v1h-1zM1 38h9v1h-9zM59 38h1v1h-1zM1 39h9v1h-9zM53 39h2v1h-2zM59 39h1v1h-1zM1 40h9v1h-9zM55 40h2v1h-2zM59 40h1v1h-1zM1 41h9v1h-9zM57 41h3v1h-3zM1 42h9v1h-9zM59 42h1v1h-1zM3 43h7v1h-7zM41 43h1v1h-1zM6 44h4v1h-4zM41 44h1v1h-1zM8 45h2v1h-2zM41 45h1v1h-1zM31 46h2v1h-2zM41 46h1v1h-1zM41 47h1v1h-1zM35 48h2v1h-2zM41 48h1v1h-1zM37 49h2v1h-2zM41 49h1v1h-1zM39 50h3v1h-3zM41 51h1v1h-1zM23 52h1v1h-1zM23 53h1v1h-1zM23 54h1v1h-1zM13 55h2v1h-2zM23 55h1v1h-1zM15 56h2v1h-2zM23 56h1v1h-1zM17 57h2v1h-2zM23 57h1v1h-1zM19 58h2v1h-2zM23 58h1v1h-1zM21 59h3v1h-3zM23 60h1v1h-1z" fill="#F3EEFB"/><path d="M72 8h2v1h-2zM69 9h5v1h-5zM67 10h4v1h-4zM72 10h2v1h-2zM65 11h5v1h-5zM72 11h2v1h-2zM64 12h3v1h-3zM68 12h2v1h-2zM72 12h2v1h-2zM64 13h2v1h-2zM68 13h2v1h-2zM72 13h2v1h-2zM64 14h2v1h-2zM68 14h6v1h-6zM64 15h2v1h-2zM68 15h6v1h-6zM64 16h8v1h-8zM54 17h2v1h-2zM64 17h5v1h-5zM51 18h5v1h-5zM64 18h3v1h-3zM49 19h4v1h-4zM54 19h2v1h-2zM64 19h1v1h-1zM47 20h5v1h-5zM54 20h2v1h-2zM46 21h3v1h-3zM50 21h2v1h-2zM54 21h2v1h-2zM87 21h2v1h-2zM46 22h2v1h-2zM50 22h2v1h-2zM54 22h2v1h-2zM85 22h4v1h-4zM46 23h2v1h-2zM50 23h6v1h-6zM77 23h1v1h-1zM83 23h6v1h-6zM46 24h2v1h-2zM50 24h6v1h-6zM75 24h2v1h-2zM81 24h8v1h-8zM46 25h2v1h-2zM49 25h5v1h-5zM73 25h4v1h-4zM79 25h5v1h-5zM85 25h4v1h-4zM36 26h2v1h-2zM46 26h5v1h-5zM71 26h6v1h-6zM78 26h4v1h-4zM85 26h4v1h-4zM33 27h5v1h-5zM46 27h3v1h-3zM69 27h8v1h-8zM78 27h4v1h-4zM85 27h4v1h-4zM31 28h4v1h-4zM36 28h2v1h-2zM46 28h1v1h-1zM71 28h6v1h-6zM78 28h4v1h-4zM83 28h6v1h-6zM29 29h5v1h-5zM36 29h2v1h-2zM73 29h4v1h-4zM78 29h11v1h-11zM28 30h3v1h-3zM32 30h2v1h-2zM36 30h2v1h-2zM69 30h2v1h-2zM75 30h1v1h-1zM78 30h8v1h-8zM28 31h2v1h-2zM32 31h2v1h-2zM36 31h2v1h-2zM67 31h4v1h-4zM78 31h6v1h-6zM28 32h2v1h-2zM32 32h2v1h-2zM35 32h3v1h-3zM59 32h1v1h-1zM65 32h6v1h-6zM78 32h3v1h-3zM28 33h2v1h-2zM32 33h6v1h-6zM57 33h2v1h-2zM63 33h8v1h-8zM78 33h1v1h-1zM28 34h2v1h-2zM31 34h5v1h-5zM55 34h4v1h-4zM61 34h5v1h-5zM67 34h4v1h-4zM18 35h2v1h-2zM28 35h5v1h-5zM53 35h6v1h-6zM60 35h4v1h-4zM67 35h4v1h-4zM15 36h5v1h-5zM28 36h3v1h-3zM51 36h8v1h-8zM60 36h4v1h-4zM67 36h4v1h-4zM13 37h4v1h-4zM18 37h2v1h-2zM28 37h1v1h-1zM53 37h6v1h-6zM60 37h4v1h-4zM65 37h6v1h-6zM11 38h5v1h-5zM18 38h2v1h-2zM55 38h4v1h-4zM60 38h11v1h-11zM10 39h3v1h-3zM14 39h2v1h-2zM18 39h2v1h-2zM51 39h2v1h-2zM57 39h1v1h-1zM60 39h8v1h-8zM10 40h2v1h-2zM14 40h2v1h-2zM18 40h2v1h-2zM49 40h4v1h-4zM60 40h6v1h-6zM10 41h2v1h-2zM14 41h2v1h-2zM17 41h3v1h-3zM41 41h1v1h-1zM47 41h6v1h-6zM60 41h3v1h-3zM10 42h2v1h-2zM14 42h6v1h-6zM39 42h2v1h-2zM45 42h8v1h-8zM60 42h1v1h-1zM10 43h2v1h-2zM13 43h5v1h-5zM37 43h4v1h-4zM43 43h5v1h-5zM49 43h4v1h-4zM10 44h5v1h-5zM35 44h6v1h-6zM42 44h4v1h-4zM49 44h4v1h-4zM10 45h3v1h-3zM33 45h8v1h-8zM42 45h4v1h-4zM49 45h4v1h-4zM10 46h1v1h-1zM35 46h6v1h-6zM42 46h4v1h-4zM47 46h6v1h-6zM37 47h4v1h-4zM42 47h11v1h-11zM33 48h2v1h-2zM39 48h1v1h-1zM42 48h8v1h-8zM31 49h4v1h-4zM42 49h6v1h-6zM23 50h1v1h-1zM29 50h6v1h-6zM42 50h3v1h-3zM21 51h2v1h-2zM27 51h8v1h-8zM42 51h1v1h-1zM19 52h4v1h-4zM25 52h5v1h-5zM31 52h4v1h-4zM17 53h6v1h-6zM24 53h4v1h-4zM31 53h4v1h-4zM15 54h8v1h-8zM24 54h4v1h-4zM31 54h4v1h-4zM17 55h6v1h-6zM24 55h4v1h-4zM29 55h6v1h-6zM19 56h4v1h-4zM24 56h11v1h-11zM21 57h1v1h-1zM24 57h8v1h-8zM24 58h6v1h-6zM24 59h3v1h-3zM24 60h1v1h-1z" fill="#CFC3E8"/><path d="M71 10h1v1h-1zM70 11h2v1h-2zM67 12h1v1h-1zM70 12h2v1h-2zM66 13h2v1h-2zM70 13h2v1h-2zM66 14h2v1h-2zM66 15h2v1h-2zM53 19h1v1h-1zM52 20h2v1h-2zM49 21h1v1h-1zM52 21h2v1h-2zM48 22h2v1h-2zM52 22h2v1h-2zM48 23h2v1h-2zM48 24h2v1h-2zM48 25h1v1h-1zM35 28h1v1h-1zM34 29h2v1h-2zM92 29h2v1h-2zM31 30h1v1h-1zM34 30h2v1h-2zM90 30h4v1h-4zM30 31h2v1h-2zM34 31h2v1h-2zM88 31h6v1h-6zM30 32h2v1h-2zM34 32h1v1h-1zM86 32h8v1h-8zM30 33h2v1h-2zM84 33h10v1h-10zM30 34h1v1h-1zM82 34h10v1h-10zM80 35h10v1h-10zM78 36h10v1h-10zM17 37h1v1h-1zM76 37h10v1h-10zM16 38h2v1h-2zM74 38h10v1h-10zM13 39h1v1h-1zM16 39h2v1h-2zM72 39h10v1h-10zM12 40h2v1h-2zM16 40h2v1h-2zM70 40h10v1h-10zM12 41h2v1h-2zM16 41h1v1h-1zM68 41h10v1h-10zM12 42h2v1h-2zM66 42h10v1h-10zM12 43h1v1h-1zM64 43h10v1h-10zM62 44h10v1h-10zM60 45h10v1h-10zM57 46h11v1h-11zM55 47h11v1h-11zM53 48h11v1h-11zM51 49h11v1h-11zM49 50h11v1h-11zM47 51h10v1h-10zM45 52h10v1h-10zM43 53h10v1h-10zM41 54h10v1h-10zM39 55h10v1h-10zM37 56h10v1h-10zM35 57h10v1h-10zM33 58h10v1h-10zM31 59h10v1h-10zM29 60h10v1h-10zM27 61h10v1h-10zM25 62h10v1h-10zM23 63h10v1h-10zM22 64h9v1h-9zM22 65h7v1h-7zM22 66h5v1h-5zM22 67h3v1h-3zM22 68h1v1h-1z" fill="#140D22"/><path d="M72 16h1v1h-1zM69 17h4v1h-4zM67 18h5v1h-5zM65 19h5v1h-5zM64 20h6v1h-6zM64 21h1v1h-1zM66 21h4v1h-4zM68 22h4v1h-4zM78 22h1v1h-1zM70 23h2v1h-2zM64 25h1v1h-1zM70 25h1v1h-1zM64 26h2v1h-2zM36 34h1v1h-1zM33 35h4v1h-4zM31 36h5v1h-5zM29 37h5v1h-5zM28 38h6v1h-6zM28 39h1v1h-1zM30 39h4v1h-4zM32 40h4v1h-4zM42 40h1v1h-1zM34 41h3v1h-3zM28 43h1v1h-1zM34 43h1v1h-1zM28 44h3v1h-3zM28 45h1v1h-1z" fill="#430A96"/><path d="M57 17h2v1h-2zM57 18h5v1h-5zM57 19h7v1h-7zM57 20h7v1h-7zM70 20h2v1h-2zM57 21h7v1h-7zM70 21h4v1h-4zM57 22h6v1h-6zM72 22h4v1h-4zM57 23h8v1h-8zM74 23h1v1h-1zM57 24h10v1h-10zM57 25h7v1h-7zM65 25h4v1h-4zM59 26h5v1h-5zM67 26h2v1h-2zM62 27h2v1h-2zM21 35h2v1h-2zM21 36h5v1h-5zM21 37h7v1h-7zM21 38h7v1h-7zM34 38h2v1h-2zM21 39h7v1h-7zM34 39h4v1h-4zM21 40h6v1h-6zM36 40h4v1h-4zM21 41h8v1h-8zM38 41h1v1h-1zM21 42h10v1h-10zM21 43h7v1h-7zM29 43h4v1h-4zM23 44h5v1h-5zM31 44h2v1h-2zM26 45h2v1h-2z" fill="#5B12C2"/><path d="M59 17h1v1h-1zM72 18h1v1h-1zM70 19h5v1h-5zM72 20h5v1h-5zM65 21h1v1h-1zM74 21h5v1h-5zM63 22h5v1h-5zM76 22h1v1h-1zM65 23h5v1h-5zM67 24h5v1h-5zM69 25h1v1h-1zM23 35h1v1h-1zM36 36h1v1h-1zM34 37h5v1h-5zM36 38h5v1h-5zM29 39h1v1h-1zM38 39h5v1h-5zM27 40h5v1h-5zM40 40h1v1h-1zM29 41h5v1h-5zM31 42h5v1h-5zM33 43h1v1h-1z" fill="#8A45F0"/><path d="M78 20h1v1h-1zM79 21h2v1h-2zM79 22h2v1h-2zM72 23h2v1h-2zM72 24h1v1h-1zM66 26h1v1h-1zM89 26h1v1h-1zM64 27h3v1h-3zM89 27h3v1h-3zM62 28h5v1h-5zM89 28h5v1h-5zM60 29h9v1h-9zM89 29h3v1h-3zM61 30h6v1h-6zM86 30h4v1h-4zM61 31h3v1h-3zM71 31h2v1h-2zM84 31h4v1h-4zM54 32h2v1h-2zM71 32h4v1h-4zM81 32h5v1h-5zM54 33h1v1h-1zM71 33h6v1h-6zM79 33h5v1h-5zM71 34h11v1h-11zM48 35h1v1h-1zM71 35h9v1h-9zM46 36h3v1h-3zM71 36h7v1h-7zM44 37h5v1h-5zM71 37h5v1h-5zM43 38h8v1h-8zM71 38h3v1h-3zM43 39h6v1h-6zM68 39h4v1h-4zM43 40h3v1h-3zM53 40h2v1h-2zM66 40h4v1h-4zM37 41h1v1h-1zM53 41h4v1h-4zM63 41h5v1h-5zM36 42h1v1h-1zM53 42h6v1h-6zM61 42h5v1h-5zM53 43h11v1h-11zM53 44h9v1h-9zM29 45h2v1h-2zM53 45h7v1h-7zM27 46h4v1h-4zM53 46h4v1h-4zM25 47h8v1h-8zM53 47h2v1h-2zM25 48h6v1h-6zM50 48h3v1h-3zM25 49h3v1h-3zM35 49h2v1h-2zM48 49h3v1h-3zM19 50h1v1h-1zM35 50h4v1h-4zM45 50h4v1h-4zM18 51h1v1h-1zM35 51h6v1h-6zM43 51h4v1h-4zM35 52h10v1h-10zM35 53h8v1h-8zM11 54h2v1h-2zM35 54h6v1h-6zM9 55h4v1h-4zM35 55h4v1h-4zM7 56h8v1h-8zM35 56h2v1h-2zM9 57h8v1h-8zM32 57h3v1h-3zM11 58h8v1h-8zM30 58h3v1h-3zM13 59h8v1h-8zM27 59h4v1h-4zM16 60h7v1h-7zM25 60h4v1h-4zM18 61h9v1h-9zM20 62h5v1h-5zM22 63h1v1h-1z" fill="#32264D"/><path d="M54 25h1v1h-1zM51 26h4v1h-4zM49 27h5v1h-5zM47 28h5v1h-5zM46 29h6v1h-6zM46 30h1v1h-1zM48 30h4v1h-4zM50 31h4v1h-4zM60 31h1v1h-1zM52 32h2v1h-2zM46 34h1v1h-1zM52 34h1v1h-1zM46 35h2v1h-2zM18 43h1v1h-1zM15 44h4v1h-4zM13 45h5v1h-5zM11 46h5v1h-5zM10 47h6v1h-6zM10 48h1v1h-1zM12 48h4v1h-4zM14 49h4v1h-4zM24 49h1v1h-1zM16 50h3v1h-3zM10 52h1v1h-1zM16 52h1v1h-1zM10 53h3v1h-3zM10 54h1v1h-1z" fill="#B84A00"/><path d="M55 25h2v1h-2zM57 26h2v1h-2zM59 27h3v1h-3zM61 28h1v1h-1zM37 34h2v1h-2zM39 35h2v1h-2zM41 36h3v1h-3zM43 37h1v1h-1zM19 43h2v1h-2zM21 44h2v1h-2zM23 45h3v1h-3zM25 46h2v1h-2zM1 52h2v1h-2zM3 53h2v1h-2zM5 54h3v1h-3zM7 55h2v1h-2z" fill="#4A3A72"/><path d="M39 26h2v1h-2zM39 27h5v1h-5zM39 28h7v1h-7zM39 29h7v1h-7zM52 29h2v1h-2zM39 30h7v1h-7zM52 30h4v1h-4zM39 31h6v1h-6zM54 31h4v1h-4zM39 32h8v1h-8zM56 32h1v1h-1zM39 33h10v1h-10zM39 34h7v1h-7zM47 34h4v1h-4zM41 35h5v1h-5zM49 35h2v1h-2zM44 36h2v1h-2zM3 44h2v1h-2zM3 45h5v1h-5zM3 46h7v1h-7zM3 47h7v1h-7zM16 47h2v1h-2zM3 48h7v1h-7zM16 48h4v1h-4zM3 49h6v1h-6zM18 49h4v1h-4zM3 50h8v1h-8zM20 50h1v1h-1zM3 51h10v1h-10zM3 52h7v1h-7zM11 52h4v1h-4zM5 53h5v1h-5zM13 53h2v1h-2zM8 54h2v1h-2z" fill="#E65F00"/><path d="M41 26h1v1h-1zM54 27h1v1h-1zM52 28h5v1h-5zM54 29h5v1h-5zM47 30h1v1h-1zM56 30h5v1h-5zM45 31h5v1h-5zM58 31h1v1h-1zM47 32h5v1h-5zM49 33h5v1h-5zM51 34h1v1h-1zM5 44h1v1h-1zM18 45h1v1h-1zM16 46h5v1h-5zM18 47h5v1h-5zM11 48h1v1h-1zM20 48h5v1h-5zM9 49h5v1h-5zM22 49h1v1h-1zM11 50h5v1h-5zM13 51h5v1h-5zM15 52h1v1h-1z" fill="#FFB870"/><path d="M55 26h2v1h-2zM55 27h4v1h-4zM57 28h4v1h-4zM59 29h1v1h-1zM37 35h2v1h-2zM37 36h4v1h-4zM39 37h4v1h-4zM41 38h2v1h-2zM19 44h2v1h-2zM19 45h4v1h-4zM21 46h4v1h-4zM23 47h2v1h-2zM1 53h2v1h-2zM1 54h4v1h-4zM3 55h4v1h-4zM5 56h2v1h-2z" fill="#33264F"/><path d="M7 57h2v1h-2zM7 58h4v1h-4zM7 59h6v1h-6zM7 60h9v1h-9zM7 61h11v1h-11zM9 62h11v1h-11zM11 63h11v1h-11zM13 64h9v1h-9zM16 65h6v1h-6zM18 66h4v1h-4zM20 67h2v1h-2z" fill="#1D1430"/></svg>
-    </div>
-  </section>
-
-  <div class="wrap body">
-    <section class="section" id="s-details" aria-labelledby="h-details">
-      <h2 id="h-details">Details</h2>
-      <div class="details">
-        <dl class="facts">
+<div class="story"><div class="stage">
+<section class="scene night"><img class="cam" src="art/spokane-night.jpg" width="1536" height="1024" alt="A brick building at night beside the falls, its lit windows full of people making things together">
+<div class="wrap words"><h1>Work is where the <em>magic</em> happens.</h1><p class="lede">A twice-monthly meetup where Spokane’s <strong>digital creatives</strong> build together.</p><p class="next"><span id="next-hero">1st &amp; 3rd Tuesdays</span>, <span class="nw">6–8&nbsp;PM</span></p></div>
+<button class="btn play" type="button" hidden>Play animation</button>
+<svg class="cue" viewBox="0 0 48 28" aria-hidden="true"><path d="M5 5l19 18L43 5" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></section>
+<section class="scene room"><img class="cam" src="art/painted-table.jpg" width="1536" height="1024" alt="Seven people making things together around one long table: drawing, playing a keyboard, showing a game on a laptop, telling a story and pouring coffee, with a dog asleep underneath">
+<div class="shade"></div><div class="wrap words"><h2>Who it’s for</h2><ul class="who">
+<li>Artists &amp; designers</li>
+<li>Music producers</li>
+<li>Game designers</li>
+<li>Software developers</li>
+<li>Entrepreneurs</li>
+<li>Writers</li></ul></div></section>
+<section class="scene desk"><img class="flat" loading="lazy" src="art/paper-hands.jpg" width="1536" height="1024" alt="Many hands around a table making a comic, music, a board game, code and notes"><div class="pieces" aria-hidden="true">
+<img class="pc" data-k="comic" src="art/piece-comic.webp" width="483" height="416" alt="">
+<img class="pc" data-k="synth" src="art/piece-synth.webp" width="610" height="309" alt="">
+<img class="pc" data-k="laptop" src="art/piece-laptop.webp" width="559" height="422" alt="">
+<img class="pc" data-k="cup" src="art/piece-cup.webp" width="230" height="269" alt="">
+<img class="pc" data-k="notes" src="art/piece-notes.webp" width="325" height="533" alt="">
+<img class="pc" data-k="game" src="art/piece-game.webp" width="694" height="382" alt="">
+<img class="pc" data-k="craft" src="art/piece-craft.webp" width="817" height="535" alt="">
+<img class="pc" data-k="plate" src="art/piece-plate.webp" width="216" height="218" alt="">
+<img class="pc" data-k="ink" src="art/piece-ink.webp" width="99" height="104" alt="">
+<img class="pc" data-k="s1" src="art/piece-s1.webp" width="73" height="165" alt="">
+<img class="pc" data-k="s2" src="art/piece-s2.webp" width="115" height="106" alt="">
+<img class="pc" data-k="s3" src="art/piece-s3.webp" width="106" height="102" alt="">
+<img class="pc" data-k="s4" src="art/piece-s4.webp" width="91" height="105" alt="">
+<img class="pc" data-k="s5" src="art/piece-s5.webp" width="77" height="116" alt="">
+<img class="pc" data-k="s6" src="art/piece-s6.webp" width="114" height="89" alt="">
+<img class="pc" data-k="s7" src="art/piece-s7.webp" width="104" height="116" alt="">
+<img class="pc" data-k="s8" src="art/piece-s8.webp" width="77" height="89" alt="">
+<img class="pc" data-k="s9" src="art/piece-s9.webp" width="103" height="90" alt="">
+<img class="pc" data-k="s10" src="art/piece-s10.webp" width="71" height="71" alt="">
+<img class="pc" data-k="s11" src="art/piece-s11.webp" width="77" height="68" alt=""></div>
+<div class="wrap words"><h2>How it works</h2><ol class="steps">
+<li><span class="n">1</span><p>Bring a goal you’re working toward.</p></li>
+<li><span class="n">2</span><p>Work on it alongside other digital creatives.</p></li>
+<li><span class="n">3</span><p>Share your progress at the end, then plan your milestones and set deadlines with the group.</p></li></ol></div></section>
+</div></div>
+<section class="s-details"><svg class="torn" viewBox="0 0 1600 44" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 44L0 10.6 17 7.0 44 0.9 64 22.8 74 15.8 96 1.4 113 17.3 132 20.9 144 6.2 155 13.9 184 15.7 209 10.0 234 6.2 249 17.2 273 12.3 284 6.0 297 9.6 323 4.7 351 21.5 361 10.0 380 0.2 398 25.6 410 15.3 421 14.8 449 5.5 458 4.0 478 4.1 489 15.0 518 11.0 535 18.4 546 17.6 559 16.8 588 2.9 608 15.9 620 10.3 650 24.1 662 19.3 691 5.8 713 5.0 729 15.4 751 19.6 762 7.5 789 13.1 807 9.5 837 17.3 846 21.4 862 13.2 876 10.8 892 5.2 914 5.4 939 4.1 965 22.8 984 16.3 998 16.8 1016 7.7 1045 9.9 1062 22.3 1079 17.4 1092 22.4 1106 2.0 1136 7.0 1164 26.4 1186 1.7 1196 8.0 1214 16.5 1243 7.8 1255 17.4 1267 5.6 1287 16.7 1298 14.5 1322 21.1 1339 21.0 1351 18.1 1376 24.0 1396 6.1 1406 15.3 1418 17.6 1429 18.7 1443 0.0 1456 11.0 1476 8.8 1489 10.9 1518 12.5 1547 0.1 1576 20.5 1597 16.1 L1600 12V44z" fill="#F6EEDF"/><path d="M0 44L0 17.1 17 9.3 44 6.2 64 27.6 74 19.3 96 7.0 113 22.9 132 23.4 144 11.7 155 18.2 184 20.2 209 15.2 234 8.4 249 22.2 273 16.1 284 12.4 297 12.7 323 10.8 351 27.1 361 15.1 380 6.6 398 27.8 410 20.3 421 19.9 449 10.9 458 8.0 478 6.4 489 17.9 518 16.1 535 21.3 546 19.9 559 20.6 588 7.3 608 20.6 620 12.4 650 30.0 662 22.9 691 11.7 713 7.0 729 22.2 751 24.6 762 14.3 789 20.0 807 15.7 837 19.8 846 25.2 862 16.4 876 16.7 892 8.1 914 8.5 939 6.6 965 25.4 984 23.0 998 23.7 1016 11.5 1045 15.6 1062 26.6 1079 22.0 1092 26.2 1106 7.2 1136 10.1 1164 29.7 1186 6.3 1196 11.0 1214 20.7 1243 14.5 1255 19.5 1267 8.1 1287 22.7 1298 16.8 1322 24.3 1339 27.3 1351 23.2 1376 27.1 1396 8.4 1406 18.7 1418 21.1 1429 24.7 1443 6.3 1456 17.0 1476 15.3 1489 17.6 1518 18.9 1547 6.7 1576 27.3 1597 18.6 L1600 18V44z" fill="#FFFFFF"/></svg><div class="wrap"><div><h2 class="rise">Details</h2><dl class="facts">
           <div><dt>When</dt><dd>1st &amp; 3rd Tuesdays, <span class="nw">6–8 PM</span></dd></div>
           <div id="next-row" hidden><dt>Next</dt><dd id="next-date"></dd></div>
           <div><dt>Where</dt><dd>Spokane. The location is announced via email or text message.</dd></div>
           <div><dt>Cost</dt><dd>Free</dd></div>
-        </dl>
-        <img class="qr" src="spokreate-qr.png" width="720" height="720" alt="SpoKreate QR code, with the logo of a person at a laptop with a plant growing from their head. It opens spokreate.com.">
-      </div>
-    </section>
-
-    <p class="closing">Come, <span class="b">Build,</span> <span class="g">Grow.</span></p>
-
-    <section class="section" id="s-how" aria-labelledby="h-how">
-      <h2 id="h-how">How it works</h2>
-      <ol class="steps">
-        <li><span class="n">1</span><p>Bring a goal you’re working toward.</p></li>
-        <li><span class="n">2</span><p>Work on it alongside other digital creatives.</p></li>
-        <li><span class="n">3</span><p>Share your progress at the end, then plan your milestones and set deadlines with the group.</p></li>
-      </ol>
-    </section>
-
-    <section class="section" id="s-who" aria-labelledby="h-who">
-      <h2 id="h-who">Who it’s for</h2>
-      <ul class="who">
-        <li>Artists &amp; designers</li>
-        <li>Game designers</li>
-        <li>Writers</li>
-        <li>Software developers</li>
-        <li>Music producers</li>
-        <li>Entrepreneurs</li>
-        <li class="all">Anyone building anything</li>
-      </ul>
-    </section>
-  </div>
-
-  <div class="register">
-    <div class="wrap">
-      <section class="section" id="register" aria-labelledby="h-register">
-        <h2 id="h-register">Register</h2>
-        <form id="register-form" novalidate>
+        </dl></div><img class="qr" src="spokreate-qr.png" width="720" height="720" alt="SpoKreate QR code, with the logo of a person at a laptop with a plant growing from their head. It opens spokreate.com."></div></section>
+<section class="s-close"><div class="wrap"><p class="closing"><span>Come,</span> <span class="b">Build,</span> <span class="g">Grow.</span></p></div></section>
+<section class="s-reg" id="register"><svg class="torn" viewBox="0 0 1600 44" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 44L0 10.6 14 18.4 34 10.0 60 13.0 73 9.1 92 17.5 113 13.7 126 10.5 142 3.4 162 6.7 186 16.6 198 17.4 214 10.2 236 19.5 264 21.5 277 13.3 293 3.4 314 15.1 341 11.7 367 12.1 378 17.7 393 15.0 404 1.5 432 1.5 444 7.5 455 20.2 485 16.0 503 20.6 522 6.9 546 9.8 560 9.1 577 4.1 599 23.0 620 0.9 644 0.0 663 23.0 686 23.2 711 6.1 723 14.7 746 4.7 762 20.4 778 16.1 799 24.9 808 4.5 834 17.4 845 3.5 858 16.5 886 4.8 899 16.4 917 20.9 947 25.4 971 14.6 981 21.1 999 14.8 1021 22.4 1042 24.0 1071 1.3 1088 24.4 1113 24.0 1126 12.8 1154 13.7 1177 25.3 1190 5.3 1217 15.8 1230 22.0 1245 2.4 1260 0.0 1278 17.9 1296 22.2 1306 7.3 1318 17.6 1331 18.6 1351 17.9 1378 22.4 1406 4.8 1423 26.0 1441 7.8 1460 6.4 1487 17.9 1498 22.3 1518 9.2 1539 22.4 1556 1.7 1569 2.1 1589 10.8 L1600 12V44z" fill="#F6EEDF"/><path d="M0 44L0 13.6 14 20.5 34 14.3 60 15.6 73 12.6 92 20.7 113 16.6 126 15.7 142 10.1 162 10.5 186 21.8 198 21.0 214 16.7 236 24.3 264 23.6 277 19.0 293 6.5 314 17.3 341 13.8 367 18.3 378 23.2 393 18.8 404 6.3 432 7.0 444 9.9 455 25.8 485 21.6 503 27.3 522 9.2 546 14.6 560 13.7 577 10.4 599 26.8 620 6.2 644 6.5 663 26.8 686 27.8 711 12.5 723 16.8 746 11.6 762 24.0 778 20.4 799 28.3 808 10.5 834 22.1 845 9.2 858 19.0 886 11.2 899 22.5 917 26.3 947 28.5 971 17.9 981 25.4 999 17.1 1021 29.1 1042 28.0 1071 8.0 1088 27.3 1113 29.3 1126 18.7 1154 19.0 1177 29.4 1190 7.4 1217 19.9 1230 26.0 1245 9.1 1260 6.9 1278 24.7 1296 29.2 1306 10.2 1318 19.8 1331 22.0 1351 19.9 1378 25.0 1406 9.7 1423 29.0 1441 12.9 1460 10.3 1487 21.3 1498 29.1 1518 12.1 1539 28.8 1556 6.3 1569 7.4 1589 13.5 L1600 18V44z" fill="#FF7A1A"/></svg><div class="wrap"><h2>Register</h2><form id="register-form" novalidate>
           <p class="by-email">Fill in the form, or email <a href="mailto:dan@zenfrogstudio.com?subject=SpoKreate%20registration">dan@zenfrogstudio.com</a> to register.</p>
           <div class="field half">
             <label for="reg-name">Name</label>
@@ -235,32 +155,26 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
             <span class="err" id="reg-email-err"></span>
           </div>
           <div class="field half">
-            <label for="reg-phone">Mobile number <span class="hint">(optional)</span></label>
+            <label for="reg-phone">Mobile number</label>
             <input id="reg-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="reg-phone-hint">
-            <span class="hint" id="reg-phone-hint">Add it if you want the location by text message.</span>
+            <span class="hint" id="reg-phone-hint">Optional, to get the location by text.</span>
           </div>
           <div class="field half">
-            <label for="reg-goal">What are you working toward? <span class="hint">(optional)</span></label>
+            <label for="reg-goal">What are you working toward?</label>
             <textarea id="reg-goal" name="goal" rows="1" aria-describedby="reg-goal-hint"></textarea>
-            <span class="hint" id="reg-goal-hint">One line is enough.</span>
+            <span class="hint" id="reg-goal-hint">Optional. One line is enough.</span>
           </div>
           <div class="trap" aria-hidden="true"><label for="reg-website">Leave this field empty</label><input id="reg-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div><button class="btn go" type="submit" id="reg-submit">Register</button></div>
           <div class="status" id="reg-status" role="status" aria-live="polite" hidden></div>
           <p class="fine">We send the location by email or text message before each meetup. We use your email and mobile number only to contact you about SpoKreate.</p>
-        </form>
-      </section>
-    </div>
-  </div>
-</main>
-
-<footer class="foot">
+        </form></div></section>
+</main><footer class="foot">
   <div class="wrap">
     <span>SpoKreate, Spokane, Washington</span>
     <span>© <span id="year">2026</span> SpoKreate</span>
   </div>
 </footer>
-
 <script>
 (function () {
   // Meetups are the 1st and 3rd Tuesdays, 6–8 PM Spokane time. The next date is worked out here so it never goes stale;
@@ -287,7 +201,8 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
   function formatDate(date, withYear) {
     var options = { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' };
     if (withYear) { options.year = 'numeric'; }
-    return new Intl.DateTimeFormat('en-US', options).format(date);
+    // Keep the month and day on one line
+    return new Intl.DateTimeFormat('en-US', options).format(date).replace(/ (\d)/, '\u00a0$1');
   }
 
   var next = nextMeetup();
@@ -367,12 +282,136 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
       }
       if (!res.ok) { throw new Error('bad status'); }
       form.reset();
-      show('You’re registered for ' + formatDate(nextMeetup()) + ', 6–8 PM. We’ll send the location by email or text message before the meetup.', true);
+      show('You’re registered for ' + formatDate(nextMeetup()) + ', 6\u2060–\u20608 PM. We’ll send the location by email or text message before the meetup.', true);
     }).catch(function () {
       show('That didn’t go through. Try again, or email ' + REGISTRATION_EMAIL + ' to register.', false);
     }).then(function () { submit.disabled = false; submit.textContent = 'Register'; });
   });
 })();
+</script>
+
+<script>
+// Where each paper piece sits in art/paper-hands.jpg: x, y, width, height
+const PIECES = {"comic": [0, 0, 483, 416], "synth": [394, 0, 610, 309], "laptop": [977, 0, 559, 422], "cup": [1306, 207, 230, 269], "notes": [1211, 365, 325, 533], "game": [842, 642, 694, 382], "craft": [0, 489, 817, 535], "plate": [19, 363, 216, 218], "ink": [448, 178, 99, 104], "s1": [1147, 438, 73, 165], "s2": [1097, 563, 115, 106], "s3": [227, 388, 106, 102], "s4": [389, 333, 91, 105], "s5": [355, 556, 77, 116], "s6": [451, 751, 114, 89], "s7": [522, 785, 104, 116], "s8": [793, 930, 77, 89], "s9": [309, 0, 103, 90], "s10": [1350, 722, 71, 71], "s11": [398, 646, 77, 68]};
+// Visitors whose device asks for less motion get the still page and a button that starts the animation
+const root = document.documentElement, play = document.querySelector('.play');
+if (root.classList.contains('anim')) animate();
+else {
+  play.hidden = false;
+  // Only over the opening, so it never covers the form
+  addEventListener('scroll', () => { if (!root.classList.contains('anim')) play.hidden = scrollY > innerHeight * .7; }, { passive: true });
+  play.addEventListener('click', () => {
+    try { localStorage.setItem('motion', 'on'); } catch {}
+    play.hidden = true; root.classList.add('anim'); scrollTo({ top: 0, behavior: 'instant' }); animate();
+  });
+}
+function animate() {
+  const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const story = $('.story'), stage = $('.stage'), night = $('.night'), room = $('.room'), desk = $('.desk');
+  const names = $$('.who li'), steps = $$('.steps li'), pcs = $$('.pc');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const span = (p, a, b) => clamp((p - a) / (b - a));          // progress of p between two marks
+  const ease = t => t * t * (3 - 2 * t), out = t => 1 - (1 - t) ** 3, mix = (a, b, t) => a + (b - a) * t;
+  let W = 0, H = 0;
+
+  // Point a picture's camera at (fx, fy), in picture pixels, with zoom z. The picture never shows its edges.
+  function camera(img, fx, fy, z, ay = .5) {
+    const s = Math.max(W / 1536, H / 1024) * z, w = 1536 * s, h = 1024 * s;
+    const x = w > W ? clamp(W / 2 - fx * s, W - w, 0) : (W - w) / 2;
+    const y = h > H ? clamp(H * ay - fy * s, H - h, 0) : H - h;
+    img.style.transform = `translate3d(${x}px,${y}px,0) scale(${s})`;
+    return (px, py) => `${x + px * s}px ${y + py * s}px`;
+  }
+  // Corners of the lower window in the night picture; the camera flies in until it fills the screen
+  const glass = [[884, 502], [1254, 464], [1254, 738], [884, 736]];
+  const show = (el, o) => { el.style.visibility = o > .002 ? 'visible' : 'hidden'; el.style.opacity = o; };
+
+  // Where to look for each kind of person, left to right around the table: x, y, zoom
+  const spots = [[190, 500, 1.75], [350, 400, 1.75], [690, 400, 1.75], [790, 350, 1.95], [1110, 380, 1.75], [1400, 470, 1.75]];
+  // Scroll marks, in hundredths of a screen
+  const M = { zoom: [12, 110], fade: [58, 84], names: [140, 335], down: [345, 402], hands: [372, 435], steps: [414, 470, 526], end: 590 };
+  // Phone positions for the paper pieces: centre x, centre y (share of the screen) and size
+  const phone = { comic: [.08, .1, .5], synth: [.76, .055, .5], craft: [.1, .93, .52], game: [.86, .93, .5], s3: [.93, .27, .5], s6: [.52, .83, .5], s7: [.06, .72, .5], s5: [.95, .7, .5], s8: [.55, .95, .5] };
+
+  function draw(p) {
+    const small = W < 700;
+    // 1. Night outside: fly to the lower window
+    const z = ease(span(p, ...M.zoom)), f = ease(span(p, ...M.fade)), z0 = small ? .72 : 1;
+    if (p < M.zoom[1]) {
+      const base = Math.max(W / 1536, H / 1024), z1 = Math.max(W / 350, H / 222) / base;
+      const k = z0 * (z1 / z0) ** z, pull = z ** .55;
+      const at = camera($('.cam', night), mix(small ? 1130 : 768, 1069, pull), mix(512, 618, pull), k);
+      room.style.clipPath = `polygon(${glass.map(g => at(...g)).join()})`;
+      const t = 1 - ease(span(p, 10, 48));
+      const w = $('.words', night); w.style.opacity = t; w.style.transform = `translateY(${-60 * (1 - t)}px)`;
+      night.style.setProperty('--t', t); $('.cue', night).style.opacity = 1 - span(p, 2, 14);
+    }
+    else room.style.clipPath = '';
+    show(night, p < M.zoom[1] ? 1 : 0);
+
+    // 2. In the room: glide along the table, one person at a time
+    const down = ease(span(p, ...M.down));
+    if (p > M.fade[0] && p < M.down[1]) {
+      const n = span(p, ...M.names) * spots.length, i = clamp(Math.floor(n), 0, 5);
+      let lit = i, fx = 768, fy = 420, zz = mix(1.6, 1, ease(span(p, M.fade[0], 132)));
+      if (p > M.names[0]) {
+        const from = i ? spots[i - 1] : [768, 420, 1], t = ease(clamp((n - i) / .62));
+        [fx, fy, zz] = [0, 1, 2].map(j => mix(from[j], spots[i][j], t));
+        if (t < .5) lit = i - 1;
+      }
+      if (down) { fx = mix(fx, 640, down); fy = mix(fy, 690, down); zz = mix(zz, 3.4, down); }
+      camera($('.cam', room), fx, fy, zz, mix(small ? .32 : .36, .5, down));
+      names.forEach((li, j) => li.classList.toggle('on', p > M.names[0] && j === lit));
+      const w = $('.words', room), t = ease(span(p, 100, 132)) * (1 - ease(span(p, 345, 366)));
+      w.style.opacity = t; w.style.transform = `translateY(${(1 - t) * 50}px)`; $('.shade', room).style.opacity = t;
+    }
+    show(room, p < M.down[1] ? f : 0);
+
+    // 3. Looking down at the table: hands slide in, then the three steps
+    const d = ease(span(p, 372, 402));
+    show(desk, d);
+    if (d) {
+      const s = Math.max(W / 1536, H / 1024), drift = span(p, 400, M.end);
+      pcs.forEach((el, i) => {
+        const k = el.dataset.k, [x, y, w, h] = PIECES[k]; let cx, cy, q;
+        if (small) {
+          const c = phone[k]; if (!c) { el.style.display = 'none'; return; }
+          el.style.display = ''; q = c[2] * clamp(H / 760, .8, 1.15); cx = c[0] * W; cy = c[1] * H;
+        } else { el.style.display = ''; q = s; cx = W / 2 + (x + w / 2 - 768) * s * (W / H < 1.5 ? 1.2 : 1.06); cy = H / 2 + (y + h / 2 - 512) * s * 1.1; }
+        const dx = cx - W / 2, dy = cy - H / 2, L = Math.hypot(dx, dy) || 1;
+        const t = out(span(p, M.hands[0] + (i % 5) * 5, M.hands[1] - 20 + (i % 5) * 5)), far = (1 - t) * (Math.max(W, H) * .55);
+        const wob = Math.sin(drift * 7 + i * 1.7), r = (1 - t) * (i % 2 ? 22 : -22) + wob * (k[0] === 's' && k.length < 4 ? 9 : 1.3) * t;
+        cx += dx / L * far + wob * 5; cy += dy / L * far + Math.cos(drift * 6 + i) * 5;
+        el.style.transform = `translate3d(${cx}px,${cy}px,0) rotate(${r}deg) scale(${q}) translate(-50%,-50%)`;
+      });
+      const h = $('h2', desk), t = ease(span(p, 394, 420)); h.style.opacity = t; h.style.transform = `scale(${mix(.8, 1, t)})`;
+      steps.forEach((li, i) => {
+        const a = ease(span(p, M.steps[i], M.steps[i] + 16)), b = i < 2 ? ease(span(p, M.steps[i + 1] - 8, M.steps[i + 1] + 4)) : 0;
+        li.style.opacity = a * (1 - b); li.style.transform = `translateY(${(1 - a) * 46 - b * 30}px)`;
+        $('.n', li).style.transform = `rotate(${mix(-40, [-4, 5, -3][i], a)}deg) scale(${mix(.4, 1, a)})`;
+      });
+    }
+  }
+
+  // Follow the scroll with a little glide, and stop working when it has caught up
+  let cur = -1, raf = 0;
+  const target = () => clamp((scrollY - story.offsetTop + $('.top').offsetHeight) / (story.offsetHeight - H) * M.end, 0, M.end);
+  function tick() {
+    const t = target(), gap = t - cur;
+    cur = Math.abs(gap) < .05 || Math.abs(gap) > 160 ? t : cur + gap * .14;
+    draw(cur); raf = cur === t ? 0 : requestAnimationFrame(tick);
+  }
+  const wake = () => { raf ||= requestAnimationFrame(tick); };
+  const size = () => { W = stage.clientWidth; H = stage.clientHeight; cur = target(); draw(cur); wake(); };
+  addEventListener('scroll', wake, { passive: true }); addEventListener('resize', size); size();
+
+  // The sections after the story move once, when they come into view
+  $$('.facts>div').forEach((e, i) => e.style.setProperty('--i', i + 1)); $('.qr').style.setProperty('--i', 3);
+  $$('.closing span').forEach((e, i) => e.style.setProperty('--i', i)); $$('form>*').forEach((e, i) => e.style.setProperty('--i', i * .7));
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('off'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -22% 0px' });
+  $$('.s-details,.s-close,.s-reg').forEach(s => { s.classList.add('off'); seen.observe(s); });
+  $('form').addEventListener('focusin', () => $('.s-reg').classList.remove('off'));
+}
 </script>
 </body>
 </html>
